@@ -28,6 +28,9 @@ unchanged. Used by explore/run.py and by tests/nominal/inputs.py.
   reference uses -(1/sigma) d(F/r)/dr, which adds F/sigma r^2. The edges, -F/lambda r and F_-/lambda r,
   are unchanged. fast/epi_int_3d.py applies it by default. With either fix, bulk_viscosity < 0 means
   nu_b = 0 (off), as the inputs say, rather than entering the radial stress.
+- fix_toomre=True sets the ring's dispersion velocity from Toomre's Q = c kappa/pi G sigma (toomre64, hahn13), c the
+  ring-wide mean of Q pi G sigma/kappa, rather than the reference's Q pi G sigma/Omega, larger by Omega/kappa, about
+  1 + 3 J2 (Rp/r)^2/2 (issue 13). fast/epi_int_3d.py applies it by default.
 - seed_mode(phi, amplitude) starts the ring with one axisymmetric epicyclic wave of lattice wavenumber phi,
   streamline j displaced radially by xi_0 cos(phi j) and kicked by v_r = kappa xi_0 sin(phi j), xi_0 =
   amplitude x the streamline spacing, for tests/overstability.
@@ -230,6 +233,42 @@ def apply_shear_torque():
     if helper_fns.ring_shear_viscosity is not ring_shear_viscosity:
         print('shear-viscous torque fixed (issue 12)')
         helper_fns.ring_shear_viscosity = ring_shear_viscosity
+
+
+def toomre(initialize):
+    """initialize_streamline() with c = <Q pi G sigma/kappa> (issue 13). The reference computes c = <Q pi G sigma/Omega>
+    and passes it to accelerations() to set the initial vt; this intercepts that call, rescales c by
+    <sigma/kappa>/<sigma/Omega> (sigma and the semimajor axes as the reference computes them) and returns that c."""
+    def wrapped(number_of_streamlines, particles_per_streamline, radial_width, total_ring_mass, G_ring, fast_gravity,
+                shear_viscosity, bulk_viscosity, confine_inner_edge, confine_outer_edge, Q_ring, J2, Rp, *args, **kwargs):
+        h = helper_fns
+        acc = h.accelerations
+        fixed = {}
+        def intercept(lambda_, G_ring_, nu_s, nu_b, c, r, t, vr, vt, *rest):
+            if c > 0.0:
+                a = h.coords2elem(J2, Rp, r, t, vr, vt)[0]
+                sd = h.surface_density(lambda_, h.delta_f(r, t))
+                c *= (sd/h.Kappa(J2, Rp, a)).mean()/(sd/h.Omega(J2, Rp, a)).mean()
+            fixed['c'] = c
+            return acc(lambda_, G_ring_, nu_s, nu_b, c, r, t, vr, vt, *rest)
+        h.accelerations = intercept
+        try:
+            r, t, vr, vt, c, monitor = initialize(number_of_streamlines, particles_per_streamline, radial_width,
+                total_ring_mass, G_ring, fast_gravity, shear_viscosity, bulk_viscosity, confine_inner_edge,
+                confine_outer_edge, Q_ring, J2, Rp, *args, **kwargs)
+        finally:
+            h.accelerations = acc
+        return r, t, vr, vt, fixed.get('c', c), monitor
+    wrapped.toomre = True
+    return wrapped
+
+
+def apply_toomre():
+    """Fix issue 13: c from Q with kappa, as Toomre's Q is defined; idempotent. Apply it after any other wrapper of
+    initialize_streamline, or before: it intercepts the accelerations() call either way."""
+    if not getattr(helper_fns.initialize_streamline, 'toomre', False):
+        print("dispersion velocity from Toomre's Q with kappa (issue 13)")
+        helper_fns.initialize_streamline = toomre(helper_fns.initialize_streamline)
 
 
 def apply(taper=None, fix_edge=None, fix_viscosity=False, fix_seam=False, fix_shear_torque=False):

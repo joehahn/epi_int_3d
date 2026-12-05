@@ -28,7 +28,7 @@ Sympy checks: `notes/sympy/vertical_motion.py` (V1–V8, H1–H3) and `notes/sym
 | P2 | σ_j = 2λ/(r_{j+1} − r_{j−1}), A_j = −(∂p/∂r)_j/σ_j = −(p_{j+1} − p_{j−1})/2λ = −(1/σ)∂p/∂r + O(Δ²) (hahn13 Eqs. 24–25) | `surface_density`, `delta_f`, `A_P` | published | ✅ | ☐ | code matches the paper in the interior |
 | P3 | net radial pressure force Σλ_jA_j = (−p₀ + p₁ + p_{N−2} − p_{N−1})/2 with edges A₀ = −p₀/λ, A_{N−1} = p_{N−2}/λ | `A_P` | ✅ | ✅ | ☐ | ≠ 0: Newton's 3rd law fails at O(Δ ∂p/∂r) per edge |
 | P4 | A_r = A v_θ/v, A_θ = −A v_r/v is normal to the streamline | `ring_pressure` | published | ✅ | n/a | hahn13 uses v_θ ≈ v |
-| P5 | ω² = κ² − 2πGσk + c²k² is stable iff Q = cκ/πGσ ≥ 1; code sets c = QπGσ/Ω | `initialize_streamline` | standard | ✅ | ☐ | Ω for κ is exact to O(J₂); σ is the ring-wide mean |
+| P5 | ω² = κ² − 2πGσk + c²k² is stable iff Q = cκ/πGσ ≥ 1; epi_int_3d sets c = ⟨QπGσ/κ⟩, epi_int_lite ⟨QπGσ/Ω⟩ | `patches.toomre` (epi_int_3d), `initialize_streamline`; paper Sec. 3.2, App. A | standard | ✅ | ☐ | epi_int_lite's c larger by Ω/κ ≃ 1 + 3J₂(R_p/a)²/2 (issue 13); tests/test_pressure.py |
 | P6 | coded pressure on a radial mode ξ_j ∝ cos(jkΔ): ω_p² = (c/Δ)² sin²(kΔ) | stability of the scheme | ✅ | ✅ | ☐ | → c²k² as Δ → 0; = 0 for the zigzag kΔ = π (odd–even decoupling) |
 | P7 | coded gravity on that mode: X = (4Gσ/Δ)(πφ/2 − φ²/4), φ = kΔ; max π²Gσ/Δ at φ = π | stability of the scheme | ✅ | ✅ (P7 sum numerically) | ☐ | half the continuum 2πGσk at k = π/Δ; so ω² = κ² − X + ω_p² |
 | P8 | 𝓡 = λ_crit/2Δ = 2π²Gσ/κ²Δ ≃ πGm_rN_r/κ²aΔa²; cold lattice axisymmetrically stable iff 𝓡 < 2 | paper App. B (Eqs. B3–B6) | ✅ | ✅ | ☐ | P6, P7 are Eqs. B4, B3 |

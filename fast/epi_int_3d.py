@@ -37,7 +37,10 @@ stress when bulk_viscosity = 0 (tools/patches.py, epi_int_lite issue 6).
 Optional input fix_shear_torque (default True): shear viscosity's tangential acceleration in the ring's
 interior is hahn13's -(1/sigma r) dF/dr, F the angular momentum flux, rather than epi_int_lite's
 -(1/sigma) d(F/r)/dr (tools/patches.py, epi_int_lite issue 12; notes/equations.md W1).
-Optional input epi_int_lite_gravity (default False): True turns all seven off, unless set
+Optional input fix_toomre (default True): the dispersion velocity c that pressure uses is set from Toomre's
+Q = c kappa/pi G sigma, as toomre64 and hahn13 define it, rather than epi_int_lite's Q = c Omega/pi G sigma
+(tools/patches.py, epi_int_lite issue 13).
+Optional input epi_int_lite_gravity (default False): True turns all eight off, unless set
 explicitly, giving epi_int_lite's forces, as the regression tests against the reference use.
 Optional input satellite (a dict, default none): a "Fourier satellite", only the resonant m-th term of a
 satellite's potential (fast/satellite.py): an inclined satellite's at a vertical resonance, which kicks vz
@@ -270,10 +273,12 @@ def main():
     g.setdefault('fix_seam', not g['epi_int_lite_gravity'])
     g.setdefault('fix_shear_torque', not g['epi_int_lite_gravity'])
     g.setdefault('fix_viscosity', not g['epi_int_lite_gravity'])
+    g.setdefault('fix_toomre', not g['epi_int_lite_gravity'])
     if g['vertical_gravity'] and not (g['nearpoint'] and g['shape_slope']):
         raise ValueError('vertical_gravity requires nearpoint = True and shape_slope = True')
     for k in ('Rp', 'J2', 'initial_orbits', 'inclination', 'node', 'epi_int_lite_gravity', 'fix_lambda',
-              'nearpoint', 'shape_slope', 'vertical_gravity', 'fix_seam', 'fix_shear_torque', 'fix_viscosity', 'output_folder'):
+              'nearpoint', 'shape_slope', 'vertical_gravity', 'fix_seam', 'fix_shear_torque', 'fix_viscosity', 'fix_toomre',
+              'output_folder'):
         print(k, '=', g[k])
     global gravity_kernel, gravity_kernel_3d
     gravity_kernel = kernels.get_kernel(g['fix_lambda'], g['nearpoint'], g['shape_slope'])
@@ -285,6 +290,8 @@ def main():
         patches.apply_seam()
     if g['fix_shear_torque']:
         patches.apply_shear_torque()
+    if g['fix_toomre']:
+        patches.apply_toomre()
     h = helper_fns
     r, t, vr, vt, c, monitor = h.initialize_streamline(g['number_of_streamlines'], g['particles_per_streamline'],
         g['radial_width'], g['total_ring_mass'], g['G_ring'], g['fast_gravity'], g['shear_viscosity'],

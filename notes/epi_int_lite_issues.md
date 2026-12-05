@@ -9,7 +9,7 @@ not there, unless noted. Changes made by the Python 3 port itself are in `port_c
 The fixes are applied at run time (`tools/patches.py`, called from a test's `inputs.py`) or in the
 faster driver (`fast/epi_int_3d.py`). The ring-gravity fixes (issues 7 and 9) are on by default in
 `fast/epi_int_3d.py` since 2026-10-24, and so are the seam fix (issue 10), the shear-torque fix
-(issue 12, since 2026-11-25) and the viscosity-gating fix (issue 6, since 2026-11-25); its input `epi_int_lite_gravity = True` turns them all off. The
+(issue 12, since 2026-11-25), the viscosity-gating fix (issue 6, since 2026-11-25) and the Toomre fix (issue 13, since 2026-12-05); its input `epi_int_lite_gravity = True` turns them all off. The
 others, except the crossing check, are opt-in. So the reference driver, and `fast/epi_int_3d.py`
 with `epi_int_lite_gravity = True`, give epi_int_lite's results bit for bit.
 
@@ -338,3 +338,19 @@ pressure, pressure gets a deep dive then (physics and code) before it is relied 
   off with `epi_int_lite_gravity = True`, so the regression tests still match the reference bit for bit), the
   author's choice (2026-11-25: "the new paper and the new code to be correct with no opt-in fix").
   `tests/test_viscosity.py` checks it against hahn13's Eq. (27) in a uniform Keplerian ring.
+
+## 13. The dispersion velocity is set from Q with Ω, not κ
+
+- **Found:** writing out the pressure in the paper's Section 3.2, 2026-12-05.
+- **What:** `initialize_streamline` in `source/helper_fns.py` sets the ring's dispersion velocity to
+  c = ⟨Q_ring πGσ/Ω⟩, the mean over the ring, but Toomre's Q is cκ/πGσ (Toomre 1964; hahn13 sets Q = cκ/πGσ₀ = 2).
+- **How large:** c is larger by Ω/κ ≃ 1 + (3/2)J₂(R_p/a)², 1.0037 for J₂ = 0.01, R_p = 0.5 at a = 1; zero for a
+  Keplerian ring.
+- **Effect on hahn25:** negligible: only the ringlet of its Section 3.1 has pressure, which it found had no effect
+  (and c changes by under 1% for Saturn's J₂ at a ≳ 2R_p); the others have c = 0.
+- **Origin:** epi_int_lite's helper_fns; epi_int (IDL) not checked.
+- **Fix:** `tools/patches.py` `toomre` wraps `initialize_streamline`, intercepts its call to `accelerations`
+  (which sets the initial v_θ against pressure), rescales c there by ⟨σ/κ⟩/⟨σ/Ω⟩ and returns that c;
+  `fast/epi_int_3d.py` applies it by default (input `fix_toomre`, off with `epi_int_lite_gravity = True`).
+  `tests/test_pressure.py` checks c against ⟨QπGσ/κ⟩ with σ computed from its definition. No run in the paper
+  uses pressure, so none changes.

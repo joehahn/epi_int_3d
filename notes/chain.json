@@ -2182,6 +2182,56 @@
    "note": "Section 3.4: KDK of C99 via H25; the drift follows the first-order motion exactly; coordinate kicks for the planet's motion"
   },
   {
+   "id": "code:ring_pressure",
+   "kind": "code",
+   "anchor": "source/helper_fns.py::ring_pressure",
+   "needs": [
+    "eq:P1",
+    "eq:P2",
+    "eq:P4"
+   ],
+   "note": "reference implementation; A_P gives the interior and edge accelerations"
+  },
+  {
+   "id": "claim:pressure",
+   "kind": "claim",
+   "anchor": "paper/epi_int_3d.tex@treats the ring as a dilute gas of colliding particles, as",
+   "needs": [
+    "code:ring_pressure",
+    "code:toomre",
+    "eq:P5"
+   ],
+   "note": "Section 3.2: p = c^2 sigma (hahn13 Eqs. 23-25), normal to the streamline, c = <Q pi G sigma/kappa> (Toomre); off (Q_ring < 0) in every Section 4 test"
+  },
+  {
+   "id": "code:toomre",
+   "kind": "code",
+   "anchor": "tools/patches.py::toomre",
+   "needs": [
+    "eq:P5"
+   ],
+   "note": "epi_int_3d's default (fix_toomre); issue 13"
+  },
+  {
+   "id": "test:pressure",
+   "kind": "test",
+   "anchor": "tests/test_pressure.py::test_toomre",
+   "needs": [
+    "code:toomre"
+   ],
+   "check": "uv run pytest -q tests/test_pressure.py"
+  },
+  {
+   "id": "claim:pressure_lite",
+   "kind": "claim",
+   "anchor": "paper/epi_int_3d.tex@sets the dispersion $c$ of Section",
+   "needs": [
+    "code:toomre",
+    "numbers:density_waves"
+   ],
+   "note": "Appendix A 'Pressure': epi_int_lite's c is larger by Omega/kappa (issue 13)"
+  },
+  {
    "id": "claim:viscosity_in_plane",
    "kind": "claim",
    "anchor": "paper/epi_int_3d.tex@uses the shear and bulk viscosity",

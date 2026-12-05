@@ -372,11 +372,26 @@ streamlines, by a factor of about $m$.
 \subsection{Pressure}
 \label{sec:pressure}
 
-\code{Epi\_int\_lite} treats the ring as a dilute gas of colliding particles whose one-dimensional
-pressure is $p = c^2\sigma$ where $c$ is the particles' velocity dispersion and $\sigma$ is the ring's
-surface density (Section 2.2 of \citealt{H25}). Its treatment in three dimensions, and a test against
-the theory of spiral density waves in a non-gravitating, pressure-supported gas disk, will be
-completed later. Its in-plane form enters the resolution limit of Section \ref{sec:resolution}.
+%equations P1, P2, P4, P5 in notes/equations.md (hahn13 Eqs. 23-25); code helper_fns.ring_pressure, A_P, initialize_streamline
+\code{Epi\_int\_3d} treats the ring as a dilute gas of colliding particles, as \code{epi\_int\_lite} does
+(Section 2.2 of \citealt{H25}). The particles' random motions exert the one-dimensional pressure
+\begin{equation}
+    \label{eqn:pressure}
+    p = c^2\sigma
+\end{equation}
+where $c$ is the particles' velocity dispersion and $\sigma$ the ring's surface density. A radial gradient in $p$
+accelerates the particle by
+\begin{equation}
+    \label{eqn:pressure_A}
+    A_p = -\frac{1}{\sigma}\frac{\partial p}{\partial r}
+\end{equation}
+perpendicular to its streamline, so $A_{p,r} = A_pv_\theta/v$ and $A_{p,\theta} = -A_pv_r/v$ where $v$ is the
+particle's speed. The dispersion $c$ is constant, set at the start to the ring-wide mean of $Q\pi G\sigma/\kappa_a$
+where $Q = c\kappa_a/\pi G\sigma$ is the ring's Toomre parameter \citep{T64}. The derivative $\partial p/\partial r$ is a finite difference across
+adjacent streamlines at the particle's longitude. At the ring's inner edge $A_p = -p/\lambda$, and at its outer edge
+$A_p = p_-/\lambda$ where $p_-$ is the pressure at the adjacent interior streamline. None of the
+tests in Section \ref{sec:waves} use pressure. Its treatment in three dimensions, and a test against the theory of
+spiral density waves in a non-gravitating, pressure-supported gas disk, will be completed later.
 
 \subsection{Viscosity}
 \label{sec:viscosity}
@@ -1031,8 +1046,12 @@ are larger by about $r$ over the streamline spacing, are the same in both codes,
 smaller than theirs by about the ring's fractional width. Most ringlets of \cite{H25} have two streamlines, and so
 no interior, and all are narrow enough, $\Delta a \lesssim 10^{-3}a$, that the difference is negligible. \code{Epi\_int\_3d} uses Eqn.\ (\ref{eqn:visc_At}).
 
-\code{Epi\_int\_3d} also keeps \code{epi\_int\_lite}'s ring gravity, Eqns.\ (\ref{eqn:wire_lite}), and its viscous
-torque as an option, so that its results can be checked against \code{epi\_int\_lite}'s exactly.
+\paragraph{Pressure} \code{Epi\_int\_lite} sets the dispersion $c$ of Section \ref{sec:pressure} to the ring-wide mean of
+$Q\pi G\sigma/\Omega_a$ rather than $Q\pi G\sigma/\kappa_a$, so its $c$ is larger by $\Omega_a/\kappa_a \simeq 1 + \frac{3}{2}J_2(R_p/a)^2$,
+\dwOmegaKappaPercent\% in the rings simulated here. \code{Epi\_int\_3d} uses Toomre's definition.
+
+\code{Epi\_int\_3d} also keeps \code{epi\_int\_lite}'s ring gravity, Eqns.\ (\ref{eqn:wire_lite}), its viscous
+torque and its dispersion as an option, so that its results can be checked against \code{epi\_int\_lite}'s exactly.
 
 \begin{figure}
 \centering

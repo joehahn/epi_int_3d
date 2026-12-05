@@ -335,6 +335,10 @@ def density_waves_numbers():
     numbers += [('dwTorqueRatio', latex_number(late.mean(), 3), 'mean T/T_L over the last half of the run (L8)')]
     numbers += [('dwTorqueScatter', latex_number(100.0*np.abs(late - 1.0).max(), 2, up=True),
         'largest |T/T_L - 1| over the last half, percent, rounded up')]
+    from helper_fns import Omega, Kappa
+    r_mid = 1.0 + 0.5*p['radial_width']
+    numbers += [('dwOmegaKappaPercent', latex_number(100.0*(Omega(p['J2'], p['Rp'], r_mid)/Kappa(p['J2'], p['Rp'], r_mid) - 1.0), 1),
+        'Omega/kappa - 1 at the ring\'s middle, percent: epi_int_lite\'s c over Toomre\'s (issue 13); J2, Rp as every test')]
     numbers += viscous_damping_numbers(test_folder)
     return numbers
 
