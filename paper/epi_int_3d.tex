@@ -607,25 +607,19 @@ $1 \le r \le \vresRmax$, and an $m = \vresM$ satellite with $i_s = \vresIs$ at $
 mid-ring, midway between two streamlines. The satellite's mass grows as $M_s = \vresMs(1 - e^{-t/\tau})$ with $\tau = \vresTau$, or about
 $\vresTauOrbits$ orbits, slowly enough that the particles' motion is mostly forced rather than free, except right
 beside $r_V$, where the forcing is so nearly resonant that $\tau$ is not long compared with the beat period
-$2\pi/|\nu_a - \omega_m|$. Figure \ref{fig:vres}b shows that the particles' inclinations,
+$2\pi/|\nu_a - \omega_m|$. Figure \ref{fig:vres} shows that the particles' inclinations,
 averaged over the last $\vresAvgOrbits$ of the simulation's $\vresOrbits$ orbits, are in excellent agreement with
 Eqn.\ (\ref{eqn:vres_inc}), to within \vresAgreePercent\%. The differences are of order $x$, both because
 Eqn.\ (\ref{eqn:vres_inc}) neglects terms of that order and because the inclination of Eqn.\ (\ref{eqn:i_node_a})
 divides $v_z$ by $\nu_a$, while the forced motion oscillates at $\omega_m$.
-
-The inclinations also peak at the resonance. Figure \ref{fig:vres}a shows $D$ of Eqn.\ (\ref{eqn:bw_disp})
-at each streamline's semimajor axis, which vanishes between the two streamlines nearest $r_V$, at
-$|x| \le \vresXnear$, and Fig.\ \ref{fig:vres}b shows that these two streamlines have the largest inclinations.
 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=\columnwidth]{figures/vertical_resonance.pdf}
 \caption{Massless particles near a satellite's $m = \vresM$ inner vertical resonance, in the simulation of
 Section \ref{sec:waves_massless}, with each streamline's semimajor axis and inclination averaged over its particles and
-the last $\vresAvgOrbits$ orbits, plotted vs.\ its fractional distance from resonance $x$. (a) The quantity
-$D = \nu_a^2 - \omega_m^2$ of Eqn.\ (\ref{eqn:bw_disp}) at each streamline's semimajor axis (dots), in units of
-$\Omega_a^2$ evaluated at the resonance $r_V$, and the curve is $D$ at all $x$. (b) The inclinations $i$ (dots), in
-radians, and the forced inclination $i_f$ of Eqn.\ (\ref{eqn:vres_inc}) (curve).}
+the last $\vresAvgOrbits$ orbits: the inclinations $i$ (dots), in radians, plotted vs.\ fractional distance from
+resonance $x$, and the forced inclination $i_f$ of Eqn.\ (\ref{eqn:vres_inc}) (curve).}
 \label{fig:vres}
 \end{figure}
 

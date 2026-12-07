@@ -228,12 +228,12 @@
   }
  },
  "claim:massless_results": {
-  "date": "2026-11-24",
-  "hash": "41682855517f",
+  "date": "2026-12-07",
+  "hash": "0bb451da6b5f",
   "needs": {
-   "figure:vertical_resonance": "c3152966b56e",
-   "notebook:vertical_resonance": "d439a388e5e7",
-   "numbers:vertical_resonance": "d0dff84376d5",
+   "figure:vertical_resonance": "6b2ef338b720",
+   "notebook:vertical_resonance": "f9aafcb9d7a7",
+   "numbers:vertical_resonance": "94c7c9779a11",
    "paper:eqn:vres_inc": "22616813c853",
    "test:vertical_resonance": "8d2accc4ff95"
   }
@@ -413,10 +413,10 @@
   }
  },
  "claim:trailing": {
-  "date": "2026-11-24",
+  "date": "2026-12-07",
   "hash": "713beb0f1933",
   "needs": {
-   "sympy:B19": "26a6ca88091c",
+   "sympy:B19": "94f49e661269",
    "sympy:B9": "ad423e395545"
   }
  },
@@ -846,7 +846,7 @@
   "needs": {}
  },
  "code:resonance_D": {
-  "date": "2026-11-15",
+  "date": "2026-12-07",
   "hash": "d3219f173050",
   "needs": {
    "paper:eqn:bw_disp": "3120b808e257"
@@ -1049,8 +1049,8 @@
   }
  },
  "code:vertical_resonance_numbers": {
-  "date": "2026-11-23",
-  "hash": "3f08c41e0fe8",
+  "date": "2026-12-07",
+  "hash": "2d1f1c1dc427",
   "needs": {
    "code:forced_vertical": "b9d164aa1ece",
    "code:resonance_D": "d3219f173050",
@@ -1789,8 +1789,8 @@
   }
  },
  "figure:vertical_resonance": {
-  "date": "2026-11-23",
-  "hash": "c3152966b56e",
+  "date": "2026-12-07",
+  "hash": "6b2ef338b720",
   "needs": {
    "code:drift": "a16d87bc9e34",
    "code:figstyle": "73ef6300bbfe",
@@ -1962,15 +1962,15 @@
   }
  },
  "notebook:vertical_resonance": {
-  "date": "2026-11-23",
-  "hash": "d439a388e5e7",
+  "date": "2026-12-07",
+  "hash": "f9aafcb9d7a7",
   "needs": {
    "code:drift": "a16d87bc9e34",
    "code:resonance_D": "d3219f173050",
    "code:satellite": "53f58f0b082a",
    "code:vertical_drift": "7031c051e0f4",
    "eq:B12": "d87f6aac45c3",
-   "figure:vertical_resonance": "c3152966b56e"
+   "figure:vertical_resonance": "6b2ef338b720"
   }
  },
  "numbers:bending_waves": {
@@ -2043,14 +2043,14 @@
   }
  },
  "numbers:vertical_resonance": {
-  "date": "2026-11-23",
-  "hash": "d0dff84376d5",
+  "date": "2026-12-07",
+  "hash": "94c7c9779a11",
   "needs": {
    "code:drift": "a16d87bc9e34",
    "code:latex_number": "9006fad6438e",
    "code:satellite": "53f58f0b082a",
    "code:vertical_drift": "7031c051e0f4",
-   "code:vertical_resonance_numbers": "3f08c41e0fe8"
+   "code:vertical_resonance_numbers": "2d1f1c1dc427"
   }
  },
  "paper:appendix_inplane": {
@@ -2071,18 +2071,18 @@
   }
  },
  "paper:eqn:bw_cg": {
-  "date": "2026-11-15",
+  "date": "2026-12-07",
   "hash": "f361f7421cfc",
   "needs": {
    "sympy:B10": "75d787686330",
-   "sympy:B19": "26a6ca88091c"
+   "sympy:B19": "94f49e661269"
   }
  },
  "paper:eqn:bw_disp": {
-  "date": "2026-11-15",
+  "date": "2026-12-07",
   "hash": "3120b808e257",
   "needs": {
-   "sympy:B19": "26a6ca88091c",
+   "sympy:B19": "94f49e661269",
    "sympy:B5": "3f8938ff32e7"
   }
  },
@@ -2357,11 +2357,11 @@
   }
  },
  "paper:eqn:vres_ode": {
-  "date": "2026-11-15",
+  "date": "2026-12-07",
   "hash": "3d547a394ab6",
   "needs": {
    "sympy:B18": "36ffd840a5f9",
-   "sympy:B19": "26a6ca88091c"
+   "sympy:B19": "94f49e661269"
   }
  },
  "paper:eqn:vres_params": {
@@ -2381,10 +2381,10 @@
   }
  },
  "paper:eqn:vres_sol": {
-  "date": "2026-11-13",
+  "date": "2026-12-07",
   "hash": "4740b01ec44c",
   "needs": {
-   "sympy:B17": "028f92fbd8a6",
+   "sympy:B17": "9772c4a47f15",
    "sympy:B6": "43cc6a8df56c",
    "sympy:B8": "1a6166aa8c03"
   }
@@ -2639,11 +2639,11 @@
   }
  },
  "paper:fig:vres": {
-  "date": "2026-11-23",
-  "hash": "ef3e73f3f300",
+  "date": "2026-12-07",
+  "hash": "d357d0e1e5cc",
   "needs": {
-   "figure:vertical_resonance": "c3152966b56e",
-   "numbers:vertical_resonance": "d0dff84376d5"
+   "figure:vertical_resonance": "6b2ef338b720",
+   "numbers:vertical_resonance": "94c7c9779a11"
   }
  },
  "paper:fig:wavenumber": {

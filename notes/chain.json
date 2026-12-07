@@ -2519,20 +2519,6 @@
    ]
   },
   {
-   "id": "claim:resonance_location",
-   "kind": "claim",
-   "anchor": "paper/epi_int_3d.tex@The inclinations also peak at the resonance",
-   "needs": [
-    "numbers:vertical_resonance",
-    "paper:eqn:bw_disp",
-    "paper:fig:vres"
-   ],
-   "note": "D = nu_a^2 - omega_m^2 at the streamlines vanishes between the two nearest r_V, which have the largest <i> (T25)",
-   "notebook": [
-    "vertical_resonance#test4"
-   ]
-  },
-  {
    "id": "claim:bw_torque",
    "kind": "claim",
    "anchor": "paper/epi_int_3d.tex@The torque that the satellite would exert on the wave",
@@ -3204,7 +3190,7 @@
     "eq:L5",
     "eq:L7"
    ],
-   "note": "viscous damping of a density wave, nu \u221d sigma^beta, kappa != Omega; Shu at beta=-1, SCL16 at kappa=Omega"
+   "note": "viscous damping of a density wave, nu ∝ sigma^beta, kappa != Omega; Shu at beta=-1, SCL16 at kappa=Omega"
   },
   {
    "id": "sympy:O6",
@@ -3423,7 +3409,7 @@
     "eq:O3",
     "eq:O6"
    ],
-   "note": "growth rate of axisymmetric epicyclic waves, nu \u221d sigma^beta, kappa != Omega; shares O6's nu_eff"
+   "note": "growth rate of axisymmetric epicyclic waves, nu ∝ sigma^beta, kappa != Omega; shares O6's nu_eff"
   },
   {
    "id": "sympy:O7",

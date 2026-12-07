@@ -131,14 +131,6 @@ def vertical_resonance_numbers():
     print('simulation/B12 =', np.round(ratio.min(), 4), 'to', np.round(ratio.max(), 4))
     numbers += [('vresAgreePercent', latex_number(100.0*largest_departure, 1, up=True),
         'largest |<i>/B12 - 1| in percent, rounded up')]
-    #D = nu_a^2 - omega_m^2 (Eqn. 25) at each streamline's semimajor axis: it vanishes between the two streamlines
-    #nearest r_V, which have the largest inclinations (Fig. 2a)
-    sat_unused, D = resonance_D(p, sat.r_V*(1 + x_avg))
-    j = np.where(np.diff(np.sign(D)) != 0)[0][0]
-    peak = set(np.argsort(i_avg)[-2:])
-    assert peak == {j, j + 1}, 'the largest inclinations are not at the streamlines either side of D = 0'
-    numbers += [('vresXnear', latex_number(np.abs(x_avg[[j, j + 1]]).max(), 2),
-        'largest |x| of the two streamlines either side of D = 0, which have the largest <i>')]
     return numbers
 
 
