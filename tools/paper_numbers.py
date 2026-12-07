@@ -447,6 +447,72 @@ def overstability_numbers():
     return numbers
 
 
+#tests/pressure_waves, Section 4.2.6 and Fig. pwave: a non-gravitating, pressure-supported ring at a Lindblad resonance
+def pressure_waves_numbers():
+    import pressure_analysis as pa
+    from helper_fns import Omega, Kappa
+    test_folder = os.path.join(repo_folder, 'tests', 'pressure_waves')
+    p, o = pa.load3d(test_folder)
+    sat = pa.satellite(p)
+    c = pa.dispersion_velocity(p, o)
+    ell = pa.ell(sat, c)
+    tau = pa.tau(p, sat, c, -0.01)
+    end = len(o['times']) - 1
+    x_in = (1.0 - sat.r_L)/sat.r_L
+    x_out = (1.0 + p['radial_width'] - sat.r_L)/sat.r_L
+    x_front = pa.wave_front(p, o, end, c)
+    spacing = p['radial_width']/(p['number_of_streamlines'] - 1)
+    k_wave = lambda x: np.sqrt(sat.D_L*np.abs(x))/c                     #S1
+    numbers = []
+    numbers += [('pwNstreamlines', str(p['number_of_streamlines']), 'inputs.py number_of_streamlines')]
+    numbers += [('pwNparticles', str(p['particles_per_streamline']), 'inputs.py particles_per_streamline')]
+    numbers += [('pwRmax', latex_number(1.0 + p['radial_width'], 4), '1 + inputs.py radial_width')]
+    numbers += [('pwRingMass', latex_number(p['total_ring_mass'], 3), 'inputs.py total_ring_mass')]
+    numbers += [('pwQ', latex_number(p['Q_ring'], 2), 'inputs.py Q_ring')]
+    numbers += [('pwCratio', latex_number(c/(sat.r_L*Omega(p['J2'], p['Rp'], sat.r_L)), 2),
+        'c/(r_L Omega_L), c the ring-wide mean of Q pi G sigma/kappa_a (dispersion_velocity)')]
+    numbers += [('pwM', str(sat.m), 'inputs.py satellite m')]
+    numbers += [('pwMs', latex_number(sat.mass_final, 2), 'inputs.py satellite mass_final')]
+    numbers += [('pwAs', latex_number(p['satellite']['r'], 4), 'inputs.py satellite r')]
+    numbers += [('pwRL', latex_number(sat.r_L, 4), 'fast/satellite.py r_L (L2)')]
+    numbers += [('pwXin', latex_number(x_in, 2), 'the ring inner edge\'s x')]
+    numbers += [('pwXout', latex_number(x_out, 1), 'the ring outer edge\'s x')]
+    numbers += [('pwEll', latex_number(ell, 2), 'ell = [c^2/(r_L^2 Dcal)]^{1/3} (S3)')]
+    numbers += [('pwTauOrbits', latex_number(tau/(2.0*np.pi), 2), 'tau_0.01 in orbits (S4)')]
+    numbers += [('pwOrbits', latex_number(o['times'][-1]/(2.0*np.pi), 2), 'the run\'s length in orbits')]
+    numbers += [('pwRunFraction', latex_number(o['times'][-1]/tau, 2), 'run length over tau_0.01')]
+    numbers += [('pwXfront', latex_number(x_front, 2), 'the measured wave front\'s x at the run\'s end (wave_front)')]
+    numbers += [('pwXfrontTheory', latex_number(-0.01*(o['times'][-1]/tau)**2, 2),
+        'x where tau(x) = the run\'s length: the front of S4')]
+    numbers += [('pwWavelengths', str(int(np.floor(pa.wavelengths(sat, c, x_front)))),
+        'whole wavelengths between r_L and the front at the end (S3 WKB phase/2 pi)')]
+    numbers += [('pwPerWavelength', str(int(np.floor(2*np.pi/k_wave(x_in)/spacing))),
+        'streamlines per wavelength at the ring\'s inner edge, where it is shortest (S1)')]
+    xi_edge = pa.pressure_wave(sat, c, np.array([x_in]))[0] - pa.L_L(sat)/x_in
+    numbers += [('pwkXi', latex_number(k_wave(x_in)*abs(xi_edge), 1, up=True),
+        'largest |k xi_wave|, at the inner edge (S1, S3), rounded up')]
+    x_amp = np.round(0.75*x_front, 2)
+    x, ratio, dphase = pa.compare(p, o, end, c, (x_amp, 0.0))
+    numbers += [('pwXamp', latex_number(x_amp, 2), 'inner end of the amplitude comparison, 3/4 of the front\'s x')]
+    numbers += [('pwAmpPercent', latex_number(100.0*np.median(np.abs(ratio - 1.0)), 1),
+        'median ||xi|/|xi_S3| - 1| over x_amp < x < 0 at the end, percent')]
+    numbers += [('pwAmpMaxPercent', latex_number(100.0*np.abs(ratio - 1.0).max(), 2, up=True),
+        'largest ||xi|/|xi_S3| - 1| there, percent, rounded up')]
+    x, ratio, dphase = pa.compare(p, o, end, c, pa.X_PHASE)
+    numbers += [('pwPhase', latex_number(np.abs(dphase).max(), 1, up=True),
+        'largest |arg(xi/xi_S3)| over -0.01 < x < 0 at the end, radians, rounded up')]
+    swing = []
+    for k in range(len(o['times'])//2, len(o['times'])):
+        x, ratio, dphase = pa.compare(p, o, k, c, pa.X_PHASE)
+        swing += [np.median(dphase)]
+    numbers += [('pwPhaseSwingMin', latex_number(min(swing), 1), 'smallest median arg(xi/xi_S3) over -0.01 < x < 0, last half')]
+    numbers += [('pwPhaseSwingMax', latex_number(max(swing), 1), 'largest median arg(xi/xi_S3) over -0.01 < x < 0, last half')]
+    x, ratio, dphase = pa.compare(p, o, end, c, (-0.0205, -0.0195))
+    numbers += [('pwPhaseLag', latex_number(abs(np.median(dphase)), 1), '|median arg(xi/xi_S3)| near x = -0.02 at the end, radians')]
+    assert np.median(dphase) < 0, 'the simulated phase is expected to lag S3 at x = -0.02'
+    return numbers
+
+
 #write one test's macros
 def write_numbers(test, numbers):
     path = os.path.join(numbers_folder, test + '.tex')
@@ -462,7 +528,7 @@ def write_numbers(test, numbers):
 #the tests that supply numbers, and their functions
 producers = {'vertical_resonance': vertical_resonance_numbers, 'bending_waves': bending_waves_numbers,
              'lindblad_resonance': lindblad_resonance_numbers, 'density_waves': density_waves_numbers,
-             'overstability': overstability_numbers}
+             'overstability': overstability_numbers, 'pressure_waves': pressure_waves_numbers}
 
 #parse the command line
 parser = argparse.ArgumentParser()

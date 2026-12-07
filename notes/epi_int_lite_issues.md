@@ -9,23 +9,24 @@ not there, unless noted. Changes made by the Python 3 port itself are in `port_c
 The fixes are applied at run time (`tools/patches.py`, called from a test's `inputs.py`) or in the
 faster driver (`fast/epi_int_3d.py`). The ring-gravity fixes (issues 7 and 9) are on by default in
 `fast/epi_int_3d.py` since 2026-10-24, and so are the seam fix (issue 10), the shear-torque fix
-(issue 12, since 2026-11-25), the viscosity-gating fix (issue 6, since 2026-11-25) and the Toomre fix (issue 13, since 2026-12-05); its input `epi_int_lite_gravity = True` turns them all off. The
+(issue 12, since 2026-11-25), the viscosity-gating fix (issue 6, since 2026-11-25), the Toomre fix (issue 13, since 2026-12-05), the outer-edge fix (issue 4, since 2026-12-05) and the nearest-particle stencil (issue 11, since 2026-12-06); its input `epi_int_lite_gravity = True` turns them all off. The
 others, except the crossing check, are opt-in. So the reference driver, and `fast/epi_int_3d.py`
 with `epi_int_lite_gravity = True`, give epi_int_lite's results bit for bit.
 
 | issue | what is wrong | fix | changes results? |
 |---|---|---|---|
 | 1 | the streamline-crossing check misfires near θ = ±π and stops runs | `patches.apply()` | no (only when a run stops) |
-| 4 | the outer edge's viscous/pressure flux is taken at the wrong longitudes | `patches.apply(fix_edge='own')` | slightly |
+| 4 | the outer edge's viscous/pressure flux is taken at the wrong longitudes | `patches.apply(fix_edge='own')`; `fast/epi_int_3d.py` input `fix_edge` (default on) | slightly; with pressure, it stabilizes the outer edge |
 | 6 | bulk viscosity is skipped when shear viscosity is 0, and shear's radial stress when bulk is 0 | `patches.apply(fix_viscosity=True)`; `fast/epi_int_3d.py` input `fix_viscosity` (default on) | only with one viscosity off |
 | 7 | each streamline's gravity uses the perturbed particle's linear density λ, not its own | input `fix_lambda` (`fast/epi_int_3d.py` only; default on) | slightly |
 | 9 | the wire's pull is measured at the crossing point, and its direction taken from the velocity | inputs `nearpoint`, `shape_slope` (`fast/epi_int_3d.py` only; default on) | slightly (m = 1); by ~m for m ≥ 2 |
 | 10 | `delta_f` pairs the first and last particle of a streamline without the 2π offset: surface-density plots made from unwrapped arrays notch at θ = ±π, and the viscous forces on the particles beside θ = ±π are off by up to a few % | `patches.apply(fix_seam=True)`; `fast/epi_int_3d.py` input `fix_seam` (default on) | the plots, yes; the evolution, no (≤ 6×10⁻⁵ in q) |
+| 11 | interpolation stencils are centred on the same-index particle, up to Δθ away, not on the nearest | `fast/epi_int_3d.py` input `fix_stencil` (default on; `fast/kernels.py`) | slightly for smooth fields; with pressure, it suppresses a particle-scale sawtooth |
 | 12 | the interior shear-viscous acceleration is −(1/σ)∂(F/r)/∂r, not hahn13's −(1/σr)∂F/∂r: an extra F/σr² on every interior particle | `patches.apply(fix_shear_torque=True)`; `fast/epi_int_3d.py` input `fix_shear_torque` (default on) | slightly (net torque ≲ the ring's fractional width × the edge torques) |
+| 13 | the dispersion velocity c is set from Q with Ω rather than Toomre's κ | `patches.apply_toomre()`; `fast/epi_int_3d.py` input `fix_toomre` (default on) | c smaller by κ/Ω ≈ 0.4% |
 
 Still open: closely spaced eccentric streamlines go unstable when sampled by too few particles
-(issue 3), properties of the pressure and viscosity scheme (issue 5), and index-based interpolation
-stencils, harmless so far (issue 11). Issue 8, the omitted pull
+(issue 3) and properties of the pressure and viscosity scheme (issue 5). Issue 8, the omitted pull
 of a particle's own streamline, was a deliberate choice and stays as it is for now. Issue 2 was an outdated
 test input, fixed in this repo's copy.
 
@@ -130,8 +131,13 @@ test input, fixed in this repo's copy.
   inner edge and keeps the edges symmetric, while hahn13's literal p(r − Δ) does not. The only
   error is the longitudes, which adds a little raggedness (×3) and nothing else visible.
 - **Effect on hahn25:** probably negligible (smooth streamlines, Nt = 241); not checked.
-- **Fix:** `A[-1] = P[-1]/lambda_[-1]`: `tools/patches.py`, `apply(fix_edge='own')` (opt-in; the
-  table's second row). Not yet in a kernel or a regression test. Minor. Fixed (opt-in).
+- **Fix:** `A[-1] = P[-1]/lambda_[-1]`: `tools/patches.py` `A_P_own`, `apply_edge()` or `apply(fix_edge='own')`
+  (the table's second row).
+- **Update, 2026-12-05:** not minor with ring pressure. In `tests/pressure_waves` (a non-gravitating ring with
+  c/rΩ = 5×10⁻⁵, 800 streamlines) the outer edge went unstable within about 60 orbits as coded, and stayed stable with
+  the fix. `fast/epi_int_3d.py` now applies it by default (input `fix_edge`, off with `epi_int_lite_gravity = True`);
+  `tests/test_pressure.py::test_outer_edge`. Paper Appendix A, "Outer edge". It changes the viscous runs' outer edges,
+  which are rerun with the issue 11 fix.
 
 ## 5. Ring-pressure scheme: omitted term and two properties of the discretization
 
@@ -302,20 +308,29 @@ pressure, pressure gets a deep dive then (physics and code) before it is relied 
 ## 11. Interpolation stencils are chosen by particle index, not by longitude
 
 - **Found:** GPT's code review of `fast/bookkeeping.py` (`reviews/2026-11-08-code-gpt.md`, finding 1;
-  verdict in `reviews/2026-11-08-code-verdicts.json`), 2026-11-08.
-- **What:** `interpolate_fn` takes the neighbour streamline's particles j − 1, j, j + 1 as the
-  three-point Lagrange stencil for particle j, assuming same-index particles on neighbouring streamlines
-  stay near the same longitude. If they drift apart by more than a particle spacing 2π/Nt, the stencil
-  no longer brackets the target and the interpolation becomes extrapolation. Everything built on
-  `interpolate_fn` assumes this: the crossing check (`fast/bookkeeping.crossed`), `delta_f` and so the
-  viscous and pressure forces, and the surface density.
-- **How large:** in the final states of our runs the largest offset is 1.37 particle spacings
-  (`tests/self_confining`, 135,000 orbits, Nt = 241) and 0.78 (`tests/bending_waves`, 3,500 orbits),
-  measured 2026-11-08. So the stencil brackets or nearly brackets the target, and the streamlines are
-  smooth on that scale; no effect has been seen.
+  verdict in `reviews/2026-11-08-code-verdicts.json`), 2026-11-08. Its effect found 2026-12-05, when the
+  pressure-wave test (`tests/pressure_waves`) went unstable.
+- **What:** `interpolate_fn`, and the gravity kernel that copies it, take the other streamline's particles
+  j − 1, j, j + 1 as the three-point Lagrange stencil for particle j. Each streamline is sorted by longitude from
+  −π, so its particle j lies at −π + (j + δ)Δθ with 0 ≤ δ < 1, Δθ = 2π/N_t, and the same-index particle of any
+  other streamline is offset by less than Δθ (not more: the 2026-11-08 description, "extrapolation", was wrong).
+  The stencil always brackets the target, but its middle particle can be up to Δθ away rather than Δθ/2. A parabola
+  through a particle-scale zigzag (+1, −1, +1) evaluated u from its middle particle gives 1 − 2u², which has the
+  wrong sign for Δθ/2 < u < Δθ/√2, where a neighbor is nearer (the zigzag's smooth interpolant is cos πu). For
+  smooth fields the two stencils are equally accurate.
+- **How large:** with gravity the restoring force across one streamline spacing is about 0.09κ², and no effect has
+  been seen. With pressure it is (c/Δ)² ≈ 4κ² in `tests/pressure_waves` (1600 streamlines), which amplified an
+  azimuthal sawtooth (m ≈ N_t/2) until the streamlines crossed, after ~280 orbits. With the fix the run is stable
+  for 600 orbits. The viscous ringlets' sawtooth of Appendix B may share the cause (to be tested).
 - **Origin:** epi_int_lite's helper_fns; epi_int (IDL) not checked.
-- **Fix:** none needed yet. To do: a check of the largest same-index offset in the regression tests, so
-  a run where streamlines shear apart is caught.
+- **Fix:** `fast/kernels.py` centres the stencil on the particle nearest in longitude: each streamline's phase, the
+  circular mean of θ_k − kΔθ, gives each pair of streamlines one whole-particle shift (for evenly spaced particles,
+  each particle's nearest), for ring gravity (the kernels' `nearest` option) and for pressure and viscosity
+  (`interpolate_nearest`, which replaces `helper_fns.interpolate_fn`). `fast/epi_int_3d.py` applies it by default
+  (input `fix_stencil`, off with `epi_int_lite_gravity = True`), 2026-12-06. With aligned streamlines it is the
+  reference bit for bit. It costs about 10% (3D gravity) to 20% (planar) more in the gravity kernel at N_t = 20,
+  nothing measurable at N_t = 100; `tests/test_stencil.py` tests it. The crossing check (`bookkeeping.crossed`)
+  still uses the index stencil; it brackets the target, which is all a crossing check needs.
 
 ## 12. The interior shear-viscous acceleration is −(1/σ)∂(F/r)/∂r, not −(1/σr)∂F/∂r
 

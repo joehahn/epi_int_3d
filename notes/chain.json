@@ -1314,7 +1314,7 @@
     "eq:G3",
     "eq:G14"
    ],
-   "note": "planar ring gravity, with the nearpoint and shape_slope options"
+   "note": "planar ring gravity, with the nearpoint and shape_slope options; nearest option (issue 11)"
   },
   {
    "id": "code:ring_gravity_3d",
@@ -1324,7 +1324,7 @@
     "eq:G16",
     "eq:G17"
    ],
-   "note": "3D ring gravity, the paper's recipe"
+   "note": "3D ring gravity, the paper's recipe; nearest option (issue 11)"
   },
   {
    "id": "code:satellite_laplace",
@@ -1768,7 +1768,9 @@
     "sympy:G17",
     "code:ring_gravity_3d",
     "test:kernels",
-    "paper:eqn:wire_Acomp"
+    "paper:eqn:wire_Acomp",
+    "code:stencil",
+    "test:stencil"
    ],
    "note": "how the code computes ring gravity"
   },
@@ -2199,9 +2201,12 @@
    "needs": [
     "code:ring_pressure",
     "code:toomre",
-    "eq:P5"
+    "eq:P5",
+    "code:edge_own",
+    "code:stencil",
+    "claim:pressure_wave_result"
    ],
-   "note": "Section 3.2: p = c^2 sigma (hahn13 Eqs. 23-25), normal to the streamline, c = <Q pi G sigma/kappa> (Toomre); off (Q_ring < 0) in every Section 4 test"
+   "note": "Section 3.2: p = c^2 sigma (hahn13 Eqs. 23-25), normal to the streamline, c = <Q pi G sigma/kappa> (Toomre); tested in Section 4.2.6 (tests/pressure_waves), off (Q_ring < 0) in the other Section 4 tests"
   },
   {
    "id": "code:toomre",
@@ -2211,6 +2216,61 @@
     "eq:P5"
    ],
    "note": "epi_int_3d's default (fix_toomre); issue 13"
+  },
+  {
+   "id": "code:edge_own",
+   "kind": "code",
+   "anchor": "tools/patches.py::A_P_own",
+   "needs": [
+    "eq:P3"
+   ],
+   "note": "epi_int_3d's default (fix_edge); issue 4"
+  },
+  {
+   "id": "test:outer_edge",
+   "kind": "test",
+   "anchor": "tests/test_pressure.py::test_outer_edge",
+   "needs": [
+    "code:edge_own"
+   ],
+   "check": "uv run pytest -q tests/test_pressure.py"
+  },
+  {
+   "id": "claim:outer_edge_lite",
+   "kind": "claim",
+   "anchor": "paper/epi_int_3d.tex@evaluates the outer streamline's edge acceleration",
+   "needs": [
+    "code:edge_own"
+   ],
+   "note": "Appendix A 'Outer edge' (issue 4)"
+  },
+  {
+   "id": "code:stencil",
+   "kind": "code",
+   "anchor": "fast/kernels.py::_interpolate_nearest",
+   "needs": [],
+   "note": "issue 11: interpolation through the particles nearest in longitude, for pressure and viscosity (helper_fns.interpolate_fn); the gravity kernels' nearest option; epi_int_3d's default (fix_stencil)"
+  },
+  {
+   "id": "test:stencil",
+   "kind": "test",
+   "anchor": "tests/test_stencil.py",
+   "needs": [
+    "code:stencil",
+    "code:ring_gravity",
+    "code:ring_gravity_3d"
+   ],
+   "check": "uv run pytest -q tests/test_stencil.py"
+  },
+  {
+   "id": "claim:stencil_lite",
+   "kind": "claim",
+   "anchor": "paper/epi_int_3d.tex@interpolates the perturbing streamline (Section",
+   "needs": [
+    "code:stencil",
+    "test:stencil"
+   ],
+   "note": "Appendix A 'Interpolation' (issue 11): the parabola's sign is wrong between dtheta/2 and dtheta/sqrt(2)"
   },
   {
    "id": "test:pressure",
@@ -2875,7 +2935,9 @@
     "code:viscous_damping_numbers",
     "code:ring_shear_viscosity_hahn13",
     "code:ring_bulk_viscosity",
-    "code:viscosity_gating"
+    "code:viscosity_gating",
+    "code:edge_own",
+    "code:stencil"
    ],
    "note": "Section 4.2.4; from tests/density_waves' output; Section 4.2.5 from its viscous runs"
   },
@@ -3127,10 +3189,11 @@
   {
    "id": "claim:lite_differences",
    "kind": "claim",
-   "anchor": "paper/epi_int_3d.tex@differs from \\code{epi\\_int\\_lite}'s in three ways",
+   "anchor": "paper/epi_int_3d.tex@describes how this acceleration differs from",
    "needs": [
     "claim:direction"
-   ]
+   ],
+   "note": "Section 3.1.2 now only points to Appendix A (2026-12-05)"
   },
   {
    "id": "eq:O6",
@@ -3141,7 +3204,7 @@
     "eq:L5",
     "eq:L7"
    ],
-   "note": "viscous damping of a density wave, nu ∝ sigma^beta, kappa != Omega; Shu at beta=-1, SCL16 at kappa=Omega"
+   "note": "viscous damping of a density wave, nu \u221d sigma^beta, kappa != Omega; Shu at beta=-1, SCL16 at kappa=Omega"
   },
   {
    "id": "sympy:O6",
@@ -3224,7 +3287,9 @@
     "code:dw_damping_ratio",
     "code:dw_damping_length",
     "sympy:O6",
-    "code:figstyle"
+    "code:figstyle",
+    "code:edge_own",
+    "code:stencil"
    ]
   },
   {
@@ -3358,7 +3423,7 @@
     "eq:O3",
     "eq:O6"
    ],
-   "note": "growth rate of axisymmetric epicyclic waves, nu ∝ sigma^beta, kappa != Omega; shares O6's nu_eff"
+   "note": "growth rate of axisymmetric epicyclic waves, nu \u221d sigma^beta, kappa != Omega; shares O6's nu_eff"
   },
   {
    "id": "sympy:O7",
@@ -3463,7 +3528,9 @@
     "code:ring_shear_viscosity_hahn13",
     "code:ring_bulk_viscosity",
     "code:viscosity_gating",
-    "code:seed_mode"
+    "code:seed_mode",
+    "code:edge_own",
+    "code:stencil"
    ],
    "note": "Appendix B; from tests/overstability's runs"
   },
@@ -3483,7 +3550,9 @@
     "code:os_measured_growth",
     "code:os_growth_per_K",
     "sympy:O7",
-    "code:figstyle"
+    "code:figstyle",
+    "code:edge_own",
+    "code:stencil"
    ]
   },
   {
@@ -3560,6 +3629,254 @@
     "paper:eqn:overstability"
    ],
    "note": "m = 0 gives O7; at x = 0 gamma = -k^2/2 times the bracket"
+  },
+  {
+   "id": "eq:S1",
+   "kind": "equation",
+   "anchor": "notes/equations.md#S1",
+   "needs": [
+    "eq:P2",
+    "eq:L3"
+   ]
+  },
+  {
+   "id": "eq:S2",
+   "kind": "equation",
+   "anchor": "notes/equations.md#S2",
+   "needs": [
+    "eq:S1"
+   ]
+  },
+  {
+   "id": "eq:S3",
+   "kind": "equation",
+   "anchor": "notes/equations.md#S3",
+   "needs": [
+    "eq:S1",
+    "eq:L4",
+    "eq:L7"
+   ]
+  },
+  {
+   "id": "eq:S4",
+   "kind": "equation",
+   "anchor": "notes/equations.md#S4",
+   "needs": [
+    "eq:S1",
+    "eq:S2"
+   ]
+  },
+  {
+   "id": "sympy:S1",
+   "kind": "sympy",
+   "anchor": "notes/sympy/pressure_wave.py#S1",
+   "needs": [
+    "eq:S1"
+   ],
+   "check": "uv run python notes/sympy/pressure_wave.py"
+  },
+  {
+   "id": "sympy:S2",
+   "kind": "sympy",
+   "anchor": "notes/sympy/pressure_wave.py#S2",
+   "needs": [
+    "eq:S2"
+   ],
+   "check": "uv run python notes/sympy/pressure_wave.py"
+  },
+  {
+   "id": "sympy:S3",
+   "kind": "sympy",
+   "anchor": "notes/sympy/pressure_wave.py#S3",
+   "needs": [
+    "eq:S3"
+   ],
+   "check": "uv run python notes/sympy/pressure_wave.py"
+  },
+  {
+   "id": "sympy:S4",
+   "kind": "sympy",
+   "anchor": "notes/sympy/pressure_wave.py#S4",
+   "needs": [
+    "eq:S4"
+   ],
+   "check": "uv run python notes/sympy/pressure_wave.py"
+  },
+  {
+   "id": "code:pw_dispersion_velocity",
+   "kind": "code",
+   "anchor": "tests/pressure_analysis.py::dispersion_velocity",
+   "needs": [
+    "code:toomre"
+   ],
+   "note": "test helper: c as epi_int_3d sets it, the ring-wide mean of Q pi G sigma/kappa_a"
+  },
+  {
+   "id": "code:pressure_wave",
+   "kind": "code",
+   "anchor": "tests/pressure_analysis.py::pressure_wave",
+   "needs": [
+    "eq:S3"
+   ],
+   "note": "test helper: Ward (1986) forced pressure wave, Gi - i Ai"
+  },
+  {
+   "id": "code:pw_tau",
+   "kind": "code",
+   "anchor": "tests/pressure_analysis.py::tau",
+   "needs": [
+    "eq:S4"
+   ]
+  },
+  {
+   "id": "code:pw_wavelengths",
+   "kind": "code",
+   "anchor": "tests/pressure_analysis.py::wavelengths",
+   "needs": [
+    "eq:S3"
+   ]
+  },
+  {
+   "id": "code:pw_compare",
+   "kind": "code",
+   "anchor": "tests/pressure_analysis.py::compare",
+   "needs": [
+    "code:simulated_xi",
+    "code:pressure_wave"
+   ]
+  },
+  {
+   "id": "code:pw_wave_front",
+   "kind": "code",
+   "anchor": "tests/pressure_analysis.py::wave_front",
+   "needs": [
+    "code:pw_compare"
+   ]
+  },
+  {
+   "id": "figure:pressure_wave",
+   "kind": "figure",
+   "anchor": "paper/figures/pressure_wave.py",
+   "needs": [
+    "code:satellite",
+    "code:velocity_kick",
+    "code:drift",
+    "code:ring_pressure",
+    "code:toomre",
+    "code:edge_own",
+    "code:stencil",
+    "code:simulated_xi",
+    "code:pressure_wave",
+    "code:pw_dispersion_velocity",
+    "code:pw_tau",
+    "sympy:S3",
+    "sympy:S4",
+    "code:figstyle"
+   ]
+  },
+  {
+   "id": "notebook:pressure_waves",
+   "kind": "notebook",
+   "anchor": "tests/pressure_waves/pressure_waves.ipynb",
+   "needs": [
+    "code:satellite",
+    "code:velocity_kick",
+    "code:drift",
+    "code:ring_pressure",
+    "code:toomre",
+    "code:edge_own",
+    "code:stencil",
+    "figure:pressure_wave",
+    "code:pw_compare",
+    "code:pw_wave_front",
+    "code:pw_wavelengths",
+    "code:pw_tau"
+   ]
+  },
+  {
+   "id": "code:pressure_waves_numbers",
+   "kind": "code",
+   "anchor": "tools/paper_numbers.py::pressure_waves_numbers",
+   "needs": [
+    "code:pw_compare",
+    "code:pw_wave_front",
+    "code:pw_tau",
+    "code:pw_wavelengths",
+    "code:pw_dispersion_velocity",
+    "code:pressure_wave",
+    "eq:S1",
+    "eq:S3",
+    "eq:S4"
+   ]
+  },
+  {
+   "id": "numbers:pressure_waves",
+   "kind": "numbers",
+   "anchor": "paper/numbers/pressure_waves.tex",
+   "needs": [
+    "code:latex_number",
+    "code:pressure_waves_numbers",
+    "code:satellite",
+    "code:velocity_kick",
+    "code:drift",
+    "code:ring_pressure",
+    "code:toomre",
+    "code:edge_own",
+    "code:stencil"
+   ],
+   "note": "Section 4.2.6, from tests/pressure_waves"
+  },
+  {
+   "id": "claim:pressure_wave_theory",
+   "kind": "claim",
+   "anchor": "paper/epi_int_3d.tex@A satellite also launches a spiral density wave in a ring that has pressure",
+   "needs": [
+    "sympy:S1",
+    "sympy:S2",
+    "sympy:S3",
+    "sympy:S4"
+   ],
+   "note": "Section 4.2.6: dispersion, group velocity, Eqn. (B9) of Ward 1986, tau(x)"
+  },
+  {
+   "id": "claim:pressure_wave_setup",
+   "kind": "claim",
+   "anchor": "paper/epi_int_3d.tex@streamlines of \\pwNparticles\\ particles each",
+   "needs": [
+    "numbers:pressure_waves",
+    "notebook:pressure_waves"
+   ],
+   "notebook": [
+    "pressure_waves#test17"
+   ]
+  },
+  {
+   "id": "claim:pressure_wave_result",
+   "kind": "claim",
+   "anchor": "paper/epi_int_3d.tex@shows the wave, with $\\xi$ measured as in Section",
+   "needs": [
+    "numbers:pressure_waves",
+    "figure:pressure_wave",
+    "notebook:pressure_waves",
+    "paper:fig:pwave"
+   ],
+   "note": "amplitude, phase, the lag beyond x = -0.01 attributed to D ~ Dcal x (checked in notes only: the exact-D WKB phase)",
+   "notebook": [
+    "pressure_waves#test16",
+    "pressure_waves#test18"
+   ]
+  },
+  {
+   "id": "paper:fig:pwave",
+   "kind": "paper",
+   "anchor": "paper/epi_int_3d.tex#fig:pwave",
+   "needs": [
+    "figure:pressure_wave",
+    "sympy:S3"
+   ],
+   "notebook": [
+    "pressure_waves#test16"
+   ]
   }
  ]
 }

@@ -10,7 +10,7 @@ unchanged. Used by explore/run.py and by tests/nominal/inputs.py.
   zero over a fraction f of the width at each edge, so the initial sigma has no step at the edges.
 - fix_edge='own' gives the outer streamline its own one-sided pressure or viscous flux at its own
   longitudes, the mirror image of the inner edge (issue 4); fix_edge='hahn13' instead uses hahn13's
-  p(r - Delta), the inner neighbor's flux at the outer particles' longitudes.
+  p(r - Delta), the inner neighbor's flux at the outer particles' longitudes. fast/epi_int_3d.py applies 'own' by default.
 - fix_viscosity=True computes the viscous accelerations whenever either viscosity is on (issue 6):
   the reference skips bulk viscosity when shear_viscosity = 0 and pressure is off, and skips shear
   viscosity's radial stress when bulk_viscosity = 0. Runs with both viscosities on, or both off,
@@ -281,13 +281,23 @@ def apply(taper=None, fix_edge=None, fix_viscosity=False, fix_seam=False, fix_sh
         apply_viscosity()
     if fix_seam:
         apply_seam()
-    if fix_edge is not None:
+    if fix_edge == 'own':
+        apply_edge()
+    elif fix_edge is not None:
         print('outer-edge flux fixed (issue 4):', fix_edge)
-        helper_fns.A_P = {'own': A_P_own, 'hahn13': A_P_hahn13}[fix_edge]
+        helper_fns.A_P = {'hahn13': A_P_hahn13}[fix_edge]
     if taper is not None and not getattr(helper_fns.initialize_streamline, 'tapered', False):
         print('edge taper fraction =', taper)
         helper_fns.initialize_streamline = tapered(helper_fns.initialize_streamline, taper)
         helper_fns.initialize_streamline.tapered = True
+
+
+def apply_edge():
+    """Fix issue 4: the outer streamline's pressure or viscous edge acceleration from its own flux at its own particles'
+    longitudes, the mirror image of the inner edge; idempotent."""
+    if helper_fns.A_P is not A_P_own:
+        print('outer-edge flux fixed (issue 4): own')
+        helper_fns.A_P = A_P_own
 
 
 def apply_viscosity():

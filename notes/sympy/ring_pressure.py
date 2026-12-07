@@ -50,6 +50,12 @@ ps = sp.symbols(f'p0:{N}')
 F = -ps[0] + ps[N - 2] + sum(-(ps[j + 1] - ps[j - 1])/2 for j in range(1, N - 1))
 check('P3: net radial pressure force of the coded scheme = (-p_0 + p_1 + p_{N-2} - p_{N-1})/2',
       F - (-ps[0] + ps[1] + ps[N - 2] - ps[N - 1])/2)
+# epi_int_lite (A_P) and epi_int_3d (patches.A_P_own, issue 4) both use the outer streamline's own pressure,
+# A_{N-1} = p_{N-1}/lambda, the mirror image of the inner edge; the net force is then (-p_0 + p_1 - p_{N-2} + p_{N-1})/2,
+# again O(Delta dp/dr) at each edge, now symmetric between the edges
+F_own = -ps[0] + ps[N - 1] + sum(-(ps[j + 1] - ps[j - 1])/2 for j in range(1, N - 1))
+check('P3: net radial pressure force with the own outer edge = (-p_0 + p_1 - p_{N-2} + p_{N-1})/2',
+      F_own - (-ps[0] + ps[1] - ps[N - 2] + ps[N - 1])/2)
 
 # --- P4: the coded components A_r = A v_theta/v, A_theta = -A v_r/v are perpendicular to the velocity,
 #     i.e. pressure acts normal to the streamline (hahn13: A_p,r ~ A_p, A_p,theta ~ -A_p v_r/v_theta) ---

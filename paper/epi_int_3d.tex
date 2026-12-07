@@ -20,6 +20,7 @@
 \input{numbers/lindblad_resonance}
 \input{numbers/density_waves}
 \input{numbers/overstability}
+\input{numbers/pressure_waves}
 
 %journal
 \received{not yet}
@@ -341,33 +342,25 @@ and the wire's acceleration of the particle, Eqn.\ (\ref{eqn:wire_Ag}), points a
 %lambda = m_r Omega_a/(2 pi N_r v) is source/helper_fns.py get_lambda; its m >= 2 limit is in notes/phase2/streamline_gravity.md
 The particles' coordinates are stored in arrays whose rows
 are the streamlines, and every timestep, before the accelerations are computed, the particles in each
-row are sorted by longitude. Because the streamlines are nearly concentric, the particle in row $a'$
-that has the perturbed particle's column index lies at nearly the same longitude, so it and its
-neighbor on either side bracket $\theta$, or nearly so, provided that neighboring streamlines' particles do
-not drift apart in longitude by much more than the spacing between particles.
+row are sorted by longitude. Neighboring streamlines orbit at slightly different rates, so the particle in row $a'$
+that has the perturbed particle's column index drifts ahead of it or behind, by up to the particles' spacing in
+longitude $\Delta\theta = 2\pi/N_t$ where $N_t$ is the number of particles per streamline, before the sorting brings
+them back into line. \code{Epi\_int\_3d} therefore uses the particle in row $a'$ that is nearest in longitude to the
+perturbed particle, which lies within $\pm\Delta\theta/2$ of $\theta$, and its neighbor on either side.
 Lagrange polynomials fit to those three particles then provide, by interpolation to $\theta$, the
 crossing point's $r'(\theta)$ and $z'(\theta)$ and hence $d_r$ and $d_z$, the linear density
 $\lambda'(\theta)$, and, from the polynomials' derivatives, the slopes $s_r$ and $s_z$ of
 Eqn.\ (\ref{eqn:wire_slopes}), and Eqns.\ (\ref{eqn:wire_Acomp}) then provide the
 acceleration. This is repeated for every perturbing streamline, and the sum is the particle's acceleration due to
-ring gravity. Note that $\lambda'$ is evaluated at the crossing point rather than at the near point,
+ring gravity. Pressure and viscosity use the same interpolation (Sections \ref{sec:pressure} and \ref{sec:viscosity}).
+Note that $\lambda'$ is evaluated at the crossing point rather than at the near point,
 which is justified since Eqn.\ (\ref{eqn:wire_phi}) assumes that $\lambda'$ varies insignificantly over
 distances of several $\Delta$ along the streamline, while the near point lies only
 $|\mathbf{d}_1| \ll \Delta$ from the crossing point (Section \ref{sec:wire}).
 
 Each particle's linear density is that of a stationary streamline of mass $m_r/N_r$ whose particles move at the
 particle's speed $v$, $\lambda = m_r\Omega_a/2\pi N_rv$, as in \code{epi\_int\_lite} \citep{H25}, where $m_r$ is the
-ring's mass and $N_r$ its number of streamlines. A streamline whose shape is a pattern that rotates at $\Omega_p$ is not
-stationary, so near an $m$-armed resonance this underestimates the variation of $\lambda$ along the streamline by a
-factor of about $m$. But in a tightly wound wave, whose wavenumber has $|k|r \gg m$, that variation is smaller, by a
-factor of order $m/|k|r$, than the variation in surface density due to the radial compression of neighboring
-streamlines, so the error is negligible here.
-
-The acceleration of Eqns.\ (\ref{eqn:wire_Acomp}) differs from \code{epi\_int\_lite}'s in three ways
-(Appendix \ref{sec:appendix_wire2d}). The one that matters for spiral waves is the wire's direction:
-\code{epi\_int\_lite} takes it from the streamline's velocity rather than its shape, which near an $m$-armed resonance
-underestimates the streamline's tilt, and with it the tangential pull that transports angular momentum between
-streamlines, by a factor of about $m$.
+ring's mass and $N_r$ its number of streamlines. Appendix \ref{sec:appendix_wire2d} describes how this acceleration differs from \code{epi\_int\_lite}'s.
 
 \subsection{Pressure}
 \label{sec:pressure}
@@ -388,10 +381,10 @@ accelerates the particle by
 perpendicular to its streamline, so $A_{p,r} = A_pv_\theta/v$ and $A_{p,\theta} = -A_pv_r/v$ where $v$ is the
 particle's speed. The dispersion $c$ is constant, set at the start to the ring-wide mean of $Q\pi G\sigma/\kappa_a$
 where $Q = c\kappa_a/\pi G\sigma$ is the ring's Toomre parameter \citep{T64}. The derivative $\partial p/\partial r$ is a finite difference across
-adjacent streamlines at the particle's longitude. At the ring's inner edge $A_p = -p/\lambda$, and at its outer edge
-$A_p = p_-/\lambda$ where $p_-$ is the pressure at the adjacent interior streamline. None of the
-tests in Section \ref{sec:waves} use pressure. Its treatment in three dimensions, and a test against the theory of
-spiral density waves in a non-gravitating, pressure-supported gas disk, will be completed later.
+adjacent streamlines at the particle's longitude. At the ring's inner and outer edges $A_p = \mp p/\lambda$, with $p$
+computed across the gap to the adjacent streamline. Section \ref{sec:pressure_ring} tests the pressure against the
+theory of spiral density waves in a non-gravitating, pressure-supported ring. Its treatment in three dimensions will
+be completed later.
 
 \subsection{Viscosity}
 \label{sec:viscosity}
@@ -424,9 +417,9 @@ where $\nu_b$ is the bulk viscosity. $G$ acts as a one-dimensional pressure, so 
     A_{\nu,r} = -\frac{1}{\sigma}\frac{\partial G}{\partial r}.
 \end{equation}
 These are Eqns.\ (26)--(29) of \cite{HS13}, and the derivatives are finite differences across adjacent streamlines
-at the particle's longitude. At the ring's inner edge, where no streamline lies interior, $A_{\nu,\theta} = -F/\lambda r$ and
-$A_{\nu,r} = -G/\lambda$, while at the outer edge $A_{\nu,\theta} = F_-/\lambda r$ and $A_{\nu,r} = G_-/\lambda$ where
-$F_-$ and $G_-$ are evaluated at the adjacent interior streamline. These accelerations ignore the particles' vertical motions, and a later revision will
+at the particle's longitude. At the ring's inner and outer edges, where no streamline lies beyond,
+$A_{\nu,\theta} = \mp F/\lambda r$ and $A_{\nu,r} = \mp G/\lambda$, with $F$ and $G$ computed across the gap to the
+adjacent streamline. These accelerations ignore the particles' vertical motions, and a later revision will
 include the effects of $z\ne0$ motions, such as a vertical viscosity that would damp bending waves.
 
 \subsection{Advancing the particles}
@@ -441,8 +434,8 @@ timestep. The drift converts coordinates to elements (Section \ref{sec:coords2el
 $M \rightarrow M + \kappa_a\Delta t$ and $\Omega \rightarrow \Omega + (\Omega_a - \nu_a)\Delta t$, and
 converts back, so it follows the first-order unperturbed motion of Eqns.\ (\ref{eqn:inplane}) and (\ref{eqn:zvz})
 exactly and adds no error of its own.
-Its vertical part is simply a rotation of $(z, v_z/\nu_a)$ through the angle $\Delta\theta - (\Omega_a - \nu_a)\Delta t$,
-where $\Delta\theta$ is the drift's change in the particle's longitude. Before and after each drift, small shifts of the
+Its vertical part is simply a rotation of $(z, v_z/\nu_a)$ through the drift's change in the particle's longitude
+less $(\Omega_a - \nu_a)\Delta t$. Before and after each drift, small shifts of the
 particles' coordinates account for the planet's motion about the system's center of mass \citep{C99}.
 
 \subsection{Resolution}
@@ -968,6 +961,71 @@ $x_{\rm vis}$ from Eqn.\ (\ref{eqn:dw_xvis}).}
 \label{fig:viscdamp}
 \end{figure}
 
+\subsubsection{A pressure-supported ring at a Lindblad resonance}
+\label{sec:pressure_ring}
+
+%equations S1-S4 of notes/sympy/pressure_wave.py; numbers from tests/pressure_waves by tools/paper_numbers.py;
+%figure by figures/pressure_wave.py (pressure_waves.ipynb tests 16-19)
+A satellite also launches a spiral density wave in a ring that has pressure but no self-gravity, which tests the
+pressure acceleration of Section \ref{sec:pressure}. A radial displacement $\xi$ changes the surface density by
+$-\sigma\,d\xi/dr$, and Eqn.\ (\ref{eqn:pressure_A}) then adds the acceleration $c^2d^2\xi/dr^2$, which is $-c^2k^2\xi$
+for a wave. So the dispersion relation is
+\begin{equation}
+    \label{eqn:pw_disp}
+    D = -c^2k^2,
+\end{equation}
+which differs from Eqn.\ (\ref{eqn:dw_disp}) in sign, since pressure strengthens the in-plane restoring force. The
+wave's group velocity is $c_g = -c^2k/\omega_m$, so the trailing wave, $k > 0$, travels inward into the region
+$x < 0$ where $D < 0$. With $k^2 = -d^2/dr^2$ and $D \simeq {\cal D}x$, the forced wave obeys
+\begin{equation}
+    \label{eqn:pw_ode}
+    x\xi - \ell^3\frac{d^2\xi}{dx^2} = L_L,
+\end{equation}
+where $\ell = [c^2/(r_L^2{\cal D})]^{1/3}$ is the resonance zone's width in $x$ and $L_L$ is as in
+Eqn.\ (\ref{eqn:lres_ode}). Its solution is (Eqn.\ (B9) of \citealt{W86}, whose convention is the complex conjugate of
+this one)
+\begin{equation}
+    \label{eqn:pw_xi}
+    \xi(x) = \frac{\pi L_L}{\ell}\left[{\rm Gi}(z) - i{\rm Ai}(z)\right],
+\end{equation}
+where $z = x/\ell$, ${\rm Ai}$ is the Airy function and ${\rm Gi}$ is Scorer's function. Far from resonance this is
+again $\xi_{\rm forced} = L_L/x$ plus, at $x \ll -\ell$ only, a wave whose wavelength $2\pi c/({\cal D}|x|)^{1/2}$
+shrinks slowly inward, as $|x|^{-1/2}$. That wave reaches $x < 0$ after the time
+\begin{equation}
+    \label{eqn:pw_tau}
+    \tau(x) \simeq \frac{2\kappa_ar_L|x|^{1/2}}{c{\cal D}^{1/2}},
+\end{equation}
+where $\omega_m$ in $c_g$ is replaced by its value $\kappa_a$ at $r_L$, so its front's distance from resonance grows as $t^2$.
+
+The ring is \pwNstreamlines\ streamlines of \pwNparticles\ particles each, spanning $1 \le r \le \pwRmax$, with total
+mass $\pwRingMass$ and its self-gravity switched off. Its Toomre parameter $Q = \pwQ$ sets $c = \pwCratio\,r_L\Omega_a$
+(Section \ref{sec:pressure}), and it has no viscosity. An $m = \pwM$ satellite of mass $M_s = \pwMs$ at
+$a_s = \pwAs$, at full mass from $t = 0$, puts $r_L = \pwRL$ near the ring's outer edge, at $x = \pwXout$, so that
+the wave travels inward across most of the ring, and $\ell = \pwEll$. The wave keeps $|k\xi| \le \pwkXi$, and its
+wavelength spans at least \pwPerWavelength\ streamlines. It reaches $x = -0.01$ after $\tau_{0.01}$, about
+\pwTauOrbits\ orbits, and the run stops at $\pwRunFraction\,\tau_{0.01}$, when its front, where its amplitude falls
+to half of Eqn.\ (\ref{eqn:pw_xi})'s, is at $x = \pwXfront$; Eqn.\ (\ref{eqn:pw_tau}) puts it at $\pwXfrontTheory$.
+The ring extends to $x = \pwXin$ so that the transient at the front never reaches its inner edge.
+
+Figure \ref{fig:pwave} shows the wave, with $\xi$ measured as in Section \ref{sec:density_ring}, and about
+\pwWavelengths\ wavelengths of it lie behind the front by the end of the run. Over $\pwXamp < x < 0$ the wave's
+amplitude is within \pwAmpPercent\% of Eqn.\ (\ref{eqn:pw_xi})'s typically (the median) and within
+\pwAmpMaxPercent\% everywhere. Over $-0.01 < x < 0$ its phase is within \pwPhase\ radians of
+Eqn.\ (\ref{eqn:pw_xi})'s, though the difference is not steady: its median there varies between $\pwPhaseSwingMin$
+and $\pwPhaseSwingMax$ radians over the run's last half. Farther from resonance the simulated wave falls behind
+Eqn.\ (\ref{eqn:pw_xi}), by about \pwPhaseLag\ radians at $x = -0.02$, where the approximation $D \simeq {\cal D}x$,
+on which Eqn.\ (\ref{eqn:pw_xi}) relies, accumulates a comparable error in the wave's phase.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\columnwidth]{figures/pressure_wave.pdf}
+\caption{The pressure wave of Section \ref{sec:pressure_ring}. (a) The real part of each streamline's radial
+displacement, ${\rm Re}(\xi)/r$, at the end of the run, plotted vs.\ its fractional distance from resonance $x$,
+and linear theory's, Eqn.\ (\ref{eqn:pw_xi}) (dashed). (b) The radial amplitude $|\xi|/r$ at four times $t$ in units
+of the time $\tau_{0.01}$ that the wave takes to propagate from $r_L$ to $x = -0.01$, and linear theory's (dashed).}
+\label{fig:pwave}
+\end{figure}
+
 \clearpage
 \appendix
 
@@ -1038,6 +1096,11 @@ Only the second correction matters for spiral waves, where it changes the torque
 about $m$. As in \code{epi\_int\_lite}, the
 particle's own streamline exerts no force on it in \code{epi\_int\_3d}, and $\Delta$ never vanishes, since
 streamlines are assumed not to cross. The slopes require that the streamline be well sampled by its particles.
+Both codes also give each particle the linear density of a stationary streamline (Section \ref{sec:wire_code}). A
+streamline whose shape is a pattern that rotates at $\Omega_p$ is not stationary, so near an $m$-armed resonance this
+underestimates the variation of $\lambda$ along the streamline by a factor of about $m$. But in a tightly wound wave,
+whose wavenumber has $|k|r \gg m$, that variation is smaller, by a factor of order $m/|k|r$, than the variation in
+surface density due to the radial compression of neighboring streamlines, so the error is negligible here.
 
 \paragraph{Viscous torque} In the ring's interior, \code{epi\_int\_lite} evaluates the shear-viscous acceleration
 of Eqn.\ (\ref{eqn:visc_At}) as $-(1/\sigma)\partial(F/r)/\partial r$, which adds $F/\sigma r^2 \simeq \frac{3}{2}\nu_s\Omega_a/r$
@@ -1050,8 +1113,22 @@ no interior, and all are narrow enough, $\Delta a \lesssim 10^{-3}a$, that the d
 $Q\pi G\sigma/\Omega_a$ rather than $Q\pi G\sigma/\kappa_a$, so its $c$ is larger by $\Omega_a/\kappa_a \simeq 1 + \frac{3}{2}J_2(R_p/a)^2$,
 \dwOmegaKappaPercent\% in the rings simulated here. \code{Epi\_int\_3d} uses Toomre's definition.
 
+\paragraph{Interpolation} \code{Epi\_int\_lite} interpolates the perturbing streamline (Section \ref{sec:wire_code})
+through its particles that have the perturbed particle's column index and its neighbors, which lie up to $\Delta\theta$
+from $\theta$ rather than $\Delta\theta/2$. A parabola through three particles that alternate in and out gets the
+alternation's sign wrong when evaluated between $\Delta\theta/2$ and $\Delta\theta/\sqrt{2}$ from the middle one,
+where a neighbor is nearer. Ring pressure's
+restoring force across one streamline spacing can be stronger than the epicyclic one, so with \code{epi\_int\_lite}'s
+choice of particles it amplifies such particle-scale ripples until the streamlines cross.
+
+\paragraph{Outer edge} \code{Epi\_int\_lite} evaluates the outer streamline's edge acceleration, $p/\lambda$ for
+pressure (Section \ref{sec:pressure}) and its viscous counterparts (Section \ref{sec:viscosity}), at its inner
+neighbor's particles' longitudes rather than its own, which differ by up to $\Delta\theta$. With pressure on, that
+makes the ring's outer edge unstable. \code{Epi\_int\_3d} uses the outer streamline's own longitudes, as at the
+inner edge.
+
 \code{Epi\_int\_3d} also keeps \code{epi\_int\_lite}'s ring gravity, Eqns.\ (\ref{eqn:wire_lite}), its viscous
-torque and its dispersion as an option, so that its results can be checked against \code{epi\_int\_lite}'s exactly.
+torque, its dispersion, its interpolation and its outer edge as an option, so that its results can be checked against \code{epi\_int\_lite}'s exactly.
 
 \begin{figure}
 \centering

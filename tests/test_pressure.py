@@ -52,3 +52,28 @@ def test_toomre_off():
     out0 = ring(REFERENCE, -1.0)
     assert out[4] == out0[4] == 0.0
     assert all(np.array_equal(x, y) for x, y in zip(out[:4], out0[:4]))
+
+
+def test_outer_edge():
+    """Issue 4: with the fix, the outer streamline's edge acceleration is its own P/lambda at its own particles; the
+    reference evaluates that P at its inner neighbor's longitudes. Rows offset in longitude by 0.6 particle spacings,
+    with P varying along the outer row, tell the two apart; the inner edge is the same in both."""
+    Nr, Nt = 5, 24
+    th = np.linspace(-np.pi, np.pi, Nt, endpoint=False)
+    t = np.array([np.sort(np.angle(np.exp(1j*(th + 0.6*j*2*np.pi/Nt)))) for j in range(Nr)])
+    t = helper_fns.wrap_ring(t, longitude=True)
+    lam = 1.0e-9 + 0.0*t
+    sd = 1.0e-6 + 0.0*t
+    P = 1.0e-12*(1.0 + 0.3*np.cos(2*t))
+    delta_P = helper_fns.delta_f(P, t)
+    delta_r = 1.0e-3 + 0.0*t
+    reference = helper_fns.A_P(lam, sd, P, t, delta_P, delta_r)
+    A_P = helper_fns.A_P
+    try:
+        patches.apply_edge()
+        fixed = helper_fns.A_P(lam, sd, P, t, delta_P, delta_r)
+    finally:
+        helper_fns.A_P = A_P
+    assert np.array_equal(fixed[-1], P[-1]/lam[-1])
+    assert not np.allclose(reference[-1], fixed[-1], rtol=1e-3)
+    assert np.array_equal(fixed[:-1], reference[:-1])

@@ -40,7 +40,14 @@ interior is hahn13's -(1/sigma r) dF/dr, F the angular momentum flux, rather tha
 Optional input fix_toomre (default True): the dispersion velocity c that pressure uses is set from Toomre's
 Q = c kappa/pi G sigma, as toomre64 and hahn13 define it, rather than epi_int_lite's Q = c Omega/pi G sigma
 (tools/patches.py, epi_int_lite issue 13).
-Optional input epi_int_lite_gravity (default False): True turns all eight off, unless set
+Optional input fix_edge (default True): the outer streamline's pressure or viscous edge acceleration uses its own
+flux at its own particles' longitudes, the mirror image of the inner edge, rather than at its inner neighbor's
+(tools/patches.py, epi_int_lite issue 4).
+Optional input fix_stencil (default True): each interpolation to a particle's longitude, for ring gravity, pressure and
+viscosity, runs through the three particles of the other streamline centred on its particle nearest in longitude,
+rather than on its particle of the same index, which drifts up to a whole spacing away (fast/kernels.py nearest and
+interpolate_nearest, epi_int_lite issue 11).
+Optional input epi_int_lite_gravity (default False): True turns all ten off, unless set
 explicitly, giving epi_int_lite's forces, as the regression tests against the reference use.
 Optional input satellite (a dict, default none): a "Fourier satellite", only the resonant m-th term of a
 satellite's potential (fast/satellite.py): an inclined satellite's at a vertical resonance, which kicks vz
@@ -274,16 +281,21 @@ def main():
     g.setdefault('fix_shear_torque', not g['epi_int_lite_gravity'])
     g.setdefault('fix_viscosity', not g['epi_int_lite_gravity'])
     g.setdefault('fix_toomre', not g['epi_int_lite_gravity'])
+    g.setdefault('fix_edge', not g['epi_int_lite_gravity'])
+    g.setdefault('fix_stencil', not g['epi_int_lite_gravity'])
     if g['vertical_gravity'] and not (g['nearpoint'] and g['shape_slope']):
         raise ValueError('vertical_gravity requires nearpoint = True and shape_slope = True')
     for k in ('Rp', 'J2', 'initial_orbits', 'inclination', 'node', 'epi_int_lite_gravity', 'fix_lambda',
               'nearpoint', 'shape_slope', 'vertical_gravity', 'fix_seam', 'fix_shear_torque', 'fix_viscosity', 'fix_toomre',
-              'output_folder'):
+              'fix_edge', 'fix_stencil', 'output_folder'):
         print(k, '=', g[k])
     global gravity_kernel, gravity_kernel_3d
-    gravity_kernel = kernels.get_kernel(g['fix_lambda'], g['nearpoint'], g['shape_slope'])
-    gravity_kernel_3d = kernels.get_kernel_3d(g['fix_lambda']) if g['vertical_gravity'] else None
+    gravity_kernel = kernels.get_kernel(g['fix_lambda'], g['nearpoint'], g['shape_slope'], nearest=g['fix_stencil'])
+    gravity_kernel_3d = kernels.get_kernel_3d(g['fix_lambda'], nearest=g['fix_stencil']) if g['vertical_gravity'] else None
     helper_fns.ring_gravity = ring_gravity
+    if g['fix_stencil']:
+        print('interpolation stencils centred on the nearest particle (issue 11)')
+        helper_fns.interpolate_fn = kernels.interpolate_nearest
     if g['fix_viscosity']:
         patches.apply_viscosity()
     if g['fix_seam']:
@@ -292,6 +304,8 @@ def main():
         patches.apply_shear_torque()
     if g['fix_toomre']:
         patches.apply_toomre()
+    if g['fix_edge']:
+        patches.apply_edge()
     h = helper_fns
     r, t, vr, vt, c, monitor = h.initialize_streamline(g['number_of_streamlines'], g['particles_per_streamline'],
         g['radial_width'], g['total_ring_mass'], g['G_ring'], g['fast_gravity'], g['shear_viscosity'],

@@ -15,7 +15,7 @@ decisions, ground rules) and `README.md`.
   their original outputs, are git commit `99a7753`. `tests/analysis.py` reproduces the notebooks'
   calculations for `tests/test_regression.py`, the 2D regression suite. `tests/inclined/` (inclined
   test particles), `tests/vertical_analysis.py` and `tests/test_vertical.py` test the vertical motion,
-  which only `fast/epi_int_3d.py` has. `tests/test_kernels.py` unit-tests the gravity kernels, `tests/test_seam.py` the seam fix (issue 10), `tests/test_viscosity.py` the viscosity fixes (issues 6 and 12), `tests/test_pressure.py` the Toomre fix (issue 13).
+  which only `fast/epi_int_3d.py` has. `tests/test_kernels.py` unit-tests the gravity kernels, `tests/test_seam.py` the seam fix (issue 10), `tests/test_viscosity.py` the viscosity fixes (issues 6 and 12), `tests/test_pressure.py` the Toomre and outer-edge fixes (issues 13 and 4), `tests/test_stencil.py` the nearest-particle stencil (issue 11).
 - `notes/`: `epi_int_lite_issues.md` (bugs found in epi_int_lite; log each new one there),
   `equations.md` (equation verification tracker), `sympy/` (symbolic checks),
   `numerics/`, `phases.csv` and `human_time.md` (time tracking), per-phase write-ups.
@@ -35,7 +35,7 @@ decisions, ground rules) and `README.md`.
   `review.py` (outside reviews through OpenRouter: `--derive`, `--code`, `--test`, `--paper`; raw replies and costs in `reviews/`), `tiebreak.py` (a model not involved rules on findings Claude disputed), `openrouter.py` (what those two share), `chain.py` (the dependency chain in `notes/chain.json`: marks what is downstream of a change as stale), `paper_numbers.py` (the paper's numbers, computed from the runs, as LaTeX macros in `paper/numbers/`), `ledger.py` (the paper ledger, https://claude.ai/artifact/KpgQvmghBVn7c4nTmFWxLZ: one card per section with its text, open issues and the author's notes; builds the cards with `ledger_cards.py`; Claude uploads them after each paper change and applies the notes as `notes/ledger/README.md` says), `make_bib.py` (the paper's bibliography), `lint_paper.py` (the paper's mechanical checks), `paper_diff.py`
   (the paper's changes since a git revision, marked up, in the git-ignored `paper/diff/`), `export_notebooks.py` (the executed test notebooks as HTML in `docs/notebooks/`, which the ledger links to section by section).
 - `fast/`: the faster code (Phase 0b), bit-for-bit the reference's results. `epi_int_3d.py` is
-  epi_int_3d's own driver, with vertical motion (the drift and 3D ring gravity: `notes/phase3/`); its ring gravity fixes epi_int_lite issues 7 and 9, and its viscosity issues 6, 10 and 12, by default (inputs `fix_lambda`, `nearpoint`, `shape_slope`, and `vertical_gravity` for the 3D wire; `epi_int_lite_gravity = True` restores the reference's, which the regression tests and benchmark set), Numba kernels for ring gravity (`kernels.py`)
+  epi_int_3d's own driver, with vertical motion (the drift and 3D ring gravity: `notes/phase3/`); its ring gravity fixes epi_int_lite issues 7 and 9, its viscosity issues 6, 10 and 12, its pressure issues 13 and 4, and all three issue 11 (the stencil), by default (inputs `fix_lambda`, `nearpoint`, `shape_slope`, `fix_stencil`, and `vertical_gravity` for the 3D wire; `epi_int_lite_gravity = True` restores the reference's, which the regression tests and benchmark set), Numba kernels for ring gravity (`kernels.py`)
   and the bookkeeping (`bookkeeping.py`); `epi_int_fast.py` is the earlier step, the reference driver
   with only ring gravity swapped for the kernel.
 - `docs/`: the GitHub Pages site (https://joehahn.github.io/epi_int_3d/), animations with play and pause; written by
@@ -50,7 +50,7 @@ decisions, ground rules) and `README.md`.
   `notes/phase2c/`). `tests/bending_waves/`: the spiral bending wave that satellite launches in a self-gravitating
   ring, compared with Shu (1984) and with B13, the finite lattice's restoring force. `tests/lindblad_resonance/` and
   `tests/density_waves/` are their in-plane counterparts at an inner Lindblad resonance (the satellite's `'horizontal'`
-  resonance; theory L1–L9 in `notes/equations.md`, diagnostics `tests/density_analysis.py`, unit test `tests/test_satellite.py`); `tests/density_waves` also has viscous runs A, C, D and 400/1600-streamline runs (`output_*`, made by `tools/run_simulations.py`) for the wave's viscous damping, theory O6. `tests/overstability/`: the viscous overstability of seeded axisymmetric epicyclic waves in that ring (no satellite; `tools/patches.py` `seed_mode`), 3 wavelengths x 6 viscosity mixes plus unseeded controls (`output_*`, made by `tools/run_simulations.py`), theory O7, diagnostics `tests/overstability_analysis.py`, the paper's Appendix B. `explore/`: scratch parameter studies (`run.py`, `diagnose.py`),
+  resonance; theory L1–L9 in `notes/equations.md`, diagnostics `tests/density_analysis.py`, unit test `tests/test_satellite.py`); `tests/density_waves` also has viscous runs A, C, D and 400/1600-streamline runs (`output_*`, made by `tools/run_simulations.py`) for the wave's viscous damping, theory O6. `tests/overstability/`: the viscous overstability of seeded axisymmetric epicyclic waves in that ring (no satellite; `tools/patches.py` `seed_mode`), 3 wavelengths x 6 viscosity mixes plus unseeded controls (`output_*`, made by `tools/run_simulations.py`), theory O7, diagnostics `tests/overstability_analysis.py`, the paper's Appendix B. `tests/pressure_waves/`: the spiral density wave a satellite launches in a non-gravitating, pressure-supported ring (`Q_ring = 10`), compared with Ward (1986)'s Airy-Scorer solution, theory S1–S4, diagnostics `tests/pressure_analysis.py`, the paper's Section 4.2.6. `explore/`: scratch parameter studies (`run.py`, `diagnose.py`),
   outputs git-ignored.
 
 ## Running
@@ -113,5 +113,6 @@ decisions, ground rules) and `README.md`.
   (show the `--dry-run` estimate). After a review, record a verdict on each finding (agree, partly,
   disagree, with the reason and the fix) in `reviews/<date>-<activity>-verdicts.json`, and run
   `tools/tiebreak.py` on the disputed ones. The OpenRouter key is in the git-ignored `.env`: never print it.
-- Always run with `fast_gravity = False` and `Q_ring = -1`: the fast-gravity approximation and
-  the ring-pressure code are untested and unused (`fast_gravity` is dropped in epi_int_3d).
+- Always run with `fast_gravity = False`, and `Q_ring = -1` except in `tests/pressure_waves`: the fast-gravity
+  approximation is untested and unused (`fast_gravity` is dropped in epi_int_3d), and ring pressure is tested only
+  in-plane and without self-gravity, by that test.

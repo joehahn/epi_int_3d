@@ -3,6 +3,8 @@
  "papers": {
   "S84": {"pdf": "papers/shu84.pdf", "url": "https://articles.adsabs.harvard.edu/pdf/1984prin.conf..513S",
    "pages": {"eqn:35": 15, "eqn:41": 18, "eqn:44": 19, "eqn:45": 19, "eqn:46": 20, "eqn:49": 21, "eqn:56": 23, "eqn:61": 24, "eqn:63": 24, "eqn:84": 29, "eqn:85": 30, "eqn:88": 31, "eqn:89": 31, "eqn:91": 32, "eqn:97": 33, "eqn:A21": 43}},
+  "W86": {"pdf": "papers/ward86.pdf", "url": "https://doi.org/10.1016/0019-1035(86)90182-X", "nopage": true,
+   "pages": {"eqn:B9": 16}},
   "BL94": {"pdf": "papers/borderies-rappaport94.pdf", "url": "https://doi.org/10.1006/icar.1994.1011", "nopage": true,
    "pages": {"eqn:5": 3, "eqn:17": 3}},
   "GT78": {"pdf": "papers/goldreich78b.pdf", "url": "https://doi.org/10.1016/0019-1035(78)90165-3", "nopage": true,
