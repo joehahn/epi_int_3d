@@ -587,6 +587,11 @@ comparison with Cassini data is out of scope for this version of the project.
   ringlet, a secular |ΔL|/L of about 2×10⁻¹⁶ per orbit for the nominal ringlet at 100 streamlines
   (`notes/numerics/angular_momentum.md`). Neither λ′ nor the shape slope fixes it. A fix would compute
   each streamline pair's interaction once and apply equal and opposite torques.
+- **To do, later: the phase-lag sentence of Section 4.2.6** (flagged 2026-12-07). Its last sentence attributes the
+  pressure wave's phase lag beyond x = −0.01 to the approximation D ≃ 𝒟x, but the evidence (the phase with the
+  exact D(r): −0.12, −0.42, −0.99 rad at x = −0.0075, −0.0125, −0.0175) is only in notes, which T24 forbids leaning on.
+  Keep it, drop it, or put the exact-D phase in the paper with a sympy check. Also open: the median phase drifts
+  ±0.3 rad over 600–750 orbits; not the switch-on transient (50- and 200-orbit ramps kept it), cause unknown.
 - **To do, later: prune `explore/` outputs** once we are sure they are not needed (decided 2026-10-19).
   `explore/` (~5 GB) and `.venv/` are excluded from Dropbox sync (`com.dropbox.ignored`). Candidates:
   `ladder/`, `nominal/`, `taper/`, `pressure/` (~2.5 GB, the finished parameter search in
