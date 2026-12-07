@@ -2,7 +2,7 @@
 #
 #by Joe Hahn and Claude Code, joe.hahn@jmh-datasciences.com, 23 November 2026.
 #
-#the paper's density-wave figure (Appendix E.4), the counterpart of bending_wave.py: each streamline's radial amplitude
+#the paper's density-wave figure (Appendix D.4), the counterpart of bending_wave.py: each streamline's radial amplitude
 #|xi|/r, xi from a least-squares fit of its particles' radii to r_0 + Re[xi e^{i m(theta - Omega_p t)}] (simulated_xi),
 #versus its fractional distance from resonance x over -0.002 < x < 0.011 (bending_wave.py's range,
 #mirrored), at six times, in units of the time tau_0.01 that the

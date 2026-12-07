@@ -2,7 +2,7 @@
 #
 #by Joe Hahn and Claude Code, joe.hahn@jmh-datasciences.com, 6 December 2026.
 #
-#the paper's pressure-wave figure (Appendix E.7), the counterpart of density_wave.py for tests/pressure_waves' non-gravitating,
+#the paper's pressure-wave figure (Appendix D.7), the counterpart of density_wave.py for tests/pressure_waves' non-gravitating,
 #pressure-supported ring. Top: each streamline's Re(xi)/r at the run's end, xi from a least-squares fit of its
 #particles' radii to r_0 + Re[xi e^{i m(theta - Omega_p t)}] (simulated_xi), versus its fractional distance from
 #resonance x, and linear theory's, xi the steady wave of Eqn. (S3) (notes/equations.md S3), whose wavelength shrinks

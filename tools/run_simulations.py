@@ -18,7 +18,7 @@ skipped unless --force is given.
 - VARIANTS: extra runs of a test with some inputs changed, each in its own output_<name>/ (and output_<name>.log):
   tests/bending_waves at 400 and 1600 streamlines, beside its 800, for the paper's wavenumber convergence (Fig. wavenumber);
   tests/density_waves at 400 and 1600 streamlines and with viscosity (runs A, C, D), for the viscous damping (Fig. viscdamp);
-  tests/overstability's seeded epicyclic waves, three wavenumbers for each viscosity mix (Appendix B).
+  tests/overstability's seeded epicyclic waves, three wavenumbers for each viscosity mix (notes/numerics/resolution_limit.md).
 
 Run:  uv run python tools/run_simulations.py                     #all 30 test simulations
       uv run python tools/run_simulations.py tests/spreading       #one test

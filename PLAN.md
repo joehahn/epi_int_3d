@@ -596,6 +596,10 @@ comparison with Cassini data is out of scope for this version of the project.
   exact D(r): −0.12, −0.42, −0.99 rad at x = −0.0075, −0.0125, −0.0175) is only in notes, which T24 forbids leaning on.
   Keep it, drop it, or put the exact-D phase in the paper with a sympy check. Also open: the median phase drifts
   ±0.3 rad over 600–750 orbits; not the switch-on transient (50- and 200-orbit ramps kept it), cause unknown.
+- **To do, later: rerun the 23 overstability variant runs** (deferred 2026-12-07). Step 3 reran the other runs with the
+  nearest-particle stencil fix (issue 11), but stopped before `tests/overstability`'s variants, which now feed only
+  `notes/numerics/resolution_limit.md` (the paper's former Appendix B). Until then that notebook and the `\os...` numbers
+  reflect the pre-fix code. Rerun: `NUMBA_NUM_THREADS=5 uv run python tools/run_simulations.py tests/overstability --force -j 1`.
 - **To do, later: prune `explore/` outputs** once we are sure they are not needed (decided 2026-10-19).
   `explore/` (~5 GB) and `.venv/` are excluded from Dropbox sync (`com.dropbox.ignored`). Candidates:
   `ladder/`, `nominal/`, `taper/`, `pressure/` (~2.5 GB, the finished parameter search in

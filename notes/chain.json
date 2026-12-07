@@ -2105,59 +2105,6 @@
    ]
   },
   {
-   "id": "paper:eqn:zigzag_p",
-   "kind": "paper",
-   "anchor": "paper/epi_int_3d.tex#eqn:zigzag_p",
-   "needs": [
-    "sympy:P6"
-   ]
-  },
-  {
-   "id": "paper:eqn:zigzag_disp",
-   "kind": "paper",
-   "anchor": "paper/epi_int_3d.tex#eqn:zigzag_disp",
-   "needs": [
-    "sympy:P6",
-    "sympy:P7"
-   ]
-  },
-  {
-   "id": "paper:eqn:zigzag_R",
-   "kind": "paper",
-   "anchor": "paper/epi_int_3d.tex#eqn:zigzag_R",
-   "needs": [
-    "sympy:P8"
-   ]
-  },
-  {
-   "id": "paper:eqn:overstability",
-   "kind": "paper",
-   "anchor": "paper/epi_int_3d.tex#eqn:overstability",
-   "needs": [
-    "sympy:O3",
-    "sympy:O7"
-   ]
-  },
-  {
-   "id": "claim:overstability_lattice",
-   "kind": "claim",
-   "anchor": "paper/epi_int_3d.tex@The streamline lattice follows Eqn.",
-   "needs": [
-    "sympy:O3",
-    "sympy:O4",
-    "sympy:O5",
-    "paper:eqn:overstability"
-   ]
-  },
-  {
-   "id": "paper:fig:zigzag",
-   "kind": "paper",
-   "anchor": "paper/epi_int_3d.tex#fig:zigzag",
-   "needs": [
-    "figure:zigzag"
-   ]
-  },
-  {
    "id": "paper:eqn:wire_sheet",
    "kind": "paper",
    "anchor": "paper/epi_int_3d.tex#eqn:wire_sheet",
@@ -3156,12 +3103,11 @@
   {
    "id": "claim:resolution",
    "kind": "claim",
-   "anchor": "paper/epi_int_3d.tex@that Appendix \\ref{sec:appendix_zigzag} finds for a lattice of streamlines",
+   "anchor": "paper/epi_int_3d.tex@by the run's end a numerical sawtooth that grows along the streamlines",
    "needs": [
-    "paper:eqn:zigzag_R",
     "paper:eqn:wire_slopes"
    ],
-   "note": "Section 4.4 (Section 3.5 dropped 2026-12-07): the bending-wave ring is within R < 2 of Appendix B, N_t >> m"
+   "note": "Section 4.4: N_t >> m, and the sawtooth (m ~ N_t/2) is small by the run's end; the lattice analysis is notes/numerics/resolution_limit.md (former Appendix B, dropped 2026-12-07)"
   },
   {
    "id": "claim:lambda_estimator",
@@ -3355,8 +3301,7 @@
    "needs": [
     "sympy:O6",
     "paper:eqn:dw_xvis",
-    "paper:eqn:dw_nueff",
-    "claim:overstability_results"
+    "paper:eqn:dw_nueff"
    ],
    "note": "Shu's Eqn. 63 with nu_eff; Shu takes nu sigma uniform; shear part ~ -2 nu_s/3"
   },
@@ -3542,19 +3487,6 @@
    ]
   },
   {
-   "id": "paper:fig:overstab",
-   "kind": "paper",
-   "anchor": "paper/epi_int_3d.tex#fig:overstab",
-   "needs": [
-    "figure:overstability",
-    "sympy:O7",
-    "numbers:overstability"
-   ],
-   "notebook": [
-    "overstability#test14"
-   ]
-  },
-  {
    "id": "notebook:overstability",
    "kind": "notebook",
    "anchor": "tests/overstability/overstability.ipynb",
@@ -3575,44 +3507,12 @@
    ]
   },
   {
-   "id": "claim:overstability_setup",
-   "kind": "claim",
-   "anchor": "paper/epi_int_3d.tex@Simulations confirm Eqn.",
-   "needs": [
-    "numbers:overstability",
-    "code:seed_mode",
-    "code:os_wave",
-    "paper:eqn:overstability"
-   ],
-   "note": "seeded waves, five viscosity mixes, local measurement against the unseeded control",
-   "notebook": [
-    "overstability#test14"
-   ]
-  },
-  {
-   "id": "claim:overstability_results",
-   "kind": "claim",
-   "anchor": "paper/epi_int_3d.tex@shows the measured rates",
-   "needs": [
-    "numbers:overstability",
-    "notebook:overstability",
-    "paper:eqn:overstability",
-    "paper:eqn:dw_nueff"
-   ],
-   "note": "shear 0.7%, bulk 0.4%, D 3.4%, A 13%, all within 0.011 K nu; 1600-streamline nu_b=nu_s waves change sign at the onset",
-   "notebook": [
-    "overstability#test14",
-    "overstability#test15"
-   ]
-  },
-  {
    "id": "claim:overstability_damping_link",
    "kind": "claim",
    "anchor": "paper/epi_int_3d.tex@That is no coincidence",
    "needs": [
     "sympy:O7",
-    "paper:eqn:visc_kI",
-    "paper:eqn:overstability"
+    "paper:eqn:visc_kI"
    ],
    "note": "m = 0 gives O7; at x = 0 gamma = -k^2/2 times the bracket"
   },

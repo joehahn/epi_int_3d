@@ -2,7 +2,7 @@
 #
 #by Joe Hahn and Claude Code, joe.hahn@jmh-datasciences.com, 27 November 2026.
 #
-#the paper's viscous-overstability figure (Appendix B): tests/overstability's seeded axisymmetric epicyclic waves. Each
+#the paper's viscous-overstability figure (Appendix B until 2026-12-07, now notes/numerics/resolution_limit.md): tests/overstability's seeded axisymmetric epicyclic waves. Each
 #run's measured growth rate gamma in units of K nu (K = sin^2 phi/Delta^2, nu = nu_s, or nu_b for bulk viscosity only),
 #versus the self-gravity x = X(phi)/kappa^2 at the wave's measured wavenumber, against notes/equations.md O7 (lines):
 #gamma/K nu_s = -(1/2)[nu_b/nu_s + (nu_eff - nu_b - 4 x nu_s/3)/(nu_s (1 - x))]. Above zero the wave grows (overstable).

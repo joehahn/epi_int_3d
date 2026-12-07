@@ -5,7 +5,7 @@
 #Diagnostics of tests/overstability: one axisymmetric epicyclic wave of lattice wavenumber phi seeded in a viscous,
 #self-gravitating ring (tools/patches.py seed_mode), which grows or decays at the rate of notes/equations.md O7,
 #gamma = -(K/2)[nu_b + (nu_eff - nu_b - 4 x nu_s/3)/(1 - x)], nu_eff the density wave's (O6, beta = 0), here on the
-#streamline lattice: K = sin^2(phi)/Delta^2 (O4) and x = X(phi)/kappa^2 (P7), the paper's Appendix B.
+#streamline lattice: K = sin^2(phi)/Delta^2 (O4) and x = X(phi)/kappa^2 (P7), notes/numerics/resolution_limit.md (the paper's former Appendix B).
 #
 #Kappa falls outward, so the wave winds up: its wavenumber rises by about 1.5 kappa t/r. The growth rate is measured
 #locally, from each streamline's complex amplitude z_j = xi_j - i v_r,j/omega (xi_j and v_r,j its mean radius and radial

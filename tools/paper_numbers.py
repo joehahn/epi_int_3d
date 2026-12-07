@@ -240,7 +240,7 @@ def bending_waves_numbers():
     return numbers
 
 
-#the massless ring at a Lindblad resonance, Appendix E.3 (no figure: tests/lindblad_resonance/lindblad_resonance.ipynb test 9)
+#the massless ring at a Lindblad resonance, Appendix D.3 (no figure: tests/lindblad_resonance/lindblad_resonance.ipynb test 9)
 def lindblad_resonance_numbers():
     test_folder = os.path.join(repo_folder, 'tests', 'lindblad_resonance')
     p, o = dw.load3d(test_folder)
@@ -273,7 +273,7 @@ def lindblad_resonance_numbers():
     return numbers
 
 
-#the self-gravitating ring's density wave, Appendix E.4 and Figs. dwave, dwtorque
+#the self-gravitating ring's density wave, Appendix D.4 and Figs. dwave, dwtorque
 def density_waves_numbers():
     test_folder = os.path.join(repo_folder, 'tests', 'density_waves')
     p, o = dw.load3d(test_folder)
@@ -335,7 +335,7 @@ def density_waves_numbers():
     return numbers
 
 
-#the viscous runs of tests/density_waves, Appendix E.5 and Fig. viscdamp: measured and theoretical damping lengths
+#the viscous runs of tests/density_waves, Appendix D.5 and Fig. viscdamp: measured and theoretical damping lengths
 def viscous_damping_numbers(test_folder):
     numbers = []
     names = {'A': 'A', 'C': 'C', 'D': 'D'}
@@ -384,7 +384,7 @@ def viscous_damping_numbers(test_folder):
 
 
 def overstability_numbers():
-    """tests/overstability: the seeded epicyclic waves' growth rates against O7 (Appendix B)."""
+    """tests/overstability: the seeded epicyclic waves' growth rates against O7 (notes/numerics/resolution_limit.md, the paper's former Appendix B)."""
     import overstability_analysis as osa
     from helper_fns import Omega, Kappa
     folder = os.path.join(repo_folder, 'tests', 'overstability')
@@ -439,7 +439,7 @@ def overstability_numbers():
     return numbers
 
 
-#tests/pressure_waves, Appendix E.7 and Fig. pwave: a non-gravitating, pressure-supported ring at a Lindblad resonance
+#tests/pressure_waves, Appendix D.7 and Fig. pwave: a non-gravitating, pressure-supported ring at a Lindblad resonance
 def pressure_waves_numbers():
     import pressure_analysis as pa
     from helper_fns import Omega, Kappa

@@ -282,7 +282,7 @@ check("B15: B8's h = -(i L_V/eps) e^{-i x^2/2 eps} int_x^oo e^{i s^2/2 eps} ds",
       sp.simplify(h_B8.subs({K: 1/(ep*DVs), L: 1/ep, Fc: DVs*LVs}) - h_paper))
 check('B15: K = 1/(eps D_V) for eps = 2 pi G sigma/(r_V D_V)',
       (rr/(2*sp.pi*Gs*sg)) - 1/((2*sp.pi*Gs*sg/(rr*DVs))*DVs))
-# --- B16: the massless limit (paper Appendix D). Integrating by parts with e^{i s^2/2 eps} = (eps/i s) d/ds e^{i s^2/2 eps},
+# --- B16: the massless limit (paper Appendix C). Integrating by parts with e^{i s^2/2 eps} = (eps/i s) d/ds e^{i s^2/2 eps},
 # int_x^oo e^{i s^2/2 eps} ds = -(eps/i x) e^{i x^2/2 eps} [1 + O(eps/x^2)] for x > 0; for x < 0 add the whole Fresnel
 # integral (2 pi eps)^{1/2} e^{i pi/4}. So h = L_V/x [1 + O(eps/x^2)] for x > 0, h -> h_forced as eps -> 0, and for x < 0
 # h = L_V/x - i e^{i pi/4} (2 pi/eps)^{1/2} L_V e^{-i x^2/2 eps}, whose wave term has |Z_w| of B8 ---
