@@ -9,3 +9,5 @@
 {"date": "2026-11-24", "activity": "paper", "reviewer": "gpt", "model": "openai/gpt-6-astra", "input": "paper/epi_int_3d.tex", "reply": "reviews/2026-11-24-paper-gpt.md", "usd": 0.9985, "tokens_in": 42640, "tokens_out": 9311}
 {"date": "2026-11-24", "activity": "paper", "reviewer": "gemini", "model": "google/gemini-4-argon", "input": "paper/epi_int_3d.tex", "reply": "reviews/2026-11-24-paper-gemini.md", "usd": 0.1883, "tokens_in": 43783, "tokens_out": 10073}
 {"date": "2026-11-24", "activity": "paper", "reviewer": "grok", "model": "x-ai/grok-4.7", "input": "paper/epi_int_3d.tex", "reply": "reviews/2026-11-24-paper-grok.md", "usd": 0.5182, "tokens_in": 43174, "tokens_out": 72256}
+{"date": "2026-12-07", "activity": "paper", "reviewer": "gpt", "model": "openai/gpt-6-astra", "input": "paper/epi_int_3d.tex", "reply": "reviews/2026-12-07-paper-gpt.md", "usd": 0.5295, "tokens_in": 40461, "tokens_out": 475}
+{"date": "2026-12-07", "activity": "paper", "reviewer": "gemini", "model": "google/gemini-4-argon", "input": "paper/epi_int_3d.tex", "reply": "reviews/2026-12-07-paper-gemini.md", "usd": 0.1783, "tokens_in": 41203, "tokens_out": 672}

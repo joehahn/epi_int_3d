@@ -1,0 +1,13 @@
+# paper: google/gemini-4-argon
+
+Input: `paper/epi_int_3d.tex` · 2026-12-07 · tokens in 41203, out 672 · cost $0.1783
+
+---
+
+1. **Type:** other
+- **Severity:** medium
+- **Where:** `paper/epi_int_3d.tex`, Section 4 (`\section{Using spiral wave theory to test \code{epi\_int\_3d}}`) and Appendices
+- **Finding:** This reorganization is a strong improvement for an ApJ paper: it aligns the main text with the title and the code's new 3D physics, and follows your own structural rule P46 (that routine code validation belongs in appendices).
+  - **Gains and losses:** It gains a tight vertical-wave narrative that culminates in a new, publishable physical result in Section 5 (nonlinear bending waves driving density waves via vertical-horizontal coupling), rather than reading like a code-test manual; it loses the side-by-side symmetry of vertical and Lindblad resonances in Section 4 and buries the seven important 2D bug fixes of Appendix A (such as the factor-of-$m$ error in wire tilt and the $\nu_{\rm eff}$ correction) unless Section 3 and the Section 5 transition explicitly point to them.
+  - **What to change and where shared material goes:** Do not strand all of the shared density-wave theory in an appendix if Section 5 analyzes nonlinearly driven density waves in the main text. Keep the free density-wave dispersion relation and group velocity (current Section 4.2.1, Eqns. 37–38)—and, if Section 5's waves damp, the viscous damping rate (Eqns. 45–46)—in Section 5 where the driven density waves are analyzed (or in a brief subsection of Section 4), while moving the satellite-forced Lindblad theory (Section 4.2.2) and the three 2D wave tests (self-gravitating, viscous, and pressure-supported, Sections 4.2.4–4.2.6) to the validation appendix. Keep the massless-particle vertical resonance test (Section 4.1.3) in Section 4 as the baseline test of the new 3D drift and satellite forcing ($A_V, r_V, {\cal D}$), and move the massless Lindblad test (Section 4.2.3) to the density-wave appendix (or drop it as a one-sentence note there, since it already has no figure).
+- **Suggestion:** Restructure Section 4 to cover only linear spiral bending waves (current Sections 4.1.1–4.1.4); introduce Section 5 for nonlinear bending waves and the density waves they launch, bringing in Eqns. (37)–(38) (and Eqns. 45–46 if needed) where those driven density waves are diagnosed; and consolidate Sections 4.2.2–4.2.6 into a single Appendix ("Testing In-Plane Wave Physics at a Lindblad Resonance") that is cited in Section 3 (as verification of the Appendix A fixes to 2D gravity, pressure, and viscosity) and in Section 5 (as verification that the code accurately propagates the density waves excited by the bending wave).

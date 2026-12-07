@@ -51,9 +51,10 @@ epicyclic motion used by the \code{epi\_int\_3d} drift step (Section \ref{sec:ve
 gravity that one streamline exerts on another in three dimensions (Section \ref{sec:gravity}), its relation to
 \code{epi\_int\_lite}'s in-plane streamline gravity (Appendix \ref{sec:appendix_wire2d}), a study of the
 streamline method's resolution limit (Appendix \ref{sec:appendix_zigzag}), and tests of the code against the
-theory of spiral bending waves at a satellite's vertical resonance and of spiral density waves at its Lindblad
-resonance (Section \ref{sec:waves}): the forced response of massless particles, the wave that the
-satellite launches in a self-gravitating ring, and the viscous damping of that ring's density wave.
+theory of spiral bending waves at a satellite's vertical resonance (Section \ref{sec:waves}): the forced response
+of massless particles and the wave that the satellite launches in a self-gravitating ring. Appendix
+\ref{sec:density} makes the same tests with spiral density waves at the satellite's Lindblad resonance, and also
+tests the wave's viscous damping and a pressure-supported ring's density wave.
 \end{abstract}
 
 
@@ -382,7 +383,7 @@ perpendicular to its streamline, so $A_{p,r} = A_pv_\theta/v$ and $A_{p,\theta} 
 particle's speed. The dispersion $c$ is constant, set at the start to the ring-wide mean of $Q\pi G\sigma/\kappa_a$
 where $Q = c\kappa_a/\pi G\sigma$ is the ring's Toomre parameter \citep{T64}. The derivative $\partial p/\partial r$ is a finite difference across
 adjacent streamlines at the particle's longitude. At the ring's inner and outer edges $A_p = \mp p/\lambda$, with $p$
-computed across the gap to the adjacent streamline. Section \ref{sec:pressure_ring} tests the pressure against the
+computed across the gap to the adjacent streamline. Appendix \ref{sec:pressure_ring} tests the pressure against the
 theory of spiral density waves in a non-gravitating, pressure-supported ring. Its treatment in three dimensions will
 be completed later.
 
@@ -438,37 +439,23 @@ Its vertical part is simply a rotation of $(z, v_z/\nu_a)$ through the drift's c
 less $(\Omega_a - \nu_a)\Delta t$. Before and after each drift, small shifts of the
 particles' coordinates account for the planet's motion about the system's center of mass \citep{C99}.
 
-\subsection{Resolution}
-\label{sec:resolution}
 
-A streamline model follows a disturbance only if its streamlines and their particles sample it well. Radially, a wave
-must span many streamlines, and along each streamline the slopes of Eqn.\ (\ref{eqn:wire_slopes}) require many
-particles per azimuthal wavelength, so the number of particles per streamline is $N_t \gg m$. Self-gravity sets a
-further limit. Appendix \ref{sec:appendix_zigzag} shows that a lattice of streamlines spaced $\Delta$ apart is
-axisymmetrically stable only if ${\cal R} = 2\pi^2G\sigma/\kappa^2\Delta < 2$, a limit that more streamlines approach
-rather than avoid, and that a viscous lattice whose bulk and shear viscosities are equal needs ${\cal R} < 2/7$. That
-appendix also describes a numerical instability, a sawtooth along each streamline with azimuthal wavenumber
-$m \simeq N_t/2$, which grows in some simulated ringlets and remains an open problem.
-
-
-\section{Using spiral wave theory to test \code{epi\_int\_3d}}
+\section{Using spiral bending wave theory to test \code{epi\_int\_3d}}
 \label{sec:waves}
 
 The following will use \code{epi\_int\_3d} to simulate the spiral bending waves that a satellite launches at its
 vertical resonances in a planetary ring, which exercises the code's new vertical capability, and compare
 them with linear wave theory to test the code. These waves test the vertical motion of
-Section \ref{sec:vertical} and the vertical ring gravity of Section \ref{sec:ring_gravity}. The spiral density waves
-that a satellite launches at its Lindblad resonances are also simulated, to further validate
-the code's ability to simulate horizontal disturbances in a self-gravitating ring, and in a
-non-gravitating, pressure-supported gas disk those waves will also test the ring pressure of
+Section \ref{sec:vertical} and the vertical ring gravity of Section \ref{sec:ring_gravity}. Appendix
+\ref{sec:density} makes the same tests of the code's in-plane motion with the spiral density waves that a satellite
+launches at its Lindblad resonances: in a self-gravitating ring, in a viscous ring, which tests the viscosity of
+Section \ref{sec:viscosity}, and in a non-gravitating, pressure-supported ring, which tests the pressure of
 Section \ref{sec:pressure}. Each test's notebook, which makes the comparisons shown here, is
 in the code's repository; the simulations themselves are not.
 
-\subsection{Spiral bending waves}
-\label{sec:bending}
 
 %equations B1-B12 of notes/sympy/bending_wave.py; notes/phase2c/bending_wave_theory.md
-\subsubsection{Free spiral bending waves}
+\subsection{Free spiral bending waves}
 \label{sec:waves_free}
 
 A spiral bending wave displaces the ring vertically by $Z = {\rm Re}[h(r)e^{i(m\theta - \omega t)}]$, where the
@@ -500,7 +487,7 @@ lies inside the resonance, so $c_g < 0$ and $k > 0$; at an outer vertical resona
 outside, so $c_g > 0$ and $k < 0$. Either way $k$ has the sign of $m$, so along a crest the longitude
 $\theta$ decreases with $r$, and the wave is called ``trailing'' \citep{S84}.
 
-\subsubsection{Forced spiral bending waves}
+\subsection{Forced spiral bending waves}
 \label{sec:waves_theory}
 
 A satellite of mass $M_s$ whose circular orbit of radius $a_s$ is inclined by $i_s$ to the ring plane
@@ -605,7 +592,7 @@ $r_V$ and ${\cal D}$, which together also set the wave's amplitude. The wave is 
 self-gravitating ring (Section \ref{sec:waves_ring}). A third test may include the ring's viscosity,
 which damps the wave \citep[Eqns.\ (97)--(98) of][]{S84}.
 
-\subsubsection{Massless particles at a vertical resonance}
+\subsection{Massless particles at a vertical resonance}
 \label{sec:waves_massless}
 
 A ring of massless particles has no wave, only the forced oscillation $h_{\rm forced}$ of Eqn.\ (\ref{eqn:vres_sol}),
@@ -642,7 +629,7 @@ radians, and the forced inclination $i_f$ of Eqn.\ (\ref{eqn:vres_inc}) (curve).
 \label{fig:vres}
 \end{figure}
 
-\subsubsection{A self-gravitating ring at a vertical resonance}
+\subsection{A self-gravitating ring at a vertical resonance}
 \label{sec:waves_ring}
 
 %numbers from tests/bending_waves by tools/paper_numbers.py; figure by figures/bending_wave.py
@@ -656,8 +643,8 @@ parameters do not correspond to any real ring and satellite. Rather, they were c
 linear and well resolved: its amplitude $|Z_w|$, Eqn.\ (\ref{eqn:vres_amp}), keeps $|kZ_w| \le \bwkZ$
 everywhere in the ring, and its wavelength, Eqn.\ (\ref{eqn:vres_lambda}), spans about
 \bwPerWavelength\ streamlines even at the ring's inner edge, where it is shortest. The ring has ${\cal R} = \bwR$,
-well within the limit of Section \ref{sec:resolution} for a ring without viscosity, and it has $N_t = \bwNparticles$
-particles per streamline; by the run's end, the sawtooth of Appendix \ref{sec:appendix_zigzag} along any streamline is
+well within the limit ${\cal R} < 2$ that Appendix \ref{sec:appendix_zigzag} finds for a lattice of streamlines
+without viscosity, and it has $N_t = \bwNparticles \gg m$ particles per streamline; by the run's end, the sawtooth of Appendix \ref{sec:appendix_zigzag} along any streamline is
 less than $\bwSawtooth\,|Z_w|$.
 
 The wave propagates inward at the speed $|c_g| = \pi G\sigma/\nu_a$, Eqn.\ (\ref{eqn:bw_cg}) near resonance,
@@ -762,269 +749,10 @@ Section \ref{sec:waves_ring} vs.\ time $t$ in orbits.}
 \label{fig:angmom}
 \end{figure}
 
-\subsection{Spiral density waves}
-\label{sec:density}
+\section{Nonlinear spiral bending waves}
+\label{sec:nonlinear}
 
-%equations L1-L9 of notes/sympy/density_wave.py; notes/equations.md
-A satellite whose circular orbit lies in the ring plane launches spiral density waves at its inner Lindblad
-resonances \citep{GT79b, S84}. These waves test the in-plane motion and ring gravity as the bending waves of
-Section \ref{sec:bending} test the vertical, and their theory runs parallel to that of Section \ref{sec:bending}, so
-only what differs is given here.
-
-\subsubsection{Free spiral density waves}
-\label{sec:density_free}
-
-A spiral density wave displaces the ring radially by $\xi_r = {\rm Re}[\xi(r)e^{i(m\theta - \omega t)}]$, where
-$\xi \propto e^{i\int^r k\,dr'}$. In a ring without pressure it obeys the dispersion relation (Eqn.\ (35) of \citealt{S84})
-\begin{equation}
-    \label{eqn:dw_disp}
-    D \equiv \kappa_a^2 - \omega_m^2 = 2\pi G\sigma|k|,
-\end{equation}
-which differs from Eqn.\ (\ref{eqn:bw_disp}) in sign, since self-gravity weakens the in-plane restoring force
-where it strengthens the vertical. The group velocity is
-\begin{equation}
-    \label{eqn:dw_cg}
-    c_g = {\rm sgn}(k)\frac{\pi G\sigma}{\omega_m}
-\end{equation}
-(Eqn.\ (41) of \citealt{S84}). A wave launched at an inner Lindblad resonance, where $\omega_m = \kappa_a$, carries its
-angular momentum into the region where $D > 0$, which lies outside the resonance, so $c_g > 0$ and $k > 0$: the
-wave is trailing, as the bending wave is, but it travels outward, away from the planet.
-
-\subsubsection{Forced spiral density waves}
-\label{sec:density_theory}
-
-The $m$th Fourier term of the satellite's potential is
-\begin{equation}
-    \label{eqn:lres_phi}
-    \Phi_m = -\frac{GM_s}{a_s}b_{1/2}^{(m)}(\beta)\cos m(\theta - \Omega_pt),
-\end{equation}
-where $\beta = r/a_s$, $b_{1/2}^{(m)}$ is the Laplace coefficient of Eqn.\ (\ref{eqn:laplace_b}) with its exponent
-$3/2$ replaced by $1/2$, and $\Omega_p = \Omega_{a_s}$. Its inner
-Lindblad resonance lies where $\omega_m = \kappa_a$, at $r_L \simeq a_s[(m - 1)/m]^{2/3}$ when $J_2$ is small.
-As in Section \ref{sec:waves_theory}, \code{epi\_int\_3d} keeps only this term, and it pulls each particle with
-$-\nabla\Phi_m$. But where the bending-wave forcing holds $A_V$ at its value at resonance, here $b_{1/2}^{(m)}$ is
-replaced by its tangent line at $\beta = r_L/a_s$, since the forcing, Eqn.\ (\ref{eqn:lres_psi}) below, depends on
-both $b_{1/2}^{(m)}$ and its slope there. Near $r_L$, $D \simeq {\cal D}x$
-where now $x = (r - r_L)/r_L$ and ${\cal D} = r\,dD/dr$ at $r_L$, which is again $3(m - 1)\Omega_a^2$ when oblateness
-is negligible. With $k$ again $-i\,d/dr$, Eqn.\ (\ref{eqn:dw_disp}) becomes the left side of Eqn.\ (44) of \cite{S84},
-\begin{equation}
-    \label{eqn:lres_ode}
-    i\epsilon\frac{d\xi}{dx} + x\xi = L_L,
-\end{equation}
-written for $\xi$ rather than Shu's disk potential, which is $2\pi iG\sigma\xi$, where now
-$\epsilon = 2\pi G\sigma/(r_L{\cal D})$ and $L_L = -\Psi/(r_L{\cal D})$, and
-\begin{equation}
-    \label{eqn:lres_psi}
-    \Psi = -\frac{GM_s}{a_s}\left(\beta\frac{db_{1/2}^{(m)}}{d\beta} + \frac{2\Omega_a}{\Omega_a - \Omega_p}b_{1/2}^{(m)}\right)
-\end{equation}
-is evaluated at $r_L$, where $2\Omega_a/(\Omega_a - \Omega_p) = 2m\Omega_a/\kappa_a \simeq 2m$ (Eqn.\ (45a) of
-\citealt{S84}, whose $\Psi_L$ is $-\Psi$). The solution of Eqn.\ (\ref{eqn:lres_ode}) with no wave at $x < 0$ is
-(Eqns.\ (46)--(47) of \citealt{S84})
-\begin{equation}
-    \label{eqn:lres_xi}
-    \xi(x) = -\frac{iL_L}{\epsilon}e^{ix^2/2\epsilon}\int_{-\infty}^xe^{-is^2/2\epsilon}\,ds,
-\end{equation}
-which far from resonance is the forced response $\xi_{\rm forced} = L_L/x$ plus, at $x \gg \epsilon^{1/2}$ only, the
-wave $Z_we^{ix^2/2\epsilon}$, whose amplitude $|Z_w| = (2\pi/\epsilon)^{1/2}|L_L|$ is Eqn.\ (\ref{eqn:vres_amp}) with
-$A_V$ replaced by $|\Psi|/r_L$, and whose wavelength is Eqn.\ (\ref{eqn:vres_lambda}) (Eqns.\ (49)--(51) of
-\citealt{S84}). The satellite exerts the torque \citep{GT79b}
-\begin{equation}
-    \label{eqn:lres_torque}
-    T_L = -\frac{\pi^2m\sigma\Psi^2}{\cal D}
-\end{equation}
-on the ring, which is the counterpart of Eqn.\ (\ref{eqn:vres_torque}) and is negative too. These again offer tests with massless
-particles and with a self-gravitating ring.
-
-\subsubsection{Massless particles at a Lindblad resonance}
-\label{sec:density_massless}
-
-%numbers from tests/lindblad_resonance by tools/paper_numbers.py; no figure (lindblad_resonance.ipynb test 9)
-A massless ring has only the forced response $\xi_{\rm forced} = L_L/x$, an eccentricity
-\begin{equation}
-    \label{eqn:lres_ecc}
-    e_f = \frac{M_s}{M_p}\frac{\beta\left|\beta\,db_{1/2}^{(m)}/d\beta + 2mb_{1/2}^{(m)}\right|}{3(m - 1)|x|}
-\end{equation}
-when the planet's oblateness is negligible, with $\beta = r_L/a_s$. The simulation is that of
-Section \ref{sec:waves_massless} with the inclined satellite replaced by an $m = \lresM$ satellite in the ring plane, of
-mass $M_s = \lresMs(1 - e^{-t/\tau})$ at $a_s = \lresAs$, which puts $r_L = \lresRL$ mid-ring. The streamlines'
-eccentricities, averaged over the last $\lresAvgOrbits$ of the run's $\lresOrbits$ orbits, agree with
-Eqn.\ (\ref{eqn:lres_ecc}) to within \lresAgreePercent\%, and they peak at the two streamlines nearest $r_L$,
-at $|x| \le \lresXnear$, between which $D$ of Eqn.\ (\ref{eqn:dw_disp}) changes sign.
-
-\subsubsection{A self-gravitating ring at a Lindblad resonance}
-\label{sec:density_ring}
-
-%numbers from tests/density_waves by tools/paper_numbers.py; figures by figures/density_wave.py, density_torque.py
-The density wave is simulated in the ring of Section \ref{sec:waves_ring}. An $m = \dwM$ satellite of mass
-$M_s = \dwMs$ at $a_s = \dwAs$ puts $r_L = \dwRL$, \dwAcrossPercent\% of the way across the ring, so that the wave
-travels outward across most of it, and the satellite is at full mass from $t = 0$. The wave's amplitude keeps
-$|kZ_w| \le \dwkZ$ everywhere in the ring. The wave reaches $x = 0.01$ after the time $\tau_{0.01} = 0.01r_L/c_g$,
-about \dwTauOrbits\ orbits, and the run stops at $\dwRunFraction\,\tau_{0.01}$, when its front is at $x = \dwXfront$,
-short of the ring's outer edge at $x = \dwXout$. By then the sawtooth of Appendix \ref{sec:appendix_zigzag} along
-any streamline is less than $\dwSawtooth\,|Z_w|$.
-
-Each streamline's complex amplitude $\xi$ is measured by a least-squares fit of its particles' radii to
-$r = r_0 + {\rm Re}[\xi e^{im(\theta - \Omega_pt)}]$, which keeps only the $m$-armed part of its shape; the streamlines
-near the ring's edges also have a free eccentricity, since their initial circular orbits are out of balance with the
-ring's own gravity there. Figure \ref{fig:dwave} shows the wave being launched at $r_L$ and propagating outward. Over
-$2\epsilon^{1/2} < x < 0.01$, between the resonance zone and $x = 0.01$, the wave's amplitude is within \dwAmpPercent\% of $|Z_w|$, and on the nonwave
-side the forced response departs from Eqn.\ (\ref{eqn:lres_xi}) by \dwForcedMedianPercent\% typically (the median).
-The wavenumber of $\xi - L_L/x$, computed as in Section \ref{sec:waves_ring}, is positive, so the wave trails, and it
-is \dwKcontPercent\% larger than Eqn.\ (\ref{eqn:dw_disp}) gives over that stretch (the median;
-Fig.\ \ref{fig:dwtorque}a). The lattice's own dispersion relation, $D = X(k\Delta)$, gives \dwKlatticePercent\% there, a
-little more than is measured, and the ring's finite width, which is not quantified here, may account for the
-difference. The satellite's torque on
-the ring, $T = \sum\mu rA_\theta$ over its particles, settles onto $T_L$ as soon as the wave is launched
-(Fig.\ \ref{fig:dwtorque}b). Over the run's last half its mean is $\dwTorqueRatio\,T_L$, and it scatters by at most
-\dwTorqueScatter\% about $T_L$ because of the free oscillation started when the satellite was switched on.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\columnwidth]{figures/density_wave.pdf}
-\caption{The radial amplitude $|\xi|/r$ of the \bwNstreamlines\ streamlines in the self-gravitating ring of
-Section \ref{sec:density_ring}, plotted vs.\ their fractional distance from resonance $x$, at six times $t$ in units of
-the time $\tau_{0.01}$ that the wave takes to propagate from $r_L$ to $x = 0.01$. The dashed curve is linear theory's,
-with $\xi$ from Eqn.\ (\ref{eqn:lres_xi}).}
-\label{fig:dwave}
-\end{figure}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\columnwidth]{figures/density_torque.pdf}
-\caption{The density wave of Section \ref{sec:density_ring}. (a) Its wavenumber $|k|r_L$ at the end of the run (dots),
-from the resonance zone to the wave front (dotted line), and the dispersion relation Eqn.\ (\ref{eqn:dw_disp}) (dashed).
-(b) The torque $T$ that the satellite exerts on the ring, in units of $T_L$ of Eqn.\ (\ref{eqn:lres_torque})
-(dashed), vs.\ time $t$ in units of $\tau_{0.01}$.}
-\label{fig:dwtorque}
-\end{figure}
-
-\subsubsection{Viscous damping of the density wave}
-\label{sec:density_viscous}
-
-%equation O6 of notes/sympy/viscous_overstability.py; numbers from tests/density_waves' viscous runs by
-%tools/paper_numbers.py; figure by figures/viscous_damping.py (density_waves.ipynb tests 12-13)
-Viscosity damps the density wave as it propagates away from resonance, which tests the viscous accelerations of
-Section \ref{sec:viscosity}. To lowest order in the viscosities, the wavenumber acquires the imaginary part
-\begin{equation}
-    \label{eqn:dw_kI}
-    k_I = \frac{\kappa_ak^2\nu_{\rm eff}}{2\pi G\sigma},
-\end{equation}
-where $k$ is Eqn.\ (\ref{eqn:dw_disp})'s, $\kappa_a$ is evaluated at $r_L$, and
-\begin{equation}
-    \label{eqn:dw_nueff}
-    \nu_{\rm eff} = \nu_b + \left(\frac{10}{3} - \frac{4\Omega_a^2}{\kappa_a^2}\right)\nu_s
-\end{equation}
-is the effective viscosity of a ring whose kinematic viscosities $\nu_s$ and $\nu_b$ do not depend on $\sigma$, as
-in \code{epi\_int\_3d}; Appendix \ref{sec:appendix_viscous} derives both. Integrating $k_I$ outward from $r_L$ with
-$k = {\cal D}x/2\pi G\sigma$ shows that the wave's amplitude falls by the factor $\exp[-(x/x_{\rm vis})^3]$, where
-\begin{equation}
-    \label{eqn:dw_xvis}
-    x_{\rm vis} = \epsilon\left(\frac{3r_L^2{\cal D}}{\kappa_a\nu_{\rm eff}}\right)^{1/3}
-\end{equation}
-is the wave's viscous damping length. This is Eqn.\ (63) of \cite{S84} with his $7\nu/3 + \zeta$ replaced by
-$\nu_{\rm eff}$; the two differ because \cite{S84} takes the viscosity times $\sigma$ to be uniform, which drops a
-term that Appendix \ref{sec:appendix_viscous} keeps. Note that shear viscosity's part of $\nu_{\rm eff}$ is
-negative, $\simeq -2\nu_s/3$, so shear viscosity alone would make the wave grow rather than damp, as it makes
-axisymmetric epicyclic oscillations grow (Appendix \ref{sec:appendix_zigzag}).
-
-The ring and satellite of Section \ref{sec:density_ring} are simulated three more times with viscosity: run A has
-$\nu_s = \nu_b = \dwNuVisc$, run C has bulk viscosity only, $\nu_b = \dwNuVisc$, and run D has $\nu_s = \dwNuVisc$
-and $\nu_b = 2\nu_s$. These viscosities put $x_{\rm vis}$ within the stretch $2\epsilon^{1/2} < x < 0.01$ where the
-inviscid wave is steady by the end of the run, and the three runs distinguish the shear and bulk viscosities'
-contributions to $\nu_{\rm eff}$, which is $\dwNuEffA\,\nu_s$, $\dwNuEffC\,\nu_b$ and $\dwNuEffD\,\nu_s$ in runs A, C
-and D. Figure \ref{fig:viscdamp} plots each streamline's wave amplitude $|\xi - L_L/x|$ at the end of the run
-divided by the inviscid run's, which removes the inviscid wave's small departures from $|Z_w|$ and leaves only the
-damping. A fit of $-\ln$ of that ratio to $(x/x_{\rm vis})^n$, over the streamlines where it lies between
-\dwDampFitLow\% and \dwDampFitHigh\%, gives exponents $n$ between \dwExponentMin\ and \dwExponentMax, as
-expected. With $n = 3$, the fits give $x_{\rm vis} = \dwXvisA$, \dwXvisC\ and \dwXvisD\ in runs A, C and D, while
-Eqn.\ (\ref{eqn:dw_xvis}) gives \dwXvisTheoryA, \dwXvisTheoryC\ and \dwXvisTheoryD. Shu's $7\nu_s/3 + \nu_b$ gives
-\dwXvisShuA\ and \dwXvisShuD\ for runs A and D, which the simulations rule out.
-
-The remaining differences are due to the code's finite resolution. Repeating the runs with half as many
-streamlines gives $x_{\rm vis} = \dwXvisALow$, \dwXvisCLow\ and \dwXvisDLow, about twice as far from
-Eqn.\ (\ref{eqn:dw_xvis}), and doubling the streamlines of run C gives \dwXvisCHigh. The change in $x_{\rm vis}$
-shrinks by a factor of \dwConvergenceRatio\ with each doubling, so the error is first order in the streamlines'
-spacing, and extrapolating the first two resolutions to zero spacing gives \dwXvisExtA, \dwXvisExtC\ and \dwXvisExtD. These are within
-\dwXvisExtPercentC\% and \dwXvisExtPercentD\% of Eqn.\ (\ref{eqn:dw_xvis}) in runs C and D, and within
-\dwXvisExtPercentA\% in run A, whose $\nu_{\rm eff}$ is the small difference of its shear and bulk viscosities'
-contributions and so is the most sensitive to the terms of relative order $D/\kappa_a^2 \simeq {\cal D}x/\kappa_a^2$,
-a few percent at $x \sim x_{\rm vis}$, that Eqn.\ (\ref{eqn:dw_kI}) neglects.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\columnwidth]{figures/viscous_damping.pdf}
-\caption{The density wave of Section \ref{sec:density_ring} in a viscous ring. Each streamline's wave amplitude
-$|\xi - L_L/x|$ at the end of the run, divided by that of the inviscid run, is plotted vs.\ its fractional distance
-from resonance $x$, over the stretch where the inviscid wave is steady, for run A ($\nu_s = \nu_b$), run C (bulk
-viscosity only) and run D ($\nu_b = 2\nu_s$) (dots). The dashed curves are $\exp[-(x/x_{\rm vis})^3]$ with
-$x_{\rm vis}$ from Eqn.\ (\ref{eqn:dw_xvis}).}
-\label{fig:viscdamp}
-\end{figure}
-
-\subsubsection{A pressure-supported ring at a Lindblad resonance}
-\label{sec:pressure_ring}
-
-%equations S1-S4 of notes/sympy/pressure_wave.py; numbers from tests/pressure_waves by tools/paper_numbers.py;
-%figure by figures/pressure_wave.py (pressure_waves.ipynb tests 16-19)
-A satellite also launches a spiral density wave in a ring that has pressure but no self-gravity, which tests the
-pressure acceleration of Section \ref{sec:pressure}. A radial displacement $\xi$ changes the surface density by
-$-\sigma\,d\xi/dr$, and Eqn.\ (\ref{eqn:pressure_A}) then adds the acceleration $c^2d^2\xi/dr^2$, which is $-c^2k^2\xi$
-for a wave. So the dispersion relation is
-\begin{equation}
-    \label{eqn:pw_disp}
-    D = -c^2k^2,
-\end{equation}
-which differs from Eqn.\ (\ref{eqn:dw_disp}) in sign, since pressure strengthens the in-plane restoring force. The
-wave's group velocity is $c_g = -c^2k/\omega_m$, so the trailing wave, $k > 0$, travels inward into the region
-$x < 0$ where $D < 0$. With $k^2 = -d^2/dr^2$ and $D \simeq {\cal D}x$, the forced wave obeys
-\begin{equation}
-    \label{eqn:pw_ode}
-    x\xi - \ell^3\frac{d^2\xi}{dx^2} = L_L,
-\end{equation}
-where $\ell = [c^2/(r_L^2{\cal D})]^{1/3}$ is the resonance zone's width in $x$ and $L_L$ is as in
-Eqn.\ (\ref{eqn:lres_ode}). Its solution is (Eqn.\ (B9) of \citealt{W86}, whose convention is the complex conjugate of
-this one)
-\begin{equation}
-    \label{eqn:pw_xi}
-    \xi(x) = \frac{\pi L_L}{\ell}\left[{\rm Gi}(z) - i{\rm Ai}(z)\right],
-\end{equation}
-where $z = x/\ell$, ${\rm Ai}$ is the Airy function and ${\rm Gi}$ is Scorer's function. Far from resonance this is
-again $\xi_{\rm forced} = L_L/x$ plus, at $x \ll -\ell$ only, a wave whose wavelength $2\pi c/({\cal D}|x|)^{1/2}$
-shrinks slowly inward, as $|x|^{-1/2}$. That wave reaches $x < 0$ after the time
-\begin{equation}
-    \label{eqn:pw_tau}
-    \tau(x) \simeq \frac{2\kappa_ar_L|x|^{1/2}}{c{\cal D}^{1/2}},
-\end{equation}
-where $\omega_m$ in $c_g$ is replaced by its value $\kappa_a$ at $r_L$, so its front's distance from resonance grows as $t^2$.
-
-The ring is \pwNstreamlines\ streamlines of \pwNparticles\ particles each, spanning $1 \le r \le \pwRmax$, with total
-mass $\pwRingMass$ and its self-gravity switched off. Its Toomre parameter $Q = \pwQ$ sets $c = \pwCratio\,r_L\Omega_a$
-(Section \ref{sec:pressure}), and it has no viscosity. An $m = \pwM$ satellite of mass $M_s = \pwMs$ at
-$a_s = \pwAs$, at full mass from $t = 0$, puts $r_L = \pwRL$ near the ring's outer edge, at $x = \pwXout$, so that
-the wave travels inward across most of the ring, and $\ell = \pwEll$. The wave keeps $|k\xi| \le \pwkXi$, and its
-wavelength spans at least \pwPerWavelength\ streamlines. It reaches $x = -0.01$ after $\tau_{0.01}$, about
-\pwTauOrbits\ orbits, and the run stops at $\pwRunFraction\,\tau_{0.01}$, when its front, where its amplitude falls
-to half of Eqn.\ (\ref{eqn:pw_xi})'s, is at $x = \pwXfront$; Eqn.\ (\ref{eqn:pw_tau}) puts it at $\pwXfrontTheory$.
-The ring extends to $x = \pwXin$ so that the transient at the front never reaches its inner edge.
-
-Figure \ref{fig:pwave} shows the wave, with $\xi$ measured as in Section \ref{sec:density_ring}, and about
-\pwWavelengths\ wavelengths of it lie behind the front by the end of the run. Over $\pwXamp < x < 0$ the wave's
-amplitude is within \pwAmpPercent\% of Eqn.\ (\ref{eqn:pw_xi})'s typically (the median) and within
-\pwAmpMaxPercent\% everywhere. Over $-0.01 < x < 0$ its phase is within \pwPhase\ radians of
-Eqn.\ (\ref{eqn:pw_xi})'s, though the difference is not steady: its median there varies between $\pwPhaseSwingMin$
-and $\pwPhaseSwingMax$ radians over the run's last half. Farther from resonance the simulated wave falls behind
-Eqn.\ (\ref{eqn:pw_xi}), by about \pwPhaseLag\ radians at $x = -0.02$, where the approximation $D \simeq {\cal D}x$,
-on which Eqn.\ (\ref{eqn:pw_xi}) relies, accumulates a comparable error in the wave's phase.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\columnwidth]{figures/pressure_wave.pdf}
-\caption{The pressure wave of Section \ref{sec:pressure_ring}. (a) The real part of each streamline's radial
-displacement, ${\rm Re}(\xi)/r$, at the end of the run, plotted vs.\ its fractional distance from resonance $x$,
-and linear theory's, Eqn.\ (\ref{eqn:pw_xi}) (dashed). (b) The radial amplitude $|\xi|/r$ at four times $t$ in units
-of the time $\tau_{0.01}$ that the wave takes to propagate from $r_L$ to $x = -0.01$, and linear theory's (dashed).}
-\label{fig:pwave}
-\end{figure}
+This section will use \code{epi\_int\_3d} to simulate nonlinear spiral bending waves.
 
 \clearpage
 \appendix
@@ -1226,7 +954,7 @@ stringent than Eqn.\ (\ref{eqn:zigzag_R}). Since $K\nu \sim \nu/\Delta^2$, an ov
 modes grow faster the more streamlines it has.
 
 %tests/overstability (overstability.ipynb tests 14-15); numbers by tools/paper_numbers.py; figure by figures/overstability.py
-Simulations confirm Eqn.\ (\ref{eqn:overstability}) on the lattice. The ring of Section \ref{sec:density_ring},
+Simulations confirm Eqn.\ (\ref{eqn:overstability}) on the lattice. The ring of Appendix \ref{sec:density_ring},
 without the satellite and with \osNstreamlines\ streamlines, starts with one small axisymmetric epicyclic wave of
 lattice wavenumber $\phi = \osPhiOne$, $\osPhiTwo$ or $\osPhiThree$: streamline $j$ is displaced radially by $\xi_0\cos j\phi$, at
 fixed angular momentum, and given the radial velocity $\kappa\xi_0\sin j\phi$, with $\xi_0 = \osSeedSmall\,\Delta$ for
@@ -1256,7 +984,7 @@ predicted, at \osAHRatioTwo\ and \osAHRatioThree\ times the predicted rates.
 \centering
 \includegraphics[width=0.85\textwidth]{figures/overstability.pdf}
 \caption{Growth rates $\gamma$ of axisymmetric epicyclic waves seeded in the viscous ring of
-Section \ref{sec:density_ring}, in units of $K\nu$ ($K = \sin^2\phi/\Delta^2$, $\nu = \nu_s$, or $\nu_b$ for bulk
+Appendix \ref{sec:density_ring}, in units of $K\nu$ ($K = \sin^2\phi/\Delta^2$, $\nu = \nu_s$, or $\nu_b$ for bulk
 viscosity alone), vs.\ the self-gravity $x = X(\phi)/\kappa^2$ at each wave's lattice wavenumber $\phi = \osPhiOne$,
 $\osPhiTwo$ or $\osPhiThree$ (dots; squares without ring gravity, triangles with \osNstreamlinesHigh\ streamlines), and
 Eqn.\ (\ref{eqn:overstability}) (dashed). Waves above zero grow.}
@@ -1379,12 +1107,212 @@ has reached only $x \simeq -|c_g|t/r_V$, which tends to zero with $\sigma$, so t
 the forced oscillation $h_{\rm forced}$ as $\sigma \rightarrow 0$. The massless ring of
 Section \ref{sec:waves_massless} is this limit.
 
-\section{Viscous damping of a density wave}
-\label{sec:appendix_viscous}
+\section{Spiral density waves}
+\label{sec:density}
 \setcounter{equation}{0}
 
+%equations L1-L9 of notes/sympy/density_wave.py; notes/equations.md
+This appendix tests \code{epi\_int\_3d}'s in-plane motion, ring gravity, viscosity and pressure against the theory
+of spiral density waves. A satellite whose circular orbit lies in the ring plane launches spiral density waves at its
+inner Lindblad resonances \citep{GT79b, S84}. These waves test the in-plane motion and ring gravity as the bending waves of
+Section \ref{sec:waves} test the vertical, and their theory runs parallel to that of Section \ref{sec:waves}, so
+only what differs is given here.
+
+\subsection{Free spiral density waves}
+\label{sec:density_free}
+
+A spiral density wave displaces the ring radially by $\xi_r = {\rm Re}[\xi(r)e^{i(m\theta - \omega t)}]$, where
+$\xi \propto e^{i\int^r k\,dr'}$. In a ring without pressure it obeys the dispersion relation (Eqn.\ (35) of \citealt{S84})
+\begin{equation}
+    \label{eqn:dw_disp}
+    D \equiv \kappa_a^2 - \omega_m^2 = 2\pi G\sigma|k|,
+\end{equation}
+which differs from Eqn.\ (\ref{eqn:bw_disp}) in sign, since self-gravity weakens the in-plane restoring force
+where it strengthens the vertical. The group velocity is
+\begin{equation}
+    \label{eqn:dw_cg}
+    c_g = {\rm sgn}(k)\frac{\pi G\sigma}{\omega_m}
+\end{equation}
+(Eqn.\ (41) of \citealt{S84}). A wave launched at an inner Lindblad resonance, where $\omega_m = \kappa_a$, carries its
+angular momentum into the region where $D > 0$, which lies outside the resonance, so $c_g > 0$ and $k > 0$: the
+wave is trailing, as the bending wave is, but it travels outward, away from the planet.
+
+\subsection{Forced spiral density waves}
+\label{sec:density_theory}
+
+The $m$th Fourier term of the satellite's potential is
+\begin{equation}
+    \label{eqn:lres_phi}
+    \Phi_m = -\frac{GM_s}{a_s}b_{1/2}^{(m)}(\beta)\cos m(\theta - \Omega_pt),
+\end{equation}
+where $\beta = r/a_s$, $b_{1/2}^{(m)}$ is the Laplace coefficient of Eqn.\ (\ref{eqn:laplace_b}) with its exponent
+$3/2$ replaced by $1/2$, and $\Omega_p = \Omega_{a_s}$. Its inner
+Lindblad resonance lies where $\omega_m = \kappa_a$, at $r_L \simeq a_s[(m - 1)/m]^{2/3}$ when $J_2$ is small.
+As in Section \ref{sec:waves_theory}, \code{epi\_int\_3d} keeps only this term, and it pulls each particle with
+$-\nabla\Phi_m$. But where the bending-wave forcing holds $A_V$ at its value at resonance, here $b_{1/2}^{(m)}$ is
+replaced by its tangent line at $\beta = r_L/a_s$, since the forcing, Eqn.\ (\ref{eqn:lres_psi}) below, depends on
+both $b_{1/2}^{(m)}$ and its slope there. Near $r_L$, $D \simeq {\cal D}x$
+where now $x = (r - r_L)/r_L$ and ${\cal D} = r\,dD/dr$ at $r_L$, which is again $3(m - 1)\Omega_a^2$ when oblateness
+is negligible. With $k$ again $-i\,d/dr$, Eqn.\ (\ref{eqn:dw_disp}) becomes the left side of Eqn.\ (44) of \cite{S84},
+\begin{equation}
+    \label{eqn:lres_ode}
+    i\epsilon\frac{d\xi}{dx} + x\xi = L_L,
+\end{equation}
+written for $\xi$ rather than Shu's disk potential, which is $2\pi iG\sigma\xi$, where now
+$\epsilon = 2\pi G\sigma/(r_L{\cal D})$ and $L_L = -\Psi/(r_L{\cal D})$, and
+\begin{equation}
+    \label{eqn:lres_psi}
+    \Psi = -\frac{GM_s}{a_s}\left(\beta\frac{db_{1/2}^{(m)}}{d\beta} + \frac{2\Omega_a}{\Omega_a - \Omega_p}b_{1/2}^{(m)}\right)
+\end{equation}
+is evaluated at $r_L$, where $2\Omega_a/(\Omega_a - \Omega_p) = 2m\Omega_a/\kappa_a \simeq 2m$ (Eqn.\ (45a) of
+\citealt{S84}, whose $\Psi_L$ is $-\Psi$). The solution of Eqn.\ (\ref{eqn:lres_ode}) with no wave at $x < 0$ is
+(Eqns.\ (46)--(47) of \citealt{S84})
+\begin{equation}
+    \label{eqn:lres_xi}
+    \xi(x) = -\frac{iL_L}{\epsilon}e^{ix^2/2\epsilon}\int_{-\infty}^xe^{-is^2/2\epsilon}\,ds,
+\end{equation}
+which far from resonance is the forced response $\xi_{\rm forced} = L_L/x$ plus, at $x \gg \epsilon^{1/2}$ only, the
+wave $Z_we^{ix^2/2\epsilon}$, whose amplitude $|Z_w| = (2\pi/\epsilon)^{1/2}|L_L|$ is Eqn.\ (\ref{eqn:vres_amp}) with
+$A_V$ replaced by $|\Psi|/r_L$, and whose wavelength is Eqn.\ (\ref{eqn:vres_lambda}) (Eqns.\ (49)--(51) of
+\citealt{S84}). The satellite exerts the torque \citep{GT79b}
+\begin{equation}
+    \label{eqn:lres_torque}
+    T_L = -\frac{\pi^2m\sigma\Psi^2}{\cal D}
+\end{equation}
+on the ring, which is the counterpart of Eqn.\ (\ref{eqn:vres_torque}) and is negative too. These again offer tests with massless
+particles and with a self-gravitating ring.
+
+\subsection{Massless particles at a Lindblad resonance}
+\label{sec:density_massless}
+
+%numbers from tests/lindblad_resonance by tools/paper_numbers.py; no figure (lindblad_resonance.ipynb test 9)
+A massless ring has only the forced response $\xi_{\rm forced} = L_L/x$, an eccentricity
+\begin{equation}
+    \label{eqn:lres_ecc}
+    e_f = \frac{M_s}{M_p}\frac{\beta\left|\beta\,db_{1/2}^{(m)}/d\beta + 2mb_{1/2}^{(m)}\right|}{3(m - 1)|x|}
+\end{equation}
+when the planet's oblateness is negligible, with $\beta = r_L/a_s$. The simulation is that of
+Section \ref{sec:waves_massless} with the inclined satellite replaced by an $m = \lresM$ satellite in the ring plane, of
+mass $M_s = \lresMs(1 - e^{-t/\tau})$ at $a_s = \lresAs$, which puts $r_L = \lresRL$ mid-ring. The streamlines'
+eccentricities, averaged over the last $\lresAvgOrbits$ of the run's $\lresOrbits$ orbits, agree with
+Eqn.\ (\ref{eqn:lres_ecc}) to within \lresAgreePercent\%, and they peak at the two streamlines nearest $r_L$,
+at $|x| \le \lresXnear$, between which $D$ of Eqn.\ (\ref{eqn:dw_disp}) changes sign.
+
+\subsection{A self-gravitating ring at a Lindblad resonance}
+\label{sec:density_ring}
+
+%numbers from tests/density_waves by tools/paper_numbers.py; figures by figures/density_wave.py, density_torque.py
+The density wave is simulated in the ring of Section \ref{sec:waves_ring}. An $m = \dwM$ satellite of mass
+$M_s = \dwMs$ at $a_s = \dwAs$ puts $r_L = \dwRL$, \dwAcrossPercent\% of the way across the ring, so that the wave
+travels outward across most of it, and the satellite is at full mass from $t = 0$. The wave's amplitude keeps
+$|kZ_w| \le \dwkZ$ everywhere in the ring. The wave reaches $x = 0.01$ after the time $\tau_{0.01} = 0.01r_L/c_g$,
+about \dwTauOrbits\ orbits, and the run stops at $\dwRunFraction\,\tau_{0.01}$, when its front is at $x = \dwXfront$,
+short of the ring's outer edge at $x = \dwXout$. By then the sawtooth of Appendix \ref{sec:appendix_zigzag} along
+any streamline is less than $\dwSawtooth\,|Z_w|$.
+
+Each streamline's complex amplitude $\xi$ is measured by a least-squares fit of its particles' radii to
+$r = r_0 + {\rm Re}[\xi e^{im(\theta - \Omega_pt)}]$, which keeps only the $m$-armed part of its shape; the streamlines
+near the ring's edges also have a free eccentricity, since their initial circular orbits are out of balance with the
+ring's own gravity there. Figure \ref{fig:dwave} shows the wave being launched at $r_L$ and propagating outward. Over
+$2\epsilon^{1/2} < x < 0.01$, between the resonance zone and $x = 0.01$, the wave's amplitude is within \dwAmpPercent\% of $|Z_w|$, and on the nonwave
+side the forced response departs from Eqn.\ (\ref{eqn:lres_xi}) by \dwForcedMedianPercent\% typically (the median).
+The wavenumber of $\xi - L_L/x$, computed as in Section \ref{sec:waves_ring}, is positive, so the wave trails, and it
+is \dwKcontPercent\% larger than Eqn.\ (\ref{eqn:dw_disp}) gives over that stretch (the median;
+Fig.\ \ref{fig:dwtorque}a). The lattice's own dispersion relation, $D = X(k\Delta)$, gives \dwKlatticePercent\% there, a
+little more than is measured, and the ring's finite width, which is not quantified here, may account for the
+difference. The satellite's torque on
+the ring, $T = \sum\mu rA_\theta$ over its particles, settles onto $T_L$ as soon as the wave is launched
+(Fig.\ \ref{fig:dwtorque}b). Over the run's last half its mean is $\dwTorqueRatio\,T_L$, and it scatters by at most
+\dwTorqueScatter\% about $T_L$ because of the free oscillation started when the satellite was switched on.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\columnwidth]{figures/density_wave.pdf}
+\caption{The radial amplitude $|\xi|/r$ of the \bwNstreamlines\ streamlines in the self-gravitating ring of
+Appendix \ref{sec:density_ring}, plotted vs.\ their fractional distance from resonance $x$, at six times $t$ in units of
+the time $\tau_{0.01}$ that the wave takes to propagate from $r_L$ to $x = 0.01$. The dashed curve is linear theory's,
+with $\xi$ from Eqn.\ (\ref{eqn:lres_xi}).}
+\label{fig:dwave}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\columnwidth]{figures/density_torque.pdf}
+\caption{The density wave of Appendix \ref{sec:density_ring}. (a) Its wavenumber $|k|r_L$ at the end of the run (dots),
+from the resonance zone to the wave front (dotted line), and the dispersion relation Eqn.\ (\ref{eqn:dw_disp}) (dashed).
+(b) The torque $T$ that the satellite exerts on the ring, in units of $T_L$ of Eqn.\ (\ref{eqn:lres_torque})
+(dashed), vs.\ time $t$ in units of $\tau_{0.01}$.}
+\label{fig:dwtorque}
+\end{figure}
+
+\subsection{Viscous damping of the density wave}
+\label{sec:density_viscous}
+
+%equation O6 of notes/sympy/viscous_overstability.py; numbers from tests/density_waves' viscous runs by
+%tools/paper_numbers.py; figure by figures/viscous_damping.py (density_waves.ipynb tests 12-13)
+Viscosity damps the density wave as it propagates away from resonance, which tests the viscous accelerations of
+Section \ref{sec:viscosity}. To lowest order in the viscosities, the wavenumber acquires the imaginary part
+\begin{equation}
+    \label{eqn:dw_kI}
+    k_I = \frac{\kappa_ak^2\nu_{\rm eff}}{2\pi G\sigma},
+\end{equation}
+where $k$ is Eqn.\ (\ref{eqn:dw_disp})'s, $\kappa_a$ is evaluated at $r_L$, and
+\begin{equation}
+    \label{eqn:dw_nueff}
+    \nu_{\rm eff} = \nu_b + \left(\frac{10}{3} - \frac{4\Omega_a^2}{\kappa_a^2}\right)\nu_s
+\end{equation}
+is the effective viscosity of a ring whose kinematic viscosities $\nu_s$ and $\nu_b$ do not depend on $\sigma$, as
+in \code{epi\_int\_3d}; Appendix \ref{sec:appendix_viscous} derives both. Integrating $k_I$ outward from $r_L$ with
+$k = {\cal D}x/2\pi G\sigma$ shows that the wave's amplitude falls by the factor $\exp[-(x/x_{\rm vis})^3]$, where
+\begin{equation}
+    \label{eqn:dw_xvis}
+    x_{\rm vis} = \epsilon\left(\frac{3r_L^2{\cal D}}{\kappa_a\nu_{\rm eff}}\right)^{1/3}
+\end{equation}
+is the wave's viscous damping length. This is Eqn.\ (63) of \cite{S84} with his $7\nu/3 + \zeta$ replaced by
+$\nu_{\rm eff}$; the two differ because \cite{S84} takes the viscosity times $\sigma$ to be uniform, which drops a
+term that Appendix \ref{sec:appendix_viscous} keeps. Note that shear viscosity's part of $\nu_{\rm eff}$ is
+negative, $\simeq -2\nu_s/3$, so shear viscosity alone would make the wave grow rather than damp, as it makes
+axisymmetric epicyclic oscillations grow (Appendix \ref{sec:appendix_zigzag}).
+
+The ring and satellite of Appendix \ref{sec:density_ring} are simulated three more times with viscosity: run A has
+$\nu_s = \nu_b = \dwNuVisc$, run C has bulk viscosity only, $\nu_b = \dwNuVisc$, and run D has $\nu_s = \dwNuVisc$
+and $\nu_b = 2\nu_s$. These viscosities put $x_{\rm vis}$ within the stretch $2\epsilon^{1/2} < x < 0.01$ where the
+inviscid wave is steady by the end of the run, and the three runs distinguish the shear and bulk viscosities'
+contributions to $\nu_{\rm eff}$, which is $\dwNuEffA\,\nu_s$, $\dwNuEffC\,\nu_b$ and $\dwNuEffD\,\nu_s$ in runs A, C
+and D. Figure \ref{fig:viscdamp} plots each streamline's wave amplitude $|\xi - L_L/x|$ at the end of the run
+divided by the inviscid run's, which removes the inviscid wave's small departures from $|Z_w|$ and leaves only the
+damping. A fit of $-\ln$ of that ratio to $(x/x_{\rm vis})^n$, over the streamlines where it lies between
+\dwDampFitLow\% and \dwDampFitHigh\%, gives exponents $n$ between \dwExponentMin\ and \dwExponentMax, as
+expected. With $n = 3$, the fits give $x_{\rm vis} = \dwXvisA$, \dwXvisC\ and \dwXvisD\ in runs A, C and D, while
+Eqn.\ (\ref{eqn:dw_xvis}) gives \dwXvisTheoryA, \dwXvisTheoryC\ and \dwXvisTheoryD. Shu's $7\nu_s/3 + \nu_b$ gives
+\dwXvisShuA\ and \dwXvisShuD\ for runs A and D, which the simulations rule out.
+
+The remaining differences are due to the code's finite resolution. Repeating the runs with half as many
+streamlines gives $x_{\rm vis} = \dwXvisALow$, \dwXvisCLow\ and \dwXvisDLow, about twice as far from
+Eqn.\ (\ref{eqn:dw_xvis}), and doubling the streamlines of run C gives \dwXvisCHigh. The change in $x_{\rm vis}$
+shrinks by a factor of \dwConvergenceRatio\ with each doubling, so the error is first order in the streamlines'
+spacing, and extrapolating the first two resolutions to zero spacing gives \dwXvisExtA, \dwXvisExtC\ and \dwXvisExtD. These are within
+\dwXvisExtPercentC\% and \dwXvisExtPercentD\% of Eqn.\ (\ref{eqn:dw_xvis}) in runs C and D, and within
+\dwXvisExtPercentA\% in run A, whose $\nu_{\rm eff}$ is the small difference of its shear and bulk viscosities'
+contributions and so is the most sensitive to the terms of relative order $D/\kappa_a^2 \simeq {\cal D}x/\kappa_a^2$,
+a few percent at $x \sim x_{\rm vis}$, that Eqn.\ (\ref{eqn:dw_kI}) neglects.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\columnwidth]{figures/viscous_damping.pdf}
+\caption{The density wave of Appendix \ref{sec:density_ring} in a viscous ring. Each streamline's wave amplitude
+$|\xi - L_L/x|$ at the end of the run, divided by that of the inviscid run, is plotted vs.\ its fractional distance
+from resonance $x$, over the stretch where the inviscid wave is steady, for run A ($\nu_s = \nu_b$), run C (bulk
+viscosity only) and run D ($\nu_b = 2\nu_s$) (dots). The dashed curves are $\exp[-(x/x_{\rm vis})^3]$ with
+$x_{\rm vis}$ from Eqn.\ (\ref{eqn:dw_xvis}).}
+\label{fig:viscdamp}
+\end{figure}
+
+\subsection{The viscous damping rate}
+\label{sec:appendix_viscous}
+
 %equation O6, sympy-checked in notes/sympy/viscous_overstability.py
-This appendix derives Eqns.\ (\ref{eqn:dw_kI})--(\ref{eqn:dw_nueff}) for a kinematic shear viscosity that varies
+This section derives Eqns.\ (\ref{eqn:dw_kI})--(\ref{eqn:dw_nueff}) for a kinematic shear viscosity that varies
 with surface density as $\nu_s \propto \sigma^\beta$. Begin with a tightly wound density wave in which the ring's
 surface density is $\sigma + \sigma_1$ and its velocity relative to circular motion is $(u, v)$, with
 $\sigma_1, u, v \propto e^{i(kr + m\theta - \omega t)}$, so a particle sees the frequency
@@ -1433,6 +1361,71 @@ overstability \citep{ST95, SCL16}. That is no coincidence: for axisymmetric osci
 equations give a frequency $\omega_m$ whose imaginary part is the growth rate of Eqn.\ (\ref{eqn:overstability}),
 with $\nu_{\rm eff}$ the bracket of Eqn.\ (\ref{eqn:visc_kI}) when $\beta \neq 0$, so that without self-gravity the
 rate is $-k^2/2$ times that bracket.
+
+\subsection{A pressure-supported ring at a Lindblad resonance}
+\label{sec:pressure_ring}
+
+%equations S1-S4 of notes/sympy/pressure_wave.py; numbers from tests/pressure_waves by tools/paper_numbers.py;
+%figure by figures/pressure_wave.py (pressure_waves.ipynb tests 16-19)
+A satellite also launches a spiral density wave in a ring that has pressure but no self-gravity, which tests the
+pressure acceleration of Section \ref{sec:pressure}. A radial displacement $\xi$ changes the surface density by
+$-\sigma\,d\xi/dr$, and Eqn.\ (\ref{eqn:pressure_A}) then adds the acceleration $c^2d^2\xi/dr^2$, which is $-c^2k^2\xi$
+for a wave. So the dispersion relation is
+\begin{equation}
+    \label{eqn:pw_disp}
+    D = -c^2k^2,
+\end{equation}
+which differs from Eqn.\ (\ref{eqn:dw_disp}) in sign, since pressure strengthens the in-plane restoring force. The
+wave's group velocity is $c_g = -c^2k/\omega_m$, so the trailing wave, $k > 0$, travels inward into the region
+$x < 0$ where $D < 0$. With $k^2 = -d^2/dr^2$ and $D \simeq {\cal D}x$, the forced wave obeys
+\begin{equation}
+    \label{eqn:pw_ode}
+    x\xi - \ell^3\frac{d^2\xi}{dx^2} = L_L,
+\end{equation}
+where $\ell = [c^2/(r_L^2{\cal D})]^{1/3}$ is the resonance zone's width in $x$ and $L_L$ is as in
+Eqn.\ (\ref{eqn:lres_ode}). Its solution is (Eqn.\ (B9) of \citealt{W86}, whose convention is the complex conjugate of
+this one)
+\begin{equation}
+    \label{eqn:pw_xi}
+    \xi(x) = \frac{\pi L_L}{\ell}\left[{\rm Gi}(z) - i{\rm Ai}(z)\right],
+\end{equation}
+where $z = x/\ell$, ${\rm Ai}$ is the Airy function and ${\rm Gi}$ is Scorer's function. Far from resonance this is
+again $\xi_{\rm forced} = L_L/x$ plus, at $x \ll -\ell$ only, a wave whose wavelength $2\pi c/({\cal D}|x|)^{1/2}$
+shrinks slowly inward, as $|x|^{-1/2}$. That wave reaches $x < 0$ after the time
+\begin{equation}
+    \label{eqn:pw_tau}
+    \tau(x) \simeq \frac{2\kappa_ar_L|x|^{1/2}}{c{\cal D}^{1/2}},
+\end{equation}
+where $\omega_m$ in $c_g$ is replaced by its value $\kappa_a$ at $r_L$, so its front's distance from resonance grows as $t^2$.
+
+The ring is \pwNstreamlines\ streamlines of \pwNparticles\ particles each, spanning $1 \le r \le \pwRmax$, with total
+mass $\pwRingMass$ and its self-gravity switched off. Its Toomre parameter $Q = \pwQ$ sets $c = \pwCratio\,r_L\Omega_a$
+(Section \ref{sec:pressure}), and it has no viscosity. An $m = \pwM$ satellite of mass $M_s = \pwMs$ at
+$a_s = \pwAs$, at full mass from $t = 0$, puts $r_L = \pwRL$ near the ring's outer edge, at $x = \pwXout$, so that
+the wave travels inward across most of the ring, and $\ell = \pwEll$. The wave keeps $|k\xi| \le \pwkXi$, and its
+wavelength spans at least \pwPerWavelength\ streamlines. It reaches $x = -0.01$ after $\tau_{0.01}$, about
+\pwTauOrbits\ orbits, and the run stops at $\pwRunFraction\,\tau_{0.01}$, when its front, where its amplitude falls
+to half of Eqn.\ (\ref{eqn:pw_xi})'s, is at $x = \pwXfront$; Eqn.\ (\ref{eqn:pw_tau}) puts it at $\pwXfrontTheory$.
+The ring extends to $x = \pwXin$ so that the transient at the front never reaches its inner edge.
+
+Figure \ref{fig:pwave} shows the wave, with $\xi$ measured as in Appendix \ref{sec:density_ring}, and about
+\pwWavelengths\ wavelengths of it lie behind the front by the end of the run. Over $\pwXamp < x < 0$ the wave's
+amplitude is within \pwAmpPercent\% of Eqn.\ (\ref{eqn:pw_xi})'s typically (the median) and within
+\pwAmpMaxPercent\% everywhere. Over $-0.01 < x < 0$ its phase is within \pwPhase\ radians of
+Eqn.\ (\ref{eqn:pw_xi})'s, though the difference is not steady: its median there varies between $\pwPhaseSwingMin$
+and $\pwPhaseSwingMax$ radians over the run's last half. Farther from resonance the simulated wave falls behind
+Eqn.\ (\ref{eqn:pw_xi}), by about \pwPhaseLag\ radians at $x = -0.02$, where the approximation $D \simeq {\cal D}x$,
+on which Eqn.\ (\ref{eqn:pw_xi}) relies, accumulates a comparable error in the wave's phase.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\columnwidth]{figures/pressure_wave.pdf}
+\caption{The pressure wave of Appendix \ref{sec:pressure_ring}. (a) The real part of each streamline's radial
+displacement, ${\rm Re}(\xi)/r$, at the end of the run, plotted vs.\ its fractional distance from resonance $x$,
+and linear theory's, Eqn.\ (\ref{eqn:pw_xi}) (dashed). (b) The radial amplitude $|\xi|/r$ at four times $t$ in units
+of the time $\tau_{0.01}$ that the wave takes to propagate from $r_L$ to $x = -0.01$, and linear theory's (dashed).}
+\label{fig:pwave}
+\end{figure}
 
 \clearpage
 \bibliography{epi_int_3d}{}

@@ -16,8 +16,8 @@ skipped unless --force is given.
   `inclination` in inputs.py) always run with fast/epi_int_3d.py and its default ring gravity, as
   described in the paper.
 - VARIANTS: extra runs of a test with some inputs changed, each in its own output_<name>/ (and output_<name>.log):
-  tests/bending_waves at 400 and 1600 streamlines, beside its 800, for the paper's wavenumber convergence (Fig. 4);
-  tests/density_waves at 400 and 1600 streamlines and with viscosity (runs A, C, D), for the viscous damping (Fig. 9);
+  tests/bending_waves at 400 and 1600 streamlines, beside its 800, for the paper's wavenumber convergence (Fig. wavenumber);
+  tests/density_waves at 400 and 1600 streamlines and with viscosity (runs A, C, D), for the viscous damping (Fig. viscdamp);
   tests/overstability's seeded epicyclic waves, three wavenumbers for each viscosity mix (Appendix B).
 
 Run:  uv run python tools/run_simulations.py                     #all 30 test simulations

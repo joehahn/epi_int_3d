@@ -275,7 +275,7 @@ def ring_angular_momentum(p, o):
 
 def wavenumber_profile(x, w, r_V):
     """The local radial wavenumber k = d(arg w)/dr of a complex wave w(x) sampled at x, at the midpoints xm, from
-    the phase change between neighbors (so its sign is kept: here k > 0 is a trailing wave, paper Section 4.1.1)."""
+    the phase change between neighbors (so its sign is kept: here k > 0 is a trailing wave, paper Section 4.1)."""
     xm = 0.5*(x[1:] + x[:-1])
     return xm, np.angle(w[1:]/w[:-1])/np.diff(x)/r_V
 

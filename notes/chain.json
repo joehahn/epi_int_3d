@@ -3170,12 +3170,12 @@
   {
    "id": "claim:resolution",
    "kind": "claim",
-   "anchor": "paper/epi_int_3d.tex@A streamline model follows a disturbance only",
+   "anchor": "paper/epi_int_3d.tex@that Appendix \\ref{sec:appendix_zigzag} finds for a lattice of streamlines",
    "needs": [
     "paper:eqn:zigzag_R",
     "paper:eqn:wire_slopes"
    ],
-   "note": "Section 3.5: sampling, R < 2 (2/7 viscous), the open sawtooth"
+   "note": "Section 4.4 (Section 3.5 dropped 2026-12-07): the bending-wave ring is within R < 2 of Appendix B, N_t >> m"
   },
   {
    "id": "claim:lambda_estimator",
@@ -3853,7 +3853,7 @@
   {
    "id": "claim:pressure_wave_result",
    "kind": "claim",
-   "anchor": "paper/epi_int_3d.tex@shows the wave, with $\\xi$ measured as in Section",
+   "anchor": "paper/epi_int_3d.tex@shows the wave, with $\\xi$ measured as in Appendix",
    "needs": [
     "numbers:pressure_waves",
     "figure:pressure_wave",

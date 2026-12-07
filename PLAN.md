@@ -443,6 +443,10 @@ comparison with Cassini data is out of scope for this version of the project.
 
 - Linear bending and density waves: validation and convergence (number of streamlines, timestep).
 - *Dropped 2026-11-08:* the nonlinear bending-wave parameter study (λ_b ≲ A).
+- **Restored 2026-12-07:** nonlinear bending waves and the density waves they drive, as the paper's Section 5
+  (a placeholder for now). Planned outline, endorsed by GPT and Gemini (`reviews/2026-12-07-paper-*`): Section 4
+  linear bending waves only, with a short summary of the in-plane tests; Sections 4.2.2–4.2.6 and Appendix E become
+  one in-plane-tests appendix; Section 5 restates the free density-wave Eqns. (37)–(38). Not yet moved.
 - **Compute: multicore VMs on Google Cloud.**
   - Software environment: the same `uv.lock` used on the Mac, installed on the VM with
     `uv sync --frozen` (optionally baked into a container image), so both run identical code.

@@ -2,7 +2,7 @@
 #
 #by Joe Hahn and Claude Code, joe.hahn@jmh-datasciences.com, 27 November 2026.
 #
-#the paper's viscous density-wave figure (Section 4.2.5): tests/density_waves' ring run with viscosity, runs A
+#the paper's viscous density-wave figure (Appendix E.5): tests/density_waves' ring run with viscosity, runs A
 #(nu_s = nu_b), C (bulk viscosity only) and D (nu_b = 2 nu_s). Each streamline's wave amplitude |xi - L_L/x| over the
 #inviscid run's at the end of the runs, versus x, over the stretch where the inviscid wave is steady, against linear
 #theory's exp[-(x/x_vis)^3] for constant kinematic viscosity (dashed; notes/equations.md O6).

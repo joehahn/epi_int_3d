@@ -2,7 +2,7 @@
 #
 #by Joe Hahn and Claude Code, joe.hahn@jmh-datasciences.com, 10 November 2026.
 #
-#the paper's bending-wave figure (Section 4.1.4): each streamline's inclination, averaged over its particles,
+#the paper's bending-wave figure (Section 4.4): each streamline's inclination, averaged over its particles,
 #versus its fractional distance from resonance x over -0.011 < x < 0.002, at six times, in units of the time
 #tau_0.01 that the wave takes to reach x = -0.01, as the wave propagates inward, and linear theory's inclination
 #|h|/r, with h the trailing solution of Shu (1984)'s Eqn. (88) (notes/equations.md B8).

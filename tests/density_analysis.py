@@ -4,7 +4,7 @@
 #
 #Diagnostics of a satellite's inner Lindblad resonance (fast/satellite.py's 'horizontal' Fourier satellite), the
 #in-plane counterparts of tests/vertical_analysis.py's bending-wave ones, for tests/lindblad_resonance (massless
-#particles) and tests/density_waves (a self-gravitating ring's spiral density wave), the paper's Section 4.2.
+#particles) and tests/density_waves (a self-gravitating ring's spiral density wave), the paper's Appendix E.
 #Theory: notes/equations.md L1-L9 (notes/sympy/density_wave.py); the viscous damping, O6
 #(notes/sympy/viscous_overstability.py).
 
@@ -34,7 +34,7 @@ def satellite(p):
 
 
 def resonance_D(p, a):
-    """D = kappa_a^2 - omega_m^2, omega_m = m(Omega_a - Omega_p), at semimajor axes a (the paper's Section 4.2.1).
+    """D = kappa_a^2 - omega_m^2, omega_m = m(Omega_a - Omega_p), at semimajor axes a (the paper's Appendix E.1).
     Returns sat and D."""
     sat = satellite(p)
     a = np.asarray(a, dtype=float)
@@ -133,7 +133,7 @@ def steady(p, sat, x):
     return (x > resonance_zone(p, sat)) & (x < X_STEADY)
 
 
-#tests/density_waves with viscosity (paper Section 4.2.5), the same ring otherwise (tools/run_simulations.py makes them):
+#tests/density_waves with viscosity (paper Appendix E.5), the same ring otherwise (tools/run_simulations.py makes them):
 #output folder -> modified inputs; each viscous run is compared with the inviscid run at its resolution, INVISCID_RUNS.
 #number_of_particles is set from inputs.py's number_of_streamlines before -m applies, so it is given here too.
 NU_VISCOUS = 2.7e-12

@@ -98,7 +98,7 @@ def sawtooth(o, k=-1):
     return largest
 
 
-#the massless ring at a vertical resonance, Section 4.2 and Fig. vres
+#the massless ring at a vertical resonance, Section 4.3 and Fig. vres
 def vertical_resonance_numbers():
     test_folder = os.path.join(repo_folder, 'tests', 'vertical_resonance')
     p, o = load3d(test_folder)
@@ -169,7 +169,7 @@ def bending_wave_comparisons(p, o):
     return sat, x, h, comparisons
 
 
-#the self-gravitating ring's bending wave, Section 4.3 and Fig. bwave
+#the self-gravitating ring's bending wave, Section 4.4 and Fig. bwave
 def bending_waves_numbers():
     test_folder = os.path.join(repo_folder, 'tests', 'bending_waves')
     p, o = load3d(test_folder)
@@ -248,7 +248,7 @@ def bending_waves_numbers():
     return numbers
 
 
-#the massless ring at a Lindblad resonance, Section 4.2.3 (no figure: tests/lindblad_resonance/lindblad_resonance.ipynb test 9)
+#the massless ring at a Lindblad resonance, Appendix E.3 (no figure: tests/lindblad_resonance/lindblad_resonance.ipynb test 9)
 def lindblad_resonance_numbers():
     test_folder = os.path.join(repo_folder, 'tests', 'lindblad_resonance')
     p, o = dw.load3d(test_folder)
@@ -281,7 +281,7 @@ def lindblad_resonance_numbers():
     return numbers
 
 
-#the self-gravitating ring's density wave, Section 4.2.4 and Figs. dwave, dwtorque
+#the self-gravitating ring's density wave, Appendix E.4 and Figs. dwave, dwtorque
 def density_waves_numbers():
     test_folder = os.path.join(repo_folder, 'tests', 'density_waves')
     p, o = dw.load3d(test_folder)
@@ -343,7 +343,7 @@ def density_waves_numbers():
     return numbers
 
 
-#the viscous runs of tests/density_waves, Section 4.2.5 and Fig. viscdamp: measured and theoretical damping lengths
+#the viscous runs of tests/density_waves, Appendix E.5 and Fig. viscdamp: measured and theoretical damping lengths
 def viscous_damping_numbers(test_folder):
     numbers = []
     names = {'A': 'A', 'C': 'C', 'D': 'D'}
@@ -447,7 +447,7 @@ def overstability_numbers():
     return numbers
 
 
-#tests/pressure_waves, Section 4.2.6 and Fig. pwave: a non-gravitating, pressure-supported ring at a Lindblad resonance
+#tests/pressure_waves, Appendix E.7 and Fig. pwave: a non-gravitating, pressure-supported ring at a Lindblad resonance
 def pressure_waves_numbers():
     import pressure_analysis as pa
     from helper_fns import Omega, Kappa

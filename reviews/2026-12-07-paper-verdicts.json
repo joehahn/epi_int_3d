@@ -1,0 +1,32 @@
+{
+ "activity": "paper",
+ "inputs": [
+  "paper/epi_int_3d.tex"
+ ],
+ "context": [],
+ "focus": "The author's proposed reorganization: Section 4 linear bending waves vs theory; new Section 5 nonlinear bending waves and the density waves they drive; the density-wave, viscous-damping and pressure-wave tests to appendices. Gains, losses, changes; where the shared density-wave theory and the massless-particle checks go.",
+ "findings": [
+  {
+   "id": "gpt-1",
+   "reviewer": "gpt",
+   "reply": "reviews/2026-12-07-paper-gpt.md",
+   "severity": "medium",
+   "where": "Section 4 and the proposed Section 5",
+   "finding": "Endorses the reorganization; keep a short main-text summary of the in-plane tests; full density-wave theory once at the start of the validation appendix, Section 5 restates only what it needs; massless checks in a compact appendix with the vertical one reported briefly in Section 4; Section 5 must distinguish |kZ|~1 from large inclinations, rule out transients and artifacts, and Satellite forcing theory need not apply to bending-driven waves.",
+   "verdict": "agree",
+   "comment": "Matches Claude's view (one in-plane appendix, a main-text pointer). The |kZ|~1 versus large-inclination point and the artifact checks are the right cautions for Section 5. Keeping the vertical massless test in Section 4 rather than an appendix (Gemini's view) is preferred: it is the first test of the new drift.",
+   "fix": "pending: the author's decision on the outline"
+  },
+  {
+   "id": "gemini-1",
+   "reviewer": "gemini",
+   "reply": "reviews/2026-12-07-paper-gemini.md",
+   "severity": "medium",
+   "where": "Section 4 and Appendices",
+   "finding": "Endorses the reorganization (follows rule P46); keep the free density-wave dispersion relation and group velocity (Eqns. 37-38), and the damping rate if needed, in Section 5; move 4.2.2-4.2.6 into one appendix cited from Section 3 and Section 5; keep 4.1.3 in Section 4; the Appendix A bug fixes need pointers so they are not buried.",
+   "verdict": "agree",
+   "comment": "Agrees with Claude and GPT on one in-plane appendix; putting Eqns. 37-38 where Section 5 uses them is better than GPT's appendix-only placement.",
+   "fix": "pending: the author's decision on the outline"
+  }
+ ]
+}

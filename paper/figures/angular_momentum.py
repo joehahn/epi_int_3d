@@ -2,7 +2,7 @@
 #
 #by Joe Hahn and Claude Code, joe.hahn@jmh-datasciences.com, 12 November 2026.
 #
-#the paper's angular-momentum figure (Section 4.1.3): the fractional change in the total angular momentum L_z of the
+#the paper's angular-momentum figure (Section 4.4): the fractional change in the total angular momentum L_z of the
 #self-gravitating ring of tests/bending_waves over the run. The satellite pulls only along z and so exerts no torque
 #about z, so L_z changes only by the ring's own gravity, if it does not conserve angular momentum, and by the
 #integrator's round-off (tests/vertical_analysis.py ring_angular_momentum).

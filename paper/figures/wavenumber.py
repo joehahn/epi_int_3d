@@ -2,7 +2,7 @@
 #
 #by Joe Hahn and Claude Code, joe.hahn@jmh-datasciences.com, 12 November 2026.
 #
-#the paper's wavenumber figure (Section 4.1.4): the simulated bending wave's dimensionless wavenumber |k| r_V versus
+#the paper's wavenumber figure (Section 4.4): the simulated bending wave's dimensionless wavenumber |k| r_V versus
 #fractional distance from resonance x at the end of tests/bending_waves, in the same ring simulated with 400, 800 and
 #1600 streamlines (resolution_runs), against the continuum dispersion relation of Shu (1984), D|x| = 2 pi G sigma |k|
 #(Eqn. 37; notes/equations.md B7). The simulated k is the radial gradient of the phase of the wave part of each

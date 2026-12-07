@@ -321,10 +321,10 @@
   }
  },
  "claim:pressure": {
-  "date": "2026-12-06",
-  "hash": "4b5fc102c7fa",
+  "date": "2026-12-07",
+  "hash": "8d37bf437988",
   "needs": {
-   "claim:pressure_wave_result": "4bf8fb0e6b50",
+   "claim:pressure_wave_result": "3eb98361913b",
    "code:edge_own": "e885e3b4395a",
    "code:ring_pressure": "4590c1d5def1",
    "code:stencil": "51b4fbedf4a3",
@@ -341,13 +341,13 @@
   }
  },
  "claim:pressure_wave_result": {
-  "date": "2026-12-06",
-  "hash": "4bf8fb0e6b50",
+  "date": "2026-12-07",
+  "hash": "3eb98361913b",
   "needs": {
    "figure:pressure_wave": "aa304cd78a28",
    "notebook:pressure_waves": "3da665da67c8",
    "numbers:pressure_waves": "f542af4df5e3",
-   "paper:fig:pwave": "8a0ec2cea6ea"
+   "paper:fig:pwave": "2b53f6837bd7"
   }
  },
  "claim:pressure_wave_setup": {
@@ -381,8 +381,8 @@
   }
  },
  "claim:resolution": {
-  "date": "2026-11-24",
-  "hash": "5c3781b75d63",
+  "date": "2026-12-07",
+  "hash": "61d33dd4fa22",
   "needs": {
    "paper:eqn:wire_slopes": "a6daf986b7d8",
    "paper:eqn:zigzag_R": "725ddb80e437"
@@ -561,8 +561,8 @@
   }
  },
  "code:dw_resonance_D": {
-  "date": "2026-11-23",
-  "hash": "b7d558c1a518",
+  "date": "2026-12-07",
+  "hash": "209494da1ef7",
   "needs": {
    "eq:L4": "e6aedc3b5633"
   }
@@ -1745,8 +1745,8 @@
   }
  },
  "figure:pressure_wave": {
-  "date": "2026-12-06",
-  "hash": "aa304cd78a28",
+  "date": "2026-12-07",
+  "hash": "90050457abee",
   "needs": {
    "code:drift": "a16d87bc9e34",
    "code:edge_own": "e885e3b4395a",
@@ -1914,11 +1914,11 @@
   }
  },
  "notebook:lindblad_resonance": {
-  "date": "2026-11-23",
-  "hash": "c98fdc9c3bae",
+  "date": "2026-12-07",
+  "hash": "51caaeb9feaf",
   "needs": {
    "code:drift": "a16d87bc9e34",
-   "code:dw_resonance_D": "b7d558c1a518",
+   "code:dw_resonance_D": "209494da1ef7",
    "code:satellite": "53f58f0b082a",
    "code:velocity_kick": "4e874e5b866f",
    "eq:L9": "43ec41d12aad"
@@ -1944,8 +1944,8 @@
   }
  },
  "notebook:pressure_waves": {
-  "date": "2026-12-06",
-  "hash": "3da665da67c8",
+  "date": "2026-12-07",
+  "hash": "fcfd1663d61c",
   "needs": {
    "code:drift": "a16d87bc9e34",
    "code:edge_own": "e885e3b4395a",
@@ -1958,7 +1958,7 @@
    "code:stencil": "51b4fbedf4a3",
    "code:toomre": "0b2fa639b06a",
    "code:velocity_kick": "4e874e5b866f",
-   "figure:pressure_wave": "aa304cd78a28"
+   "figure:pressure_wave": "90050457abee"
   }
  },
  "notebook:vertical_resonance": {
@@ -2606,8 +2606,8 @@
   }
  },
  "paper:fig:pwave": {
-  "date": "2026-12-06",
-  "hash": "8a0ec2cea6ea",
+  "date": "2026-12-07",
+  "hash": "2b53f6837bd7",
   "needs": {
    "figure:pressure_wave": "aa304cd78a28",
    "sympy:S3": "6ac1ad7d134b"
@@ -2742,8 +2742,8 @@
   }
  },
  "sympy:B17": {
-  "date": "2026-11-13",
-  "hash": "028f92fbd8a6",
+  "date": "2026-12-07",
+  "hash": "9772c4a47f15",
   "needs": {
    "eq:B17": "443811b41e51"
   }
@@ -2756,8 +2756,8 @@
   }
  },
  "sympy:B19": {
-  "date": "2026-11-15",
-  "hash": "26a6ca88091c",
+  "date": "2026-12-07",
+  "hash": "94f49e661269",
   "needs": {
    "eq:B19": "bc2cf1e6b784"
   }
@@ -2777,8 +2777,8 @@
   }
  },
  "sympy:B21": {
-  "date": "2026-11-15",
-  "hash": "faabd8b58b9e",
+  "date": "2026-12-07",
+  "hash": "7ed99defee49",
   "needs": {
    "eq:B21": "dbec2eff62bd"
   }

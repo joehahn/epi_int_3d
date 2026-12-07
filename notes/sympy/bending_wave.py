@@ -312,7 +312,7 @@ for ev in (1e-6, 1e-8):
         err = abs(h_eps(xv, ev) - 1/xv - wave)*abs(xv)
         assert err < 2*ev/xv**2, (ev, xv, err)
         print(f'PASS  B16: eps = {ev:.0e}, x = {xv:+.2f}: |h - L_V/x - h_wave|/|L_V/x| = {err:.1e} <= ~eps/x^2 = {ev/xv**2:.0e}')
-# --- B17: h_forced = L_V/x (paper Eqn. 32b) is the massless response iA_V/D (Section 4.1.2) to first order in x,
+# --- B17: h_forced = L_V/x (paper Eqn. 32b) is the massless response iA_V/D (Section 4.2) to first order in x,
 # since L_V = iA_V/calD and D = calD x + O(x^2) near r_V ---
 x17, A17, cD17, c2 = sp.symbols('x A_V calD c_2', real=True, nonzero=True)
 D17 = cD17*x17 + c2*x17**2                                      # D expanded about r_V
@@ -330,7 +330,7 @@ check('B18: Eqn. (vres_h) solves -i eps dh/dx + x h = L_V', sp.expand(-sp.I*e18*
 check('B18: e^{-i x^2/2 eps} solves the homogeneous equation',
       -sp.I*e18*sp.diff(sp.exp(-sp.I*x18**2/(2*e18)), x18) + x18*sp.exp(-sp.I*x18**2/(2*e18)))
 check('B18: x^2/2 eps = 2 pi at |x| = (4 pi eps)^{1/2}', (sp.sqrt(4*sp.pi*e18))**2/(2*e18) - 2*sp.pi)
-# --- B19: free bending waves (paper Section 4.1.1). Z = Re[h e^{i(m theta - omega t)}], h ~ e^{i int k dr},
+# --- B19: free bending waves (paper Section 4.1). Z = Re[h e^{i(m theta - omega t)}], h ~ e^{i int k dr},
 # omega_m = m(Omega_a - Omega_p) = m Omega_a - omega. Dispersion relation omega_m^2 = nu^2 + 2 pi G sigma |k| gives
 # c_g = d omega/dk = -sgn(k) pi G sigma/omega_m; crests m theta + k r = const have d theta/dr = -k/m (trailing iff
 # k/m > 0); and with D = calD x, |k| = k > 0 and k -> -i d/dr, D h = -2 pi G sigma k h is -i eps h' + x h = 0 ---
@@ -375,7 +375,7 @@ print('PASS  B20: <[1 - (1 - q^2) cos^2 phi]^{1/2}> over phi = (2/pi) E(1 - q^2)
 # to first order in D/nu^2 = 1 - q^2 the average is 1 - D/(4 nu^2)
 mq = sp.symbols('mq')
 check('B20: (2/pi)E(m) = 1 - m/4 + O(m^2)', sp.series(2/sp.pi*sp.elliptic_e(mq), mq, 0, 2).removeO() - (1 - mq/4))
-# --- B21: the simulated wavenumber (Section 4.1.4). With h_wave = A(r) e^{i psi(r)}, psi = int k dr, A real and positive,
+# --- B21: the simulated wavenumber (Section 4.4). With h_wave = A(r) e^{i psi(r)}, psi = int k dr, A real and positive,
 # d ln(h_wave)/dr = A'/A + i k, so dh_wave/dr = i k h_wave where A varies slowly, and k = Im[d ln(h_wave)/dr] = d arg(h_wave)/dr
 # exactly; the finite difference arg(h_{j+1}/h_j)/(r_{j+1} - r_j) is that derivative to second order at the midpoint ---
 r21 = sp.symbols('r', real=True)

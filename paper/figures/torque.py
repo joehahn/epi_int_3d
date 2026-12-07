@@ -2,7 +2,7 @@
 #
 #by Joe Hahn and Claude Code, joe.hahn@jmh-datasciences.com, 12 November 2026.
 #
-#the paper's torque figure (Section 4.1.3): the torque that the satellite's resonant potential A_V z sin(chi) exerts on
+#the paper's torque figure (Section 4.4): the torque that the satellite's resonant potential A_V z sin(chi) exerts on
 #the simulated ring of tests/bending_waves, -sum mu m A_V z cos(chi) over its particles, versus time, in units of the
 #torque of linear theory, T = -pi^2 m sigma r_V^2 A_V^2/D (Shu 1984; notes/equations.md B9), which is also the
 #angular momentum luminosity of the wave it launches (tests/bending_waves/bending_waves.ipynb Section 5).
