@@ -1,7 +1,7 @@
 # The restoring force of a bending wave (the paper's former Appendix B, earlier Appendix C)
 
 Dropped from the paper on 2026-12-07 at the author's request, kept here. It shows that summing the straight-wire pulls
-of Section 3.1 (Eqn. wire_Ag) over a vertically displaced sheet of streamlines recovers the self-gravity term
+of Section 3.2 (Eqn. wire_Ag) over a vertically displaced sheet of streamlines recovers the self-gravity term
 2 pi G sigma |k| of the bending-wave dispersion relation (Shu et al. 1983; Shu 1984), and that on a lattice of
 streamlines spaced Delta apart the sum becomes X(k Delta) = (4 G sigma/Delta)(pi k Delta/2 - k^2 Delta^2/4)
 (sympy check P7 in `notes/sympy/ring_pressure.py`). The paper keeps X(k Delta), stated in Section 4.4 where the

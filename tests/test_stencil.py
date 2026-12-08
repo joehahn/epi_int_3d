@@ -2,7 +2,7 @@
 #
 #by Joe Hahn and Claude Code, joe.hahn@jmh-datasciences.com, 6 December 2026.
 #
-#Unit tests of the nearest-particle interpolation stencil (epi_int_lite issue 11; the paper's Section 3.1.2 and
+#Unit tests of the nearest-particle interpolation stencil (epi_int_lite issue 11; the paper's Section 3.1 and
 #Appendix A): fast/kernels.py's gravity kernels with nearest = True, and interpolate_nearest, which replaces
 #helper_fns.interpolate_fn for pressure and viscosity. On streamlines whose particles are offset in longitude by less
 #than half a spacing the stencil is the reference's, bit for bit. Offset further, the gravity kernel matches a NumPy

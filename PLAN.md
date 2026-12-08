@@ -564,7 +564,7 @@ comparison with Cassini data is out of scope for this version of the project.
   per section, and each card links the claim or figure inline ("notebook §2") to its section, from a `notebook` field on
   the claim's chain node, written by `tools/ledger_cards.py`. (Pages over GitHub's own notebook view, whose anchors are
   unreliable, and over nbviewer, a third-party service.)
-- **To do: an outside review of Section 3.1.1's derivation** (asked 2026-11-13). No outside model has reviewed the
+- **To do: an outside review of Section 3.1.1's derivation (now Appendix A.1)** (asked 2026-11-13). No outside model has reviewed the
   perturbing streamline's geometry (equations G1-G19, `notes/sympy/streamline_gravity.py`); the 2026-11-08 reviews covered
   only the vertical motion and `fast/bookkeeping.py`. Write `reviews/problems/streamline_geometry.md` with the setup and the
   results but not our derivation, then `tools/review.py --derive` on it, asking for the shortest route to those results.

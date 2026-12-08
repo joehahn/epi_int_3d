@@ -241,6 +241,33 @@ trace out their streamlines. The particles do not interact with each other direc
 particle is perturbed by the accelerations exerted by the other streamlines, whose positions, slopes
 and linear densities near the particle are inferred from the particles that trace them.
 
+\subsection{Streamlines}
+\label{sec:wire_code}
+
+%Phase 3 step 2: coded as fast/kernels.py ring_gravity_3d (notes/phase3/vertical_gravity.md)
+%lambda = m_r Omega_a/(2 pi N_r v) is source/helper_fns.py get_lambda; its m >= 2 limit is in notes/phase2/streamline_gravity.md
+The particles' coordinates are stored in arrays whose rows are the streamlines, and every timestep, before the
+accelerations are computed, the particles in each row are sorted by longitude. To locate perturbing streamline $a'$
+near a particle at $\mathbf{r} = (r, \theta, z)$, \code{epi\_int\_3d} uses the particle in row $a'$ that is nearest
+in longitude, which lies within $\pm\Delta\theta/2$ of $\theta$, where $\Delta\theta = 2\pi/N_t$ is the particles'
+spacing in longitude and $N_t$ the number of particles per streamline, and its neighbor on either side. Lagrange
+polynomials fit to those three particles give the streamline's radius $r'(\theta')$, height $z'(\theta')$ and linear
+density $\lambda'(\theta')$ as functions of longitude $\theta'$. Interpolated to $\theta$, they give the point where
+the streamline crosses the particle's longitude, the crossing point, which lies $d_r = r'(\theta) - r$ outward and
+$d_z = z'(\theta) - z$ above the particle, the linear density $\lambda'(\theta)$ there, and, from the polynomials'
+derivatives, the streamline's radial and vertical slopes there,
+\begin{equation}
+    \label{eqn:wire_slopes}
+    s_r = \left.\frac{1}{r'}\frac{dr'}{d\theta'}\right|_{\theta' = \theta} \quad \mbox{and} \quad
+    s_z = \left.\frac{1}{r'}\frac{dz'}{d\theta'}\right|_{\theta' = \theta},
+\end{equation}
+where $r'$ is short for $r'(\theta)$. The ring's gravity, pressure and viscosity (Sections \ref{sec:ring_gravity},
+\ref{sec:pressure} and \ref{sec:viscosity}) are all computed from these quantities.
+
+Each particle's linear density is that of a stationary streamline of mass $m_r/N_r$ whose particles move at the
+particle's speed $v$, $\lambda = m_r\Omega_a/2\pi N_rv$, as in \code{epi\_int\_lite} \citep{H25}, where $m_r$ is the
+ring's mass and $N_r$ its number of streamlines.
+
 \subsection{Gravity}
 \label{sec:ring_gravity}
 
@@ -257,51 +284,14 @@ density is $\lambda'$ and whose gravitational potential is
 plus a constant, where $\Delta$ is the particle's distance from the wire. The ring's gravity then accelerates the
 particle by $-\nabla\sum\Phi'$, where the sum runs over all perturbing streamlines.
 
-\subsubsection{The perturbing streamline's acceleration}
-\label{sec:wire}
-
-In cylindrical coordinates the particle is at $\mathbf{r} = (r, \theta, z)$. Lagrange polynomials fit to the particles
-in perturbing streamline $a'$ (Section \ref{sec:wire_code}) give its radius $r'(\theta')$, height $z'(\theta')$ and
-linear density $\lambda'(\theta')$ as functions of longitude $\theta'$. The streamline crosses the particle's longitude
-at the crossing point (the cross in Fig.~\ref{fig:wire_planar}), which lies
-\begin{equation}
-    \label{eqn:wire_d0}
-    \mathbf{d}_0 = d_r\hat{\mathbf{r}} + d_z\hat{\mathbf{z}}
-\end{equation}
-from the particle, where $d_r = r'(\theta) - r$ and $d_z = z'(\theta) - z$, and there its radial and vertical slopes are
-\begin{equation}
-    \label{eqn:wire_slopes}
-    s_r = \left.\frac{1}{r'}\frac{dr'}{d\theta'}\right|_{\theta' = \theta} \quad \mbox{and} \quad
-    s_z = \left.\frac{1}{r'}\frac{dz'}{d\theta'}\right|_{\theta' = \theta},
-\end{equation}
-where $r'$ is short for $r'(\theta)$. The particle is close to the streamline, $|d_r| \ll r$ and $|d_z| \ll r$, so
-near the particle its local frame $(\hat{\mathbf{r}}, \hat{\boldsymbol{\theta}}, \hat{\mathbf{z}})$ can be treated as
-Cartesian, and the streamline as a straight wire through the crossing point. A step $r'\,d\theta'$ along
-$\hat{\boldsymbol{\theta}}$ moves the streamline $s_rr'\,d\theta'$ outward and $s_zr'\,d\theta'$ upward, so the wire's
-unit tangent is
-\begin{equation}
-    \label{eqn:wire_t}
-    \hat{\mathbf{t}} = \frac{s_r\hat{\mathbf{r}} + \hat{\boldsymbol{\theta}} + s_z\hat{\mathbf{z}}}{N},
-\end{equation}
-where $N^2 = 1 + s_r^2 + s_z^2$. The perpendicular from the particle to the wire is $\mathbf{d}_0$ less its
-component along the wire,
-\begin{equation}
-    \label{eqn:wire_D}
-    \boldsymbol{\Delta} = \mathbf{d}_0 - (\mathbf{d}_0\cdot\hat{\mathbf{t}})\hat{\mathbf{t}},
-\end{equation}
-which ends at the wire's near point, the point on it nearest the particle (the black square in
-Fig.~\ref{fig:wire_planar}), and whose length $\Delta$ is the particle's distance from the wire,
-$\Delta^2 = |\mathbf{d}_0|^2 - (\mathbf{d}_0\cdot\hat{\mathbf{t}})^2$. That distance is the same for
-$\mathbf{d}_0$ drawn to any point on the wire, so hold that point fixed: moving the particle by
-$\delta\mathbf{r}$ changes $\mathbf{d}_0$ by $-\delta\mathbf{r}$ and $\Delta^2$ by
-$-2\boldsymbol{\Delta}\cdot\delta\mathbf{r}$, i.e., $\nabla\Delta^2 = -2\boldsymbol{\Delta}$. The gradient of
-Eqn.\ (\ref{eqn:wire_phi}) then gives the wire's acceleration of the particle,
+Near the particle the perturbing streamline is a straight wire through the crossing point, and the gradient of
+Eqn.\ (\ref{eqn:wire_phi}) gives the wire's acceleration of the particle (Appendix \ref{sec:wire}),
 \begin{equation}
     \label{eqn:wire_Ag}
     \mathbf{A}_g = -\nabla\Phi' = \frac{2G\lambda'}{\Delta^2}\boldsymbol{\Delta},
 \end{equation}
-which points toward the near point and has the magnitude $2G\lambda'/\Delta$. Writing
-$\mathbf{d}_0\cdot\hat{\mathbf{t}} = Nc$, its components are
+where $\boldsymbol{\Delta}$ is the perpendicular from the particle to the wire. It points toward the wire's near point,
+the point on the wire nearest the particle, and has the magnitude $2G\lambda'/\Delta$. Its components are
 \begin{subequations}
 \label{eqn:wire_Acomp}
 \begin{eqnarray}
@@ -310,56 +300,9 @@ $\mathbf{d}_0\cdot\hat{\mathbf{t}} = Nc$, its components are
     A_{g,z} &=& \frac{2G\lambda'(d_z - cs_z)}{\Delta^2}, \label{eqn:wire_Acomp_c}
 \end{eqnarray}
 \end{subequations}
-where $c = (d_rs_r + d_zs_z)/N^2$ and $\Delta^2 = d_r^2 + d_z^2 - (Nc)^2$.
-
-The near point lies $\mathbf{d}_1 = -Nc\,\hat{\mathbf{t}}$ along the wire from the crossing point, and since
-$\mathbf{d}_0$ is perpendicular to $\hat{\boldsymbol{\theta}}$, $|\mathbf{d}_1| \le s\Delta$, where
-$s = (s_r^2 + s_z^2)^{1/2}$ is the wire's slope relative to $\hat{\boldsymbol{\theta}}$. An $m$-armed disturbance
-displaces streamline $a'$ radially by about $ea'$ and vertically by about $ia'$, where $e$ and $i$ are its particles'
-eccentricity and inclination, so Eqns.\ (\ref{eqn:wire_slopes}) give $s_r \sim me$ and $s_z \sim mi$, and
-$s \lesssim m(e^2 + i^2)^{1/2}$. Rings are nearly circular and nearly planar, and $m$ is modest for the waves of
-interest, so $s \ll 1$ and $|\mathbf{d}_1| \ll \Delta$, which means that the near point lies very close to the
-crossing point.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.85\columnwidth]{figures/wire_planar.pdf}
-\caption{The gravity of a perturbing streamline $a'$ on a particle in the ring plane: Fig.~3 of
-\cite{HS13}, redrawn. Near the particle's longitude, $a'$ (thin line, with the three particles nearest in longitude)
-is straight, tilted from $\hat{\boldsymbol{\theta}}$ by $\varphi$ where $\tan\varphi = s_r$, and it crosses that
-longitude at $\mathbf{d}_0 = d_r\hat{\mathbf{r}}$ from the particle (cross). Its near point (black square) lies
-$\mathbf{d}_1$ further along it. The perpendicular $\boldsymbol{\Delta} = \mathbf{d}_0 + \mathbf{d}_1$,
-Eqn.\ (\ref{eqn:wire_D}), has length $\Delta = |d_r|\cos\varphi$ and makes the angle $\varphi$ with $\hat{\mathbf{r}}$,
-and the wire's acceleration of the particle, Eqn.\ (\ref{eqn:wire_Ag}), points along it.}
-\label{fig:wire_planar}
-\end{figure}
-
-\subsubsection{Computing the acceleration}
-\label{sec:wire_code}
-
-%Phase 3 step 2: coded as fast/kernels.py ring_gravity_3d (notes/phase3/vertical_gravity.md)
-%lambda = m_r Omega_a/(2 pi N_r v) is source/helper_fns.py get_lambda; its m >= 2 limit is in notes/phase2/streamline_gravity.md
-The particles' coordinates are stored in arrays whose rows
-are the streamlines, and every timestep, before the accelerations are computed, the particles in each
-row are sorted by longitude. Neighboring streamlines orbit at slightly different rates, so the particle in row $a'$
-that has the perturbed particle's column index drifts ahead of it or behind, by up to the particles' spacing in
-longitude $\Delta\theta = 2\pi/N_t$ where $N_t$ is the number of particles per streamline, before the sorting brings
-them back into line. \code{Epi\_int\_3d} therefore uses the particle in row $a'$ that is nearest in longitude to the
-perturbed particle, which lies within $\pm\Delta\theta/2$ of $\theta$, and its neighbor on either side.
-Lagrange polynomials fit to those three particles then provide, by interpolation to $\theta$, the
-crossing point's $r'(\theta)$ and $z'(\theta)$ and hence $d_r$ and $d_z$, the linear density
-$\lambda'(\theta)$, and, from the polynomials' derivatives, the slopes $s_r$ and $s_z$ of
-Eqn.\ (\ref{eqn:wire_slopes}), and Eqns.\ (\ref{eqn:wire_Acomp}) then provide the
-acceleration. This is repeated for every perturbing streamline, and the sum is the particle's acceleration due to
-ring gravity. Pressure and viscosity use the same interpolation (Sections \ref{sec:pressure} and \ref{sec:viscosity}).
-Note that $\lambda'$ is evaluated at the crossing point rather than at the near point,
-which is justified since Eqn.\ (\ref{eqn:wire_phi}) assumes that $\lambda'$ varies insignificantly over
-distances of several $\Delta$ along the streamline, while the near point lies only
-$|\mathbf{d}_1| \ll \Delta$ from the crossing point (Section \ref{sec:wire}).
-
-Each particle's linear density is that of a stationary streamline of mass $m_r/N_r$ whose particles move at the
-particle's speed $v$, $\lambda = m_r\Omega_a/2\pi N_rv$, as in \code{epi\_int\_lite} \citep{H25}, where $m_r$ is the
-ring's mass and $N_r$ its number of streamlines. Appendix \ref{sec:appendix_wire2d} describes how this acceleration differs from \code{epi\_int\_lite}'s.
+where $c = (d_rs_r + d_zs_z)/N^2$, $N^2 = 1 + s_r^2 + s_z^2$ and $\Delta^2 = d_r^2 + d_z^2 - (Nc)^2$, with $\lambda'$
+evaluated at the crossing point. The sum over all perturbing streamlines is the particle's acceleration due to ring
+gravity. Appendix \ref{sec:relation} describes how this acceleration differs from \code{epi\_int\_lite}'s.
 
 \subsection{Pressure}
 \label{sec:pressure}
@@ -757,12 +700,72 @@ This section will use \code{epi\_int\_3d} to simulate nonlinear spiral bending w
 \clearpage
 \appendix
 
-\section{Relation to \code{epi\_int} and \code{epi\_int\_lite}}
+\section{The ring's gravity, and the relation to \code{epi\_int} and \code{epi\_int\_lite}}
 \label{sec:appendix_wire2d}
 \setcounter{equation}{0}
 
+\subsection{The perturbing streamline's acceleration}
+\label{sec:wire}
+
+%equations G1-G21, sympy-checked in notes/sympy/streamline_gravity.py; figure by figures/wire_planar.py
+The crossing point of perturbing streamline $a'$ (Section \ref{sec:wire_code}; the cross in Fig.~\ref{fig:wire_planar})
+lies
+\begin{equation}
+    \label{eqn:wire_d0}
+    \mathbf{d}_0 = d_r\hat{\mathbf{r}} + d_z\hat{\mathbf{z}}
+\end{equation}
+from the particle. The particle is close to the streamline, $|d_r| \ll r$ and $|d_z| \ll r$, so
+near the particle its local frame $(\hat{\mathbf{r}}, \hat{\boldsymbol{\theta}}, \hat{\mathbf{z}})$ can be treated as
+Cartesian, and the streamline as a straight wire through the crossing point. A step $r'\,d\theta'$ along
+$\hat{\boldsymbol{\theta}}$ moves the streamline $s_rr'\,d\theta'$ outward and $s_zr'\,d\theta'$ upward
+(Eqns.\ \ref{eqn:wire_slopes}), so the wire's unit tangent is
+\begin{equation}
+    \label{eqn:wire_t}
+    \hat{\mathbf{t}} = \frac{s_r\hat{\mathbf{r}} + \hat{\boldsymbol{\theta}} + s_z\hat{\mathbf{z}}}{N},
+\end{equation}
+where $N^2 = 1 + s_r^2 + s_z^2$. The perpendicular from the particle to the wire is $\mathbf{d}_0$ less its
+component along the wire,
+\begin{equation}
+    \label{eqn:wire_D}
+    \boldsymbol{\Delta} = \mathbf{d}_0 - (\mathbf{d}_0\cdot\hat{\mathbf{t}})\hat{\mathbf{t}},
+\end{equation}
+which ends at the wire's near point (the black square in Fig.~\ref{fig:wire_planar}), and whose length $\Delta$ is
+the particle's distance from the wire, $\Delta^2 = |\mathbf{d}_0|^2 - (\mathbf{d}_0\cdot\hat{\mathbf{t}})^2$. That
+distance is the same for $\mathbf{d}_0$ drawn to any point on the wire, so hold that point fixed: moving the particle by
+$\delta\mathbf{r}$ changes $\mathbf{d}_0$ by $-\delta\mathbf{r}$ and $\Delta^2$ by
+$-2\boldsymbol{\Delta}\cdot\delta\mathbf{r}$, i.e., $\nabla\Delta^2 = -2\boldsymbol{\Delta}$. The gradient of
+Eqn.\ (\ref{eqn:wire_phi}) is then Eqn.\ (\ref{eqn:wire_Ag}), and writing $\mathbf{d}_0\cdot\hat{\mathbf{t}} = Nc$
+gives its components, Eqns.\ (\ref{eqn:wire_Acomp}).
+
+The near point lies $\mathbf{d}_1 = -Nc\,\hat{\mathbf{t}}$ along the wire from the crossing point, and since
+$\mathbf{d}_0$ is perpendicular to $\hat{\boldsymbol{\theta}}$, $|\mathbf{d}_1| \le s\Delta$, where
+$s = (s_r^2 + s_z^2)^{1/2}$ is the wire's slope relative to $\hat{\boldsymbol{\theta}}$. An $m$-armed disturbance
+displaces streamline $a'$ radially by about $ea'$ and vertically by about $ia'$, where $e$ and $i$ are its particles'
+eccentricity and inclination, so Eqns.\ (\ref{eqn:wire_slopes}) give $s_r \sim me$ and $s_z \sim mi$, and
+$s \lesssim m(e^2 + i^2)^{1/2}$. Rings are nearly circular and nearly planar, and $m$ is modest for the waves of
+interest, so $s \ll 1$ and $|\mathbf{d}_1| \ll \Delta$, which means that the near point lies very close to the
+crossing point. And since Eqn.\ (\ref{eqn:wire_phi}) assumes that $\lambda'$ varies insignificantly over distances of
+several $\Delta$ along the streamline, $\lambda'$ can be evaluated at the crossing point rather than at the near point.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.45\textwidth]{figures/wire_planar.pdf}
+\caption{The gravity of a perturbing streamline $a'$ on a particle in the ring plane: Fig.~3 of
+\cite{HS13}, redrawn. Near the particle's longitude, $a'$ (thin line, with the three particles nearest in longitude)
+is straight, tilted from $\hat{\boldsymbol{\theta}}$ by $\varphi$ where $\tan\varphi = s_r$, and it crosses that
+longitude at $\mathbf{d}_0 = d_r\hat{\mathbf{r}}$ from the particle (cross). Its near point (black square) lies
+$\mathbf{d}_1$ further along it. The perpendicular $\boldsymbol{\Delta} = \mathbf{d}_0 + \mathbf{d}_1$,
+Eqn.\ (\ref{eqn:wire_D}), has length $\Delta = |d_r|\cos\varphi$ and makes the angle $\varphi$ with $\hat{\mathbf{r}}$,
+and the wire's acceleration of the particle, Eqn.\ (\ref{eqn:wire_Ag}), points along it.}
+\label{fig:wire_planar}
+\end{figure}
+
+\subsection{Relation to \code{epi\_int} and \code{epi\_int\_lite}}
+\label{sec:relation}
+
+
 %equations G3, G6, G10, G14 of notes/sympy/streamline_gravity.py; epi_int_lite issues 7 and 9
-In the ring plane $d_z = s_z = 0$, and the acceleration of Section \ref{sec:wire} reduces to the geometry of
+In the ring plane $d_z = s_z = 0$, and the acceleration of Appendix \ref{sec:wire} reduces to the geometry of
 Fig.~3 of \cite{HS13}, which is redrawn as Fig.~\ref{fig:wire_planar}. There the streamline's tilt
 $\varphi$ from $\hat{\boldsymbol{\theta}}$ has $\tan\varphi = s_r$. Then $c = d_r\sin\varphi\cos\varphi$
 and $\boldsymbol{\Delta} = d_r\cos\varphi(\cos\varphi\hat{\mathbf{r}} - \sin\varphi\hat{\boldsymbol{\theta}})$, i.e., the perpendicular has
@@ -796,7 +799,7 @@ $\Delta = d_r$, but keeps its direction toward the near point,
 This pull is weaker than Eqns.\ (\ref{eqn:wire_2d}) by the factor $\cos\varphi = 1 -
 {\cal O}(\varphi^2)$. Which is why \code{epi\_int} and \code{epi\_int\_lite} could use the distance
 to the crossing point, $|\mathbf{d}_0|$, for $\Delta$, also out of the plane, i.e., neglect
-$\mathbf{d}_1$ in the pull's magnitude. Section \ref{sec:wire} shows that the near point lies very
+$\mathbf{d}_1$ in the pull's magnitude. Appendix \ref{sec:wire} shows that the near point lies very
 close to the crossing point, $|\mathbf{d}_1| \le s\Delta$ with $s \lesssim m(e^2 + i^2)^{1/2}$, and
 $\boldsymbol{\Delta}$ and $\mathbf{d}_1$ are the legs of a right triangle whose hypotenuse is $\mathbf{d}_0$
 (Fig.~\ref{fig:wire_planar}), so $|\mathbf{d}_0|/N \le \Delta \le |\mathbf{d}_0|$. So the two differ by a fraction of order
@@ -842,8 +845,9 @@ $Q\pi G\sigma/\Omega_a$ rather than $Q\pi G\sigma/\kappa_a$, so its $c$ is large
 \dwOmegaKappaPercent\% in the rings simulated here. \code{Epi\_int\_3d} uses Toomre's definition.
 
 \paragraph{Interpolation} \code{Epi\_int\_lite} interpolates the perturbing streamline (Section \ref{sec:wire_code})
-through its particles that have the perturbed particle's column index and its neighbors, which lie up to $\Delta\theta$
-from $\theta$ rather than $\Delta\theta/2$. A parabola through three particles that alternate in and out gets the
+through its particles that have the perturbed particle's column index and its neighbors. Neighboring streamlines orbit at
+slightly different rates, so between the sorts that bring them back into line the particle with that column index drifts
+ahead of the perturbed particle or behind, and it lies up to $\Delta\theta$ from $\theta$ rather than $\Delta\theta/2$. A parabola through three particles that alternate in and out gets the
 alternation's sign wrong when evaluated between $\Delta\theta/2$ and $\Delta\theta/\sqrt{2}$ from the middle one,
 where a neighbor is nearer. Ring pressure's
 restoring force across one streamline spacing can be stronger than the epicyclic one, so with \code{epi\_int\_lite}'s

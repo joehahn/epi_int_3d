@@ -1,7 +1,7 @@
 #wire_planar.py
 #
 #hahn13 Fig. 3, redrawn, in two figures (equations G3, G6, G14, G16 of notes/sympy/streamline_gravity.py):
-#wire_planar: the paper's Figure 1 (Section 3.1). The perturbing streamline a' crosses the particle's
+#wire_planar: the paper's Figure 6 (Appendix A.1). The perturbing streamline a' crosses the particle's
 #    longitude at d0 = d_r r-hat (the crossing point, x), tilted from theta-hat by phi; the
 #    near point (black square) is d1 further along it, and Delta = d0 + d1 is perpendicular to the
 #    streamline, with length |d_r| cos(phi) and at the angle phi to r-hat; the wire pulls along it.
@@ -35,7 +35,7 @@ def save(fig, name):
         print('wrote', HERE/f'{name}.{ext}')
 
 
-#Figure 1: d0, d1 and Delta
+#Figure 6: d0, d1 and Delta
 fig, ax = plt.subplots(figsize=(4.3, 4.0))
 ax.set_aspect('equal')
 ax.axis('off')

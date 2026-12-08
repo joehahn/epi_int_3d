@@ -410,7 +410,7 @@ psi2 = m2_*(th_ - Wp*t_)
 sr2, sz2 = mode_slopes(m_, e_, i_, al, be, -e2_*sp.cos(psi2 + al2), i2_*sp.sin(psi2 + be2))
 check('G20: the slopes of two modes add', [sr2 - sr20 - m2_*e2_*sp.sin(psi2 + al2), sz2 - sz20 - m2_*i2_*sp.cos(psi2 + be2)])
 
-# --- G21: the paper's Sec. 3.1.1, the wire's acceleration as a gradient. The wire's potential is 2 G lambda ln Delta,
+# --- G21: the paper's Appendix A.1, the wire's acceleration as a gradient. The wire's potential is 2 G lambda ln Delta,
 # with Delta^2 = |d0|^2 - (d0.t)^2 the particle's squared distance from the straight wire through the crossing point
 # along the unit tangent t = (s_r, 1, s_z)/N. Holding that point fixed, grad Delta^2 = -2 Delta_vec with
 # Delta_vec = d0 - (d0.t) t, so A = -grad(2 G lambda ln Delta) = 2 G lambda Delta_vec/Delta^2, which in components is

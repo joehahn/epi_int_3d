@@ -28,7 +28,7 @@ X_PHASE = (-0.01, 0.0)          #where the wave's phase is compared with S3, who
 
 
 def dispersion_velocity(p, o, k=0):
-    """The ring's dispersion velocity c as fast/epi_int_3d.py sets it (Section 3.2, issue 13): the ring-wide mean of
+    """The ring's dispersion velocity c as fast/epi_int_3d.py sets it (Section 3.3, issue 13): the ring-wide mean of
     Q pi G sigma/kappa_a over its particles, sigma = lambda/Delta as the reference computes it (surface_density, delta_f)
     and kappa_a at each particle's semimajor axis. The code computes it at t = 0; load3d's first output, which is used
     here, is 10 orbits later, when the ring's semimajor axes have changed by about 1e-12."""

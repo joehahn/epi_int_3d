@@ -11,7 +11,7 @@
 #
 # Notation as density_wave.py: a perturbation is Re[f e^{i chi}], chi = m(theta - Omega_p t), omega_m = m(Omega_a - Omega_p),
 # D = kappa_a^2 - omega_m^2 = Dcal x near r_L, x = (r - r_L)/r_L, L_L = -Psi/(r_L Dcal). The ring's pressure is
-# p = c^2 sigma with c constant (fast/epi_int_3d.py sets one c for the whole ring, Section 3.2 of the paper).
+# p = c^2 sigma with c constant (fast/epi_int_3d.py sets one c for the whole ring, Section 3.3 of the paper).
 
 import mpmath
 import numpy as np
