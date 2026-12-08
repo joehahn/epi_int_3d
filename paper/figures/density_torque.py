@@ -2,7 +2,7 @@
 #
 #by Joe Hahn and Claude Code, joe.hahn@jmh-datasciences.com, 23 November 2026.
 #
-#the paper's second density-wave figure (Appendix D.4), the counterpart of wavenumber.py and torque.py for
+#the paper's second density-wave figure (Appendix C.4), the counterpart of wavenumber.py and torque.py for
 #tests/density_waves: (a) the simulated wave's wavenumber |k| r_L versus x at the end of the run, k = d arg(xi - L_L/x)/dr
 #between neighboring streamlines (the wave part of each streamline's radial displacement xi, as B21), from the resonance
 #zone to the measured front, against the dispersion relation D = 2 pi G sigma |k| (Eqn. 40; notes/equations.md L5);

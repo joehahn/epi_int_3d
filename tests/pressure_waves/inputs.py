@@ -6,7 +6,7 @@
 #
 #tests/pressure_waves: a non-gravitating, pressure-supported ring (1 <= r <= 1.0913, 2000 streamlines of 32 particles)
 #whose outer edge straddles a satellite's m = 2 inner Lindblad resonance at r_L = 1.0870, so x = (r - r_L)/r_L runs
-#from -0.080 (its inner edge) to +0.004 (paper Appendix D.7). Ring gravity is off (G_ring < 0); the ring's mass sets
+#from -0.080 (its inner edge) to +0.004 (paper Appendix C.7). Ring gravity is off (G_ring < 0); the ring's mass sets
 #its surface density sigma and, with Toomre's Q_ring = 10, its dispersion velocity c, the ring-wide mean of
 #Q pi G sigma/kappa_a (Section 3.2), c/r_L Omega = 5.1e-5. The satellite, at full mass from t = 0 as in
 #tests/density_waves, launches a spiral pressure wave at r_L (notes/equations.md S1-S4; Ward 1986) whose wavelength

@@ -9,8 +9,8 @@ epicyclic waves of `tests/overstability/` (diagnostics `tests/overstability_anal
 
 - Figures: `paper/figures/zigzag.py` (zigzag.pdf) and `paper/figures/overstability.py` (overstability.pdf).
 - Numbers: the `\os...` macros in `paper/numbers/overstability.tex`, still written by `tools/paper_numbers.py`.
-- The paper keeps only the lattice self-gravity X(k Delta) (now in its appendix on the bending wave's restoring force,
-  for Section 4.4's wavenumber comparison) and a one-clause description of the sawtooth in Section 4.4.
+- The paper keeps only the lattice self-gravity X(k Delta) (now stated in Section 4.4, for its wavenumber comparison;
+  the derivation is `notes/numerics/bending_restoring_force.md`) and a one-clause description of the sawtooth in Section 4.4.
 
 Findings, in brief: a cold lattice is axisymmetrically stable for R = 2 pi^2 G sigma/(kappa^2 Delta) < 2 (a viscous one
 with nu_b = nu_s needs R < 2/7); at the grid scale self-gravity is half the continuum's and pressure and the viscous

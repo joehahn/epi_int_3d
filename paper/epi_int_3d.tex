@@ -471,7 +471,7 @@ $k$ of opposite sign: his trailing waves at an inner vertical resonance have $k 
 \end{equation}
 where $D$ is a measure of the distance from resonance in frequency, which vanishes at a vertical resonance, and
 $\sigma$ is the ring's surface density, whose self-gravity adds to the vertical restoring force
-(Appendix \ref{sec:wire_continuum}). Since $\omega_m^2 = \nu_a^2 + 2\pi G\sigma|k|$ and
+\citep{SCL83, S84}. Since $\omega_m^2 = \nu_a^2 + 2\pi G\sigma|k|$ and
 $\omega = m\Omega_a - \omega_m$, the wave's group velocity is
 \begin{equation}
     \label{eqn:bw_cg}
@@ -672,9 +672,18 @@ which is computed as the change in the phase of $h_{\rm wave}$ between neighbori
 separation. Over the same stretch it is \bwKcontPercent\%
 larger than the $|k| = 2\pi/\lambda_{\rm wave}$ of Eqn.\ (\ref{eqn:vres_lambda}) (the median), i.e., its wavelength is
 about that much shorter. The simulated ring is a lattice of streamlines rather than the continuous sheet that
-Eqn.\ (\ref{eqn:vres_lambda}) assumes, and the lattice's own dispersion relation, $|D| = X(k\Delta)$ with $X$ of
-Eqn.\ (\ref{eqn:zigzag_X}) (Appendix \ref{sec:wire_continuum}), gives a wavenumber \bwKlatticePercent\% larger than
-Eqn.\ (\ref{eqn:vres_lambda}) there. Figure \ref{fig:wavenumber} also shows the ring
+Eqn.\ (\ref{eqn:vres_lambda}) assumes. On a lattice of streamlines spaced $\Delta$ apart, the two streamlines at
+$\pm n\Delta$ from a crest pull it back by $4G\lambda(1 - \cos nk\Delta)Z/(n\Delta)^2$ (Eqn.\ (\ref{eqn:wire_Ag})
+with $|d_z| \ll |d_r|$), and summing over $n$ turns the self-gravity term $2\pi G\sigma|k|$ of
+Eqn.\ (\ref{eqn:bw_disp}) into
+%equation P7 of notes/sympy/ring_pressure.py
+\begin{eqnarray}
+    X(k\Delta) &=& \frac{4G\sigma}{\Delta}\sum_{n=1}^\infty\frac{1 - \cos nk\Delta}{n^2} \nonumber \\
+            &=& \frac{4G\sigma}{\Delta}\left(\frac{\pi|k|\Delta}{2} - \frac{k^2\Delta^2}{4}\right) \label{eqn:zigzag_X}
+\end{eqnarray}
+for $|k|\Delta \le \pi$, which tends to $2\pi G\sigma|k|$ as $k\Delta \rightarrow 0$. The lattice's dispersion
+relation, $|D| = X(k\Delta)$, gives a wavenumber \bwKlatticePercent\% larger than Eqn.\ (\ref{eqn:vres_lambda})
+there. Figure \ref{fig:wavenumber} also shows the ring
 simulated with \bwNstreamlinesCoarse\ and \bwNstreamlinesFine\ streamlines, whose wavenumbers are
 \bwKcontPercentCoarse\% and \bwKcontPercentFine\% larger than Eqn.\ (\ref{eqn:vres_lambda}), where the lattice gives
 \bwKlatticePercentCoarse\% and \bwKlatticePercentFine\%. So the streamlines' finite spacing accounts for most of the
@@ -859,33 +868,6 @@ less when the shape rotates, here by half as much, as for an $m = 2$ pattern.}
 \label{fig:wire_velocity}
 \end{figure}
 
-
-\section{The restoring force of a bending wave}
-\label{sec:wire_continuum}
-\setcounter{equation}{0}
-
-Equation (\ref{eqn:wire_Ag}) recovers the self-gravity of a bending wave. Consider a sheet of
-surface density $\sigma$ made of streamlines with $\lambda = \sigma\,dr'$, displaced vertically to
-$Z(r) = Z_0\cos kr$. When $|d_z| \ll |d_r|$ and the slopes are small,
-$A_{g,z} \simeq 2G\lambda d_z/d_r^2$, and the sum of $A_{g,z}$ over the sheet is
-\begin{equation}
-    \label{eqn:wire_sheet}
-    A_z = 2G\sigma Z_0\int_{-\infty}^{\infty}\frac{\cos kx - 1}{x^2}\,dx = -2\pi G\sigma|k|Z,
-\end{equation}
-where the integral is evaluated at a crest, $Z = Z_0$, and a shift of origin extends it to every $r$. This is the
-self-gravity term of the bending-wave dispersion relation, Eqn.\ (\ref{eqn:bw_disp}) \citep{SCL83, S84}. So summing
-the wires' pulls over the streamlines gives the vertical restoring force of a self-gravitating sheet, just as the same
-sum gives the self-gravity term of a density wave in the plane, where self-gravity is destabilizing rather than
-restoring. On a lattice of streamlines spaced $\Delta$ apart, the two streamlines at $\pm n\Delta$ from a crest pull
-it back by $4G\lambda(1 - \cos nk\Delta)Z/(n\Delta)^2$, and the integral becomes the sum
-%equation P7 of notes/sympy/ring_pressure.py
-\begin{equation}
-    \label{eqn:zigzag_X}
-    X(k\Delta) = \frac{4G\sigma}{\Delta}\sum_{n=1}^\infty\frac{1 - \cos nk\Delta}{n^2}
-            = \frac{4G\sigma}{\Delta}\left(\frac{\pi k\Delta}{2} - \frac{k^2\Delta^2}{4}\right)
-\end{equation}
-for $0 < k\Delta \le \pi$, so the restoring acceleration is $-X(k\Delta)Z$, which tends to $-2\pi G\sigma|k|Z$ as
-$k\Delta \rightarrow 0$.
 
 \section{The massless limit of the bending wave}
 \label{sec:massless_limit}

@@ -3,7 +3,7 @@
 #by Joe Hahn and Claude Code, joe.hahn@jmh-datasciences.com, 6 December 2026.
 #
 #Diagnostics of tests/pressure_waves, the spiral pressure wave that a satellite launches at its inner Lindblad resonance
-#in a non-gravitating, pressure-supported ring (the paper's Appendix D.7): the pressure counterparts of
+#in a non-gravitating, pressure-supported ring (the paper's Appendix C.7): the pressure counterparts of
 #tests/density_analysis.py's density-wave diagnostics, whose satellite, simulated_xi and L_L it shares.
 #Theory: notes/equations.md S1-S4 (notes/sympy/pressure_wave.py); L1-L4 for the satellite.
 

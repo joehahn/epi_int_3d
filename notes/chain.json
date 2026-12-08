@@ -2105,14 +2105,6 @@
    ]
   },
   {
-   "id": "paper:eqn:wire_sheet",
-   "kind": "paper",
-   "anchor": "paper/epi_int_3d.tex#eqn:wire_sheet",
-   "needs": [
-    "sympy:G4"
-   ]
-  },
-  {
    "id": "code:kick_drift_kick",
    "kind": "code",
    "anchor": "fast/epi_int_3d.py::main",
