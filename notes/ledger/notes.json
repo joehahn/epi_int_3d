@@ -1,5 +1,5 @@
 {
- "exported": "2026-12-10T06:44:13Z",
+ "exported": "2026-12-10T06:52:27Z",
  "entries": [
   {
    "card": "s2-1",
@@ -359,6 +359,22 @@
    "note": "move The vertical equation is that of a harmonic oscillator, so ν(r) is the frequency at which a particle at radius r oscillates vertically. to section 2.2 \n\nHowever The ring's internal forces, its self-gravity, viscosity and pressure, can re-couple them.\n\nand then state that those forces are quantified in section 3",
    "reply": "Done. Section 2.1's paragraph now ends: \"However, the ring's internal forces, its self-gravity, viscosity and pressure, can re-couple them, and Section 3 describes those forces.\" The harmonic-oscillator sentence moved to Section 2.2, where it now opens the paragraph on ν_a: \"Equation (6b) is that of a harmonic oscillator, so ν(r) is the frequency at which a particle at radius r oscillates vertically. It is already first order in the small quantities, so ...\"",
    "reply_at": "2026-12-10T06:44:13Z",
+   "status": "done"
+  },
+  {
+   "card": "s2-2~p5",
+   "note_at": "2026-12-10T06:50:17.233Z",
+   "note": "now let the reader know that we are pivoting to the particle's |z|>0 motion, Eqn 6b\n\nshould \"Outside the planet its potential obeys Laplace's equation\" be \"The unperturbed particle obeys Laplace's equation\" since Laplace eqn only applies when the ring is massless?",
+   "reply": "Done. The paragraph now opens: \"Now consider the particle's vertical |z| > 0 motion, which obeys Eqn. (6b). That is the equation of a harmonic oscillator, so ν(r) is ...\"\n\nOn Laplace's equation: I kept it about the potential, not the particle, since Laplace's equation is a property of a potential, and here it is the planet's potential Φ_p alone. Φ_p obeys it outside the planet even when the ring has mass, because the ring's own gravity is not part of Φ_p (it enters separately, as the ring forces of Section 3). The sentence now says so: \"Outside the planet its potential Φ_p obeys Laplace's equation, whether or not the ring has mass, since Φ_p does not include the ring's own gravity. For an axisymmetric potential, Laplace's equation is\".",
+   "reply_at": "2026-12-10T06:52:27Z",
+   "status": "done"
+  },
+  {
+   "card": "s2-2~p7",
+   "note_at": "2026-12-10T06:51:35.542Z",
+   "note": "who is they in For instance, they use the longitude θ,",
+   "reply": "\"They\" was Eqns. (10). Now: \"For instance, Eqns. (10) use the longitude θ, which advances ...\"",
+   "reply_at": "2026-12-10T06:52:27Z",
    "status": "done"
   }
  ]

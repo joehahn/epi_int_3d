@@ -160,12 +160,12 @@ with errors of order ${\cal O}(e^2)$. The particle's cylindrical radius, the len
 vector projected onto the ring plane, is $r = a[1 + {\cal O}(e)]$. Its mean anomaly advances with time $t$
 at the epicyclic frequency, $M = \kappa_a t + M_0$, while $a$, $e$ and $\tilde{\omega}$ are constant.
 
-Equation (\ref{eqn:eom_z}) is that of a harmonic oscillator, so $\nu(r)$ is the frequency at which a particle
-at radius $r$ oscillates vertically. It is already first order in the small quantities, so the vertical oscillation
+Now consider the particle's vertical $|z| > 0$ motion, which obeys Eqn.\ (\ref{eqn:eom_z}). That is the equation of a
+harmonic oscillator, so $\nu(r)$ is the frequency at which a particle at radius $r$ oscillates vertically. It is already first order in the small quantities, so the vertical oscillation
 frequency is $\nu_a \equiv \nu(a)$, which is Eqn.\ (\ref{eqn:nu_r}) with $r$ replaced by $a$ (Eqn.\ 17 of
 \citealt{BL94}), where the neglected terms are of order ${\cal O}(ei)$ and ${\cal O}(i^3)$. Outside the planet its potential
-obeys Laplace's equation, which for an axisymmetric
-potential is
+$\Phi_p$ obeys Laplace's equation, whether or not the ring has mass, since $\Phi_p$ does not include the ring's own
+gravity. For an axisymmetric potential, Laplace's equation is
 \begin{equation}
     \label{eqn:laplace}
     \nabla^2\Phi_p = \frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial\Phi_p}{\partial r}\right)
@@ -191,7 +191,7 @@ ascending node $\Omega$. The node regresses at the rate
     \frac{d\Omega}{dt} = \Omega_a - \nu_a \simeq -\frac{3}{2}J_2\left(\frac{R_p}{a}\right)^2\Omega_a.
 \end{equation}
 Also keep in mind that $\Omega$ is the longitude of ascending node, while $\Omega_a$ is the mean angular
-velocity. Equations (\ref{eqn:zvz}) neglect terms of order ${\cal O}(ei)$, as $\nu_a$ does. For instance, they use
+velocity. Equations (\ref{eqn:zvz}) neglect terms of order ${\cal O}(ei)$, as $\nu_a$ does. For instance, Eqns.\ (\ref{eqn:zvz}) use
 the longitude $\theta$, which advances at the rate $\Omega_a$ only on average, so the time derivative of
 Eqn.\ (\ref{eqn:zvz_a}) differs from Eqn.\ (\ref{eqn:zvz_b}) by a term of order $ei$.
 

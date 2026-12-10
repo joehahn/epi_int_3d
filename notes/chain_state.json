@@ -174,7 +174,7 @@
  },
  "claim:frequency_relation": {
   "date": "2026-12-10",
-  "hash": "d9a4b414cfdb",
+  "hash": "ab38f55e5fff",
   "needs": {
    "paper:eqn:laplace": "61b7a5061b4b",
    "sympy:V7": "e3ccfae5eb4c"
@@ -271,7 +271,7 @@
  },
  "claim:neglected_terms": {
   "date": "2026-12-10",
-  "hash": "d9a4b414cfdb",
+  "hash": "ab38f55e5fff",
   "needs": {
    "paper:eqn:nu_r": "1adcb0c5a1d6",
    "sympy:V6": "5472eaff9cd3"
@@ -331,8 +331,8 @@
   }
  },
  "claim:phase_from_lambda": {
-  "date": "2026-11-24",
-  "hash": "b130e87f9795",
+  "date": "2026-12-10",
+  "hash": "b09347e641bf",
   "needs": {
    "paper:eqn:node": "79c3011eee11",
    "paper:eqn:zvz": "423a7229938d",
@@ -2741,7 +2741,7 @@
  },
  "paper:inplane": {
   "date": "2026-12-10",
-  "hash": "39eec342530e",
+  "hash": "1664411ff37d",
   "needs": {
    "code:drift": "a16d87bc9e34",
    "sympy:H1": "04874fce1e63",
