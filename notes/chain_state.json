@@ -224,8 +224,8 @@
   }
  },
  "claim:lite_differences": {
-  "date": "2026-12-07",
-  "hash": "5515344306aa",
+  "date": "2026-12-10",
+  "hash": "7686145946ec",
   "needs": {
    "claim:direction": "027b8d7318e0"
   }
@@ -323,8 +323,8 @@
   }
  },
  "claim:pattern_speed": {
-  "date": "2026-12-09",
-  "hash": "d52b8a470dc1",
+  "date": "2026-12-10",
+  "hash": "ce66dd650938",
   "needs": {
    "code:satellite": "53f58f0b082a",
    "sympy:B4": "69a723a4c7ec"
@@ -341,8 +341,8 @@
   }
  },
  "claim:pressure": {
-  "date": "2026-12-09",
-  "hash": "8d37bf437988",
+  "date": "2026-12-10",
+  "hash": "59667a0ea9e4",
   "needs": {
    "claim:pressure_wave_result": "3eb98361913b",
    "code:edge_own": "e885e3b4395a",
@@ -417,15 +417,17 @@
   }
  },
  "claim:satellite_forces": {
-  "date": "2026-12-09",
-  "hash": "d52b8a470dc1",
+  "date": "2026-12-10",
+  "hash": "ce66dd650938",
   "needs": {
    "code:satellite": "53f58f0b082a",
+   "paper:eqn:lres_A": "a95a2479c758",
    "paper:eqn:lres_phi": "59f6a49261a8",
    "paper:eqn:vres_AV": "c407e4ae81c4",
    "paper:eqn:vres_force": "41f9c300def6",
    "sympy:B2": "b422da98805c",
    "sympy:L1": "46ef26480bd7",
+   "sympy:L10": "b8a51061f18b",
    "test:satellite": "aaf80aa10da4"
   }
  },
@@ -474,8 +476,8 @@
   }
  },
  "claim:viscosity_in_plane": {
-  "date": "2026-12-06",
-  "hash": "110c2b9be265",
+  "date": "2026-12-10",
+  "hash": "f424c615a0cd",
   "needs": {
    "code:kick_drift_kick": "045d6f432aa9",
    "code:ring_bulk_viscosity": "2b3241a0cb0d",
@@ -1457,6 +1459,13 @@
   "hash": "abc5bf28b9b3",
   "needs": {}
  },
+ "eq:L10": {
+  "date": "2026-12-10",
+  "hash": "b983b059f56c",
+  "needs": {
+   "eq:L1": "abc5bf28b9b3"
+  }
+ },
  "eq:L2": {
   "date": "2026-11-23",
   "hash": "b6b42d7d9119",
@@ -2212,6 +2221,13 @@
    "sympy:B16": "0b214fdc60e7"
   }
  },
+ "paper:eqn:lres_A": {
+  "date": "2026-12-10",
+  "hash": "a95a2479c758",
+  "needs": {
+   "sympy:L10": "b8a51061f18b"
+  }
+ },
  "paper:eqn:lres_ecc": {
   "date": "2026-11-23",
   "hash": "276850e1a394",
@@ -2288,15 +2304,15 @@
   }
  },
  "paper:eqn:visc_Ar": {
-  "date": "2026-12-05",
-  "hash": "2560f1fb7258",
+  "date": "2026-12-10",
+  "hash": "586626e3edd9",
   "needs": {
    "eq:W2": "bddfc6c57c2e"
   }
  },
  "paper:eqn:visc_At": {
-  "date": "2026-12-05",
-  "hash": "c93a823e68a2",
+  "date": "2026-12-10",
+  "hash": "586626e3edd9",
   "needs": {
    "eq:W1": "c42fef7a9945"
   }
@@ -2724,8 +2740,8 @@
   }
  },
  "paper:inplane": {
-  "date": "2026-11-24",
-  "hash": "3c562af86c16",
+  "date": "2026-12-10",
+  "hash": "bb4683bf59bc",
   "needs": {
    "code:drift": "a16d87bc9e34",
    "sympy:H1": "04874fce1e63",
@@ -3053,6 +3069,13 @@
   "hash": "46ef26480bd7",
   "needs": {
    "eq:L1": "abc5bf28b9b3"
+  }
+ },
+ "sympy:L10": {
+  "date": "2026-12-10",
+  "hash": "b8a51061f18b",
+  "needs": {
+   "eq:L10": "b983b059f56c"
   }
  },
  "sympy:L2": {

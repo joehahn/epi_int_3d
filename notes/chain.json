@@ -2499,11 +2499,28 @@
    "needs": []
   },
   {
+   "id": "eq:L10",
+   "kind": "equation",
+   "anchor": "notes/equations.md#L10",
+   "needs": [
+    "eq:L1"
+   ]
+  },
+  {
    "id": "sympy:L1",
    "kind": "sympy",
    "anchor": "notes/sympy/density_wave.py#L1",
    "needs": [
     "eq:L1"
+   ],
+   "check": "uv run python notes/sympy/density_wave.py"
+  },
+  {
+   "id": "sympy:L10",
+   "kind": "sympy",
+   "anchor": "notes/sympy/density_wave.py#L10",
+   "needs": [
+    "eq:L10"
    ],
    "check": "uv run python notes/sympy/density_wave.py"
   },
@@ -2908,6 +2925,15 @@
     "sympy:L1",
     "sympy:L2"
    ]
+  },
+  {
+   "id": "paper:eqn:lres_A",
+   "kind": "paper",
+   "anchor": "paper/epi_int_3d.tex#eqn:lres_A",
+   "needs": [
+    "sympy:L10"
+   ],
+   "note": "as fast/satellite.py computes them (code:satellite)"
   },
   {
    "id": "paper:eqn:lres_ode",
@@ -3778,7 +3804,7 @@
   {
    "id": "claim:satellite_forces",
    "kind": "claim",
-   "anchor": "paper/epi_int_3d.tex@perturb the ring with a satellite of mass",
+   "anchor": "paper/epi_int_3d.tex@allows for resonant perturbations by a single satellite",
    "needs": [
     "code:satellite",
     "test:satellite",
@@ -3786,9 +3812,11 @@
     "paper:eqn:vres_AV",
     "paper:eqn:lres_phi",
     "sympy:B2",
-    "sympy:L1"
+    "sympy:L1",
+    "paper:eqn:lres_A",
+    "sympy:L10"
    ],
-   "note": "Section 3.5: the satellite's vertical and in-plane accelerations, the resonant term only (2026-12-09)"
+   "note": "Section 3.5: the satellite's vertical and in-plane accelerations (A_z; A_r, A_theta), the resonant term only (2026-12-10)"
   },
   {
    "id": "claim:test_catalog",

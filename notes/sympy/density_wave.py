@@ -191,3 +191,21 @@ rL_, aS = sp.symbols('r_L a_s', positive=True)
 Psi9 = -(Gs_*Ms_/aS)*(beta_*db + 2*ms*bb)
 ef = sp.Abs(Psi9)/(rL_**2*3*(ms - 1)*(Gs_*Mp_/rL_**3)*xx)
 check('L9: Keplerian e_f', (ef - (Ms_/Mp_)*beta_*(beta_*db + 2*ms*bb)/(3*(ms - 1)*xx)).subs(rL_, beta_*aS))
+
+# --- L10: the in-plane forcing's components (paper Eqns. lres_A). With Phi_m = -(GM_s/a_s) b(beta) cos m(theta - Omega_p t),
+# beta = r/a_s, the acceleration -grad Phi_m is A_r = (GM_s/a_s^2)(db/dbeta) cos m(theta - Omega_p t) and
+# A_theta = -(m GM_s/(r a_s)) b sin m(theta - Omega_p t); with b's tangent line at beta_L, db/dbeta is its constant slope,
+# as fast/satellite.py's horizontal forcing has it ---
+r10, th10, t10, as10, Ms10, G10, Wp10, bL10, dbL10, betaL10 = sp.symbols('r theta t a_s M_s G Omega_p b_L db_L beta_L', positive=True)
+m10 = sp.symbols('m', positive=True, integer=True)
+bfun = sp.Function('b')
+Phi10 = -(G10*Ms10/as10)*bfun(r10/as10)*sp.cos(m10*(th10 - Wp10*t10))
+check('L10: A_r = (GM_s/a_s^2) db/dbeta cos', sp.simplify(-sp.diff(Phi10, r10)
+      - (G10*Ms10/as10**2)*sp.diff(bfun(r10/as10), r10)*as10*sp.cos(m10*(th10 - Wp10*t10))))
+check('L10: A_theta = -(m GM_s/(r a_s)) b sin', sp.simplify(-sp.diff(Phi10, th10)/r10
+      + (m10*G10*Ms10/(r10*as10))*bfun(r10/as10)*sp.sin(m10*(th10 - Wp10*t10))))
+tangent = bL10 + dbL10*(r10/as10 - betaL10)
+Phi10t = -(G10*Ms10/as10)*tangent*sp.cos(m10*(th10 - Wp10*t10))
+check('L10: tangent line, A_r', sp.simplify(-sp.diff(Phi10t, r10) - (G10*Ms10/as10**2)*dbL10*sp.cos(m10*(th10 - Wp10*t10))))
+check('L10: tangent line, A_theta (satellite.py)', sp.simplify(-sp.diff(Phi10t, th10)/r10
+      + (G10*Ms10*m10/(as10*r10))*tangent*sp.sin(m10*(th10 - Wp10*t10))))

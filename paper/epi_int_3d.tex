@@ -45,14 +45,8 @@
 
 \begin{abstract}
 %placeholder
-Draft. This mock paper currently holds the derivation of the vertical
-epicyclic motion used by the \code{epi\_int\_3d} drift step (Section \ref{sec:vertical}), the
-gravity that one streamline exerts on another in three dimensions (Section \ref{sec:gravity}), its relation to
-\code{epi\_int\_lite}'s in-plane streamline gravity (Appendix \ref{sec:appendix_wire2d}), and tests of the code against the
-theory of spiral bending waves at a satellite's vertical resonance (Section \ref{sec:waves}): the wave that the
-satellite launches in a self-gravitating ring. Appendix \ref{sec:forcing} tests the satellite's forcing with rings of
-massless particles, and Appendix \ref{sec:density} tests the code's in-plane motion with spiral density waves at the
-satellite's Lindblad resonance, including the wave's viscous damping and a pressure-supported ring's density wave.
+Draft, a work in progress. This paper will use N-body simulations with \code{epi\_int\_3d} to study
+nonlinear spiral bending waves in planetary rings.
 \end{abstract}
 
 
@@ -137,8 +131,8 @@ so $\nu(r)$ is the frequency at which a particle at radius $r$ oscillates vertic
 \subsection{Unperturbed motion}
 \label{sec:elem2coords}
 
-\cite{H25} solved the planar equation of motion, Eqn.\ (\ref{eqn:eom_r}), to first
-order in small displacements from circular motion, taking care to make the transformation from the
+\cite{H25} solved for a particle's two-dimensional motion in the planet's equatorial plane, $z = 0$, whose
+equation of motion is Eqn.\ (\ref{eqn:eom_r}), to first order in small displacements from circular motion, taking care to make the transformation from the
 coordinates $r, \theta, v_r, v_\theta$ to the epicyclic elements $a, e, \tilde{\omega}, M$ exactly
 reversible, so that it can be used in a drift-kick N-body integrator like the one used here. That
 solution (Appendix A of \citealt{H25}) is summarized here and then extended to $|z| > 0$.
@@ -228,12 +222,13 @@ change between polar and Cartesian coordinates, so Eqns.\ (\ref{eqn:zvz}) and
 (\ref{eqn:i_node}) are exact inverses.
 
 
-\section{Ring forces}
+\section{Ring and satellite forces}
 \label{sec:gravity}
 
 A ring particle's epicyclic motion is also perturbed by the accelerations that the surrounding ring
 exerts on it: the ring's self-gravity, its pressure, and its viscosity, which accounts for the dissipative
-collisions that occur as particles in adjacent streamlines shear past one another. \code{Epi\_int\_3d}
+collisions that occur as particles in adjacent streamlines shear past one another. It can also be perturbed by an
+external satellite (Section \ref{sec:satellite}). \code{Epi\_int\_3d}
 computes these accelerations as \code{epi\_int\_lite} does (Section 2 of \citealt{H25}). Its particles
 are assigned to streamlines, each a closed eccentric path around the planet that is populated by
 particles that share a common semimajor axis $a$ and are distributed in longitude, so the particles
@@ -291,7 +286,7 @@ Eqn.\ (\ref{eqn:wire_phi}) gives the wire's acceleration of the particle (Append
     \mathbf{A}_g = -\nabla\Phi' = \frac{2G\lambda'}{\Delta^2}\boldsymbol{\Delta},
 \end{equation}
 where $\boldsymbol{\Delta}$ is the perpendicular from the particle to the wire. It points toward the wire's near point,
-the point on the wire nearest the particle, and has the magnitude $2G\lambda'/\Delta$. Its components are
+the point on the wire nearest the particle, and has the magnitude $2G\lambda'/\Delta$. Appendix \ref{sec:wire} shows that its components are
 \begin{subequations}
 \label{eqn:wire_Acomp}
 \begin{eqnarray}
@@ -320,8 +315,15 @@ accelerates the particle by
     \label{eqn:pressure_A}
     A_p = -\frac{1}{\sigma}\frac{\partial p}{\partial r}
 \end{equation}
-perpendicular to its streamline, so $A_{p,r} = A_pv_\theta/v$ and $A_{p,\theta} = -A_pv_r/v$ where $v$ is the
-particle's speed. The dispersion $c$ is constant, set at the start to the ring-wide mean of $Q\pi G\sigma/\kappa_a$
+perpendicular to its streamline, so its components are
+\begin{subequations}
+\label{eqn:pressure_Acomp}
+\begin{eqnarray}
+    A_{p,r} &=& \frac{A_pv_\theta}{v} \label{eqn:pressure_Acomp_a}\\
+    A_{p,\theta} &=& -\frac{A_pv_r}{v}, \label{eqn:pressure_Acomp_b}
+\end{eqnarray}
+\end{subequations}
+where $v$ is the particle's speed. The dispersion $c$ is constant, set at the start to the ring-wide mean of $Q\pi G\sigma/\kappa_a$
 where $Q = c\kappa_a/\pi G\sigma$ is the ring's Toomre parameter \citep{T64}. The derivative $\partial p/\partial r$ is a finite difference across
 adjacent streamlines at the particle's longitude. At the ring's inner and outer edges $A_p = \mp p/\lambda$, with $p$
 computed across the gap to the adjacent streamline. Appendix \ref{sec:pressure_ring} tests the pressure against the
@@ -341,23 +343,22 @@ radially through the ring at the rate per unit length
     F = -\nu_s\sigma r^2\frac{\partial\dot{\theta}}{\partial r}
 \end{equation}
 where $\nu_s$ is the ring's kinematic shear viscosity, $\sigma$ its surface density and $\dot{\theta} = v_\theta/r$
-the particles' angular velocity. A radial gradient in $F$ torques the particle, whose tangential acceleration is
-\begin{equation}
-    \label{eqn:visc_At}
-    A_{\nu,\theta} = -\frac{1}{\sigma r}\frac{\partial F}{\partial r}.
-\end{equation}
-Shear and bulk viscosity also resist the particles' radial convergence and divergence, which carries
-radial momentum through the ring at the rate
+the particles' angular velocity. Shear and bulk viscosity also resist the particles' radial convergence and
+divergence, which carries radial momentum through the ring at the rate
 \begin{equation}
     \label{eqn:visc_G}
     G = -\left(\nu_b + \frac{4}{3}\nu_s\right)\sigma\frac{\partial v_r}{\partial r}
         - \left(\nu_b - \frac{2}{3}\nu_s\right)\frac{\sigma v_r}{r}
 \end{equation}
-where $\nu_b$ is the bulk viscosity. $G$ acts as a one-dimensional pressure, so the radial acceleration is
-\begin{equation}
-    \label{eqn:visc_Ar}
-    A_{\nu,r} = -\frac{1}{\sigma}\frac{\partial G}{\partial r}.
-\end{equation}
+where $\nu_b$ is the bulk viscosity. $G$ acts as a one-dimensional pressure, and a radial gradient in $F$ torques the
+particle, so the viscous acceleration's components are
+\begin{subequations}
+\label{eqn:visc_Acomp}
+\begin{eqnarray}
+    A_{\nu,r} &=& -\frac{1}{\sigma}\frac{\partial G}{\partial r} \label{eqn:visc_Ar}\\
+    A_{\nu,\theta} &=& -\frac{1}{\sigma r}\frac{\partial F}{\partial r}. \label{eqn:visc_At}
+\end{eqnarray}
+\end{subequations}
 These are Eqns.\ (26)--(29) of \cite{HS13}, and the derivatives are finite differences across adjacent streamlines
 at the particle's longitude. At the ring's inner and outer edges, where no streamline lies beyond,
 $A_{\nu,\theta} = \mp F/\lambda r$ and $A_{\nu,r} = \mp G/\lambda$, with $F$ and $G$ computed across the gap to the
@@ -368,10 +369,11 @@ include the effects of $z\ne0$ motions, such as a vertical viscosity that would 
 \label{sec:satellite}
 
 %equations B1-B4 and L1-L2 of notes/equations.md; code fast/satellite.py
-The tests of Section \ref{sec:waves} and the appendices perturb the ring with a satellite of mass $M_s$ on a circular
-orbit of radius $a_s$, which launches waves at its resonances in the ring. \code{Epi\_int\_3d} keeps only the one
-Fourier term of the satellite's gravity that is resonant in the simulated ring (Appendix \ref{sec:forcing}). A
-satellite whose orbit is inclined by $i_s$ to the ring plane accelerates a particle vertically by
+\code{Epi\_int\_3d} allows for resonant perturbations by a single satellite of mass $M_s$ on a circular orbit of
+radius $a_s$ that can be inclined by $i_s$ to the ring plane. The satellite's gravity is a Fourier series in the
+particle's longitude, whose terms launch waves at their resonances in the ring \citep{GT79b, S84}, and
+\code{epi\_int\_3d} keeps only the one term that is resonant in the simulated ring (Appendix \ref{sec:forcing}).
+An inclined satellite accelerates a particle vertically by
 \begin{equation}
     \label{eqn:vres_force}
     A_z = -A_V\sin m(\theta - \Omega_pt),
@@ -393,8 +395,17 @@ $-\nabla\Phi_m$, where
     \Phi_m = -\frac{GM_s}{a_s}b_{1/2}^{(m)}(\beta)\cos m(\theta - \Omega_pt),
 \end{equation}
 with $\beta = r/a_s$, $b_{1/2}^{(m)}$ the Laplace coefficient of Eqn.\ (\ref{eqn:laplace_b}) with its exponent $3/2$
-replaced by $1/2$, and $\Omega_p = \Omega_{a_s}$. Here $b_{1/2}^{(m)}$ is replaced by its tangent line at the inner
-Lindblad resonance, $\beta = r_L/a_s$ (Appendix \ref{sec:forcing_inplane}).
+replaced by $1/2$, and $\Omega_p = \Omega_{a_s}$, so its components are
+%equation L10 of notes/sympy/density_wave.py
+\begin{subequations}
+\label{eqn:lres_A}
+\begin{eqnarray}
+    A_r &=& \frac{GM_s}{a_s^2}\frac{db_{1/2}^{(m)}}{d\beta}\cos m(\theta - \Omega_pt) \label{eqn:lres_A_a}\\
+    A_\theta &=& -\frac{mGM_s}{ra_s}b_{1/2}^{(m)}(\beta)\sin m(\theta - \Omega_pt). \label{eqn:lres_A_b}
+\end{eqnarray}
+\end{subequations}
+Here $b_{1/2}^{(m)}$ is replaced by its tangent line at the inner Lindblad resonance, $\beta = r_L/a_s$, so its slope
+$db_{1/2}^{(m)}/d\beta$ is a constant (Appendix \ref{sec:forcing_inplane}).
 
 \subsection{Advancing the particles}
 \label{sec:integrator}

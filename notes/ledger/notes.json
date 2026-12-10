@@ -1,5 +1,5 @@
 {
- "exported": "2026-11-17T01:00:00Z",
+ "exported": "2026-12-10T06:12:43Z",
  "entries": [
   {
    "card": "s2-1",
@@ -255,6 +255,86 @@
    "note": "indicaate number of streamlines in cpation",
    "reply": "Caption: 'Inclinations i of the \\bwNstreamlines (600) streamlines in the self-gravitating ring of Section 4.1.4'.",
    "reply_at": "2026-11-17T01:00:00Z",
+   "status": "done"
+  },
+  {
+   "card": "abstract",
+   "note_at": "2026-12-10T03:15:10.230Z",
+   "note": "shorten to simply say that this draft paper will be about N body simulations of nonlinear spiral bending waves, and is a work in progress",
+   "reply": "The abstract is now two sentences: \"Draft, a work in progress. This paper will use N-body simulations with epi_int_3d to study nonlinear spiral bending waves in planetary rings.\"",
+   "reply_at": "2026-12-10T06:12:43Z",
+   "status": "done"
+  },
+  {
+   "card": "s2-2~p1",
+   "note_at": "2026-12-10T03:17:21.079Z",
+   "note": "revise to say that Hahn, Hamilton, Rimlinger, & Lu (2025) solved the 2D motion in z=0 equatorial plane.",
+   "reply": "Now: \"Hahn, Hamilton, Rimlinger, & Lu (2025) solved for a particle's two-dimensional motion in the planet's equatorial plane, z = 0, whose equation of motion is Eqn. (6a), to first order in small displacements from circular motion, ...\"",
+   "reply_at": "2026-12-10T06:12:43Z",
+   "status": "done"
+  },
+  {
+   "card": "s2-3~p1",
+   "note_at": "2026-12-10T03:19:29.424Z",
+   "note": "does the z equation of motion yield another conserved quantity, should it be derived here? and later used to test the code's numerical accuracy?",
+   "reply": "Yes, but it is already there in effect. To first order, Eqn. (6b) is a harmonic oscillator, so it conserves the vertical energy E_z = (v_z² + ν_a²z²)/2 = (aν_a i)²/2. That is the inclination i of Eqn. (12a), which stays constant while the node regresses. It is a weak accuracy test on its own: the drift preserves i exactly by construction, so only the kicks can change it, and tests/inclined already checks that i stays constant and the node regresses at Eqn. (11)'s rate (not in the paper). Two options: (a) add one sentence after Eqn. (10) stating that i is the conserved vertical energy, (b) also describe tests/inclined in Section 4's catalog of tests, with its result. I'd do (a) and (b). Which do you want?",
+   "reply_at": "2026-12-10T06:12:43Z",
+   "status": "question"
+  },
+  {
+   "card": "s3",
+   "note_at": "2026-12-10T03:21:16.889Z",
+   "note": "this section is also about satellite pertubations of ring particles. should it be divided into 2 major subsections, internal forces (self gravity, pressure, viscosity) and external gravity from satellite?",
+   "reply": "I'd not split it into two levels: there is only one external force, so a 3.1 Internal / 3.2 External split would push gravity, pressure and viscosity down to 3.1.x. Instead the section is now titled \"Ring and satellite forces\", and its introduction ends \"It can also be perturbed by an external satellite (Section 3.5).\" Say if you'd still prefer the split.",
+   "reply_at": "2026-12-10T06:12:43Z",
+   "status": "done"
+  },
+  {
+   "card": "s3-1~p1",
+   "note_at": "2026-12-10T03:22:38.204Z",
+   "note": "should The particles' coordinates are stored in arrays whose rows are the streamlines, and every timestep, before the accelerations are computed, the particles in each row are sorted by longitude.  go here or in section 3.6?",
+   "reply": "I'd keep it in 3.1: the sort is what lets the code find the nearest particle in each row, which the next sentence uses. Section 3.6 describes only the kicks and drift. No change made; say if you want it moved, with a pointer from 3.1.",
+   "reply_at": "2026-12-10T06:12:43Z",
+   "status": "done"
+  },
+  {
+   "card": "s3-2~p3",
+   "note_at": "2026-12-10T03:23:21.895Z",
+   "note": "instead of Its components are  say appendix A.2 shows that",
+   "reply": "Now: \"...has the magnitude 2Gλ'/Δ. Appendix A.1 shows that its components are\". I used A.1, which derives the components; A.2 is the comparison with epi_int_lite. Say if you meant A.2.",
+   "reply_at": "2026-12-10T06:12:43Z",
+   "status": "done"
+  },
+  {
+   "card": "s3-3~p1",
+   "note_at": "2026-12-10T03:24:15.188Z",
+   "note": "shsould Apr and Apt be numbered equations as for gravity?",
+   "reply": "Yes: A_{p,r} = A_p v_θ/v and A_{p,θ} = −A_p v_r/v are now Eqns. (19a, b), as gravity's components are Eqns. (16a–c).",
+   "reply_at": "2026-12-10T06:12:43Z",
+   "status": "done"
+  },
+  {
+   "card": "s3-4~p1",
+   "note_at": "2026-12-10T03:25:17.134Z",
+   "note": "should F and G be introduced then Ar, At?",
+   "reply": "Yes: Section 3.4 now defines F (Eqn. 20) and G (Eqn. 21) first, then gives A_{ν,r} and A_{ν,θ} together as Eqns. (22a, b), in the same r, θ order as gravity and pressure. Style rule P88 now says each force's subsection defines what its acceleration comes from, then gives its components as numbered equations.",
+   "reply_at": "2026-12-10T06:12:43Z",
+   "status": "done"
+  },
+  {
+   "card": "s3-5~p1",
+   "note_at": "2026-12-10T03:27:56.259Z",
+   "note": "instead of The tests of Section 4 and the appendices perturb the ring with a satellite of mass Mₛ on a circular orbit of radius aₛ, which launches waves at its resonances in the ring. say that Epi_int_3d allows for resonant perturbations by a single satellute of mass Mₛ on a circular orbit of radius aₛ that can be inclined by i_s\n\nthen reference Shu to derive Ar, At, Az",
+   "reply": "The section now opens: \"Epi_int_3d allows for resonant perturbations by a single satellite of mass M_s on a circular orbit of radius a_s that can be inclined by i_s to the ring plane. The satellite's gravity is a Fourier series in the particle's longitude, whose terms launch waves at their resonances in the ring (Goldreich & Tremaine 1979; Shu 1984), and epi_int_3d keeps only the one term that is resonant in the simulated ring (Appendix B).\" A_z is Eqn. (23), and the in-plane A_r and A_θ are new Eqns. (27a, b), the gradient of Φ_m (sympy-checked, notes/equations.md L10; they match fast/satellite.py).",
+   "reply_at": "2026-12-10T06:12:43Z",
+   "status": "done"
+  },
+  {
+   "card": "s4",
+   "note_at": "2026-12-10T06:07:32.538Z",
+   "note": "fixes: {\"9af5bec8\": \"use\", \"e1f65350\": \"use\"}",
+   "reply": "Both reviews (GPT, Gemini) marked Use: their reorganization was done on 2026-12-09 (Section 4 the linear bending wave only; in-plane tests in Appendix D; massless tests in Appendix B, described in Section 4's introduction). Their cautions for Section 5 (|kZ| ~ 1 versus large inclination; ruling out transients and artifacts) are now in PLAN.md for when Section 5 is written. Verdicts updated in reviews/2026-12-07-paper-verdicts.json.",
+   "reply_at": "2026-12-10T06:12:43Z",
    "status": "done"
   }
  ]

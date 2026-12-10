@@ -446,7 +446,11 @@ comparison with Cassini data is out of scope for this version of the project.
 - **Restored 2026-12-07:** nonlinear bending waves and the density waves they drive, as the paper's Section 5
   (a placeholder for now). Planned outline, endorsed by GPT and Gemini (`reviews/2026-12-07-paper-*`): Section 4
   linear bending waves only, with a short summary of the in-plane tests; Sections 4.2.2–4.2.6 and Appendix E become
-  one in-plane-tests appendix; Section 5 restates the free density-wave Eqns. (37)–(38). Not yet moved.
+  one in-plane-tests appendix; Section 5 restates the free density-wave Eqns. (37)–(38).
+  Done 2026-12-09: Section 4 is the linear bending wave only, the in-plane tests are Appendix D, the massless tests
+  Appendix B. Section 5's cautions (the reviews): runs reaching |kZ| ~ 1 while the inclinations stay small, which the
+  first-order drift handles, quoting both numbers; and checks that any density-wave signal is coupling, not a
+  start-up transient or a numerical artifact (two resolutions; a ring whose wave stays linear).
 - **Compute: multicore VMs on Google Cloud.**
   - Software environment: the same `uv.lock` used on the Mac, installed on the VM with
     `uv sync --frozen` (optionally baked into a container image), so both run identical code.
