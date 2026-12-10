@@ -3774,7 +3774,7 @@
   {
    "id": "claim:test_catalog",
    "kind": "claim",
-   "anchor": "paper/epi_int_3d.tex@\\caption{The tests of",
+   "anchor": "paper/epi_int_3d.tex@Rings of massless particles, which have no self-gravity",
    "needs": [
     "claim:massless_results",
     "claim:lres_results",
@@ -3783,7 +3783,7 @@
     "claim:dw_viscous_convergence",
     "claim:pressure_wave_result"
    ],
-   "note": "Table 1: each test, where it is, and what it tests (2026-12-09)"
+   "note": "Section 4 introduction: each test, where it is, and what it tests (table replaced by text, 2026-12-09)"
   },
   {
    "id": "claim:massless_summary",

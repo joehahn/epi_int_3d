@@ -282,5 +282,5 @@ a related rule, and a dropped rule's number is not reused. The same holds in eve
   own in the methods section, stating the acceleration in a parallel form; what they share (the streamlines'
   interpolation) comes first, and derivations go to an appendix (P86). (2026-12-07, 2026-12-09)
 - **P89.** The main text keeps only the paper's main test; checks of the code's other parts (e.g., massless particles
-  at a resonance, which test only the satellite's forcing) go to appendices, a table lists every test and where it
-  is, and the main text states in a sentence the result of any appendix test it relies on. (2026-12-09)
+  at a resonance, which test only the satellite's forcing) go to appendices, the main text describes every test and where it
+  is, in prose rather than a table, and the main text states in a sentence the result of any appendix test it relies on. (2026-12-09)

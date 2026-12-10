@@ -36,7 +36,7 @@
 
 
 %title page
-\title{N-body Simulations of Spiral Bending Waves in Planetary Rings}
+\title{N-body Simulations of Linear and Nonlinear Spiral Bending Waves in Planetary Rings}
 
 \author[gname=Joseph,sname=Hahn]{Joseph M. Hahn}
 \affiliation{Space Science Institute}
@@ -420,30 +420,14 @@ The following will use \code{epi\_int\_3d} to simulate the spiral bending waves 
 vertical resonances in a planetary ring, which exercises the code's new vertical capability, and compare
 them with linear wave theory to test the code. These waves test the vertical motion of
 Section \ref{sec:vertical} and the vertical ring gravity of Section \ref{sec:ring_gravity}. The other tests are in
-the appendices, and Table \ref{tab:tests} lists them all. Rings of massless particles test the satellite's forcing of
-Section \ref{sec:satellite} (Appendix \ref{sec:forcing}), and the spiral density waves that a satellite launches at its
-Lindblad resonances test the code's in-plane motion (Appendix \ref{sec:density}): in a self-gravitating ring, in a
-viscous ring, which tests the viscosity of Section \ref{sec:viscosity}, and in a non-gravitating, pressure-supported
-ring, which tests the pressure of Section \ref{sec:pressure}. Each test's notebook, which makes the comparisons shown
+the appendices. Rings of massless particles, which have no self-gravity and so launch no waves, test the satellite's
+forcing of Section \ref{sec:satellite} at a vertical resonance (Appendix \ref{sec:waves_massless}) and at a Lindblad
+resonance (Appendix \ref{sec:density_massless}). The spiral density waves that a satellite launches at its Lindblad
+resonances test the code's in-plane motion and ring gravity in a self-gravitating ring
+(Appendix \ref{sec:density_ring}), the viscosity of Section \ref{sec:viscosity} in a viscous ring
+(Appendix \ref{sec:density_viscous}), and the pressure of Section \ref{sec:pressure} in a non-gravitating,
+pressure-supported ring (Appendix \ref{sec:pressure_ring}). Each test's notebook, which makes the comparisons shown
 here, is in the code's repository; the simulations themselves are not.
-
-\begin{table}[ht]
-\centering
-\caption{The tests of \code{epi\_int\_3d}}
-\label{tab:tests}
-\begin{tabular}{llll}
-\hline
-Ring & Resonance & Sec. & Tests \\
-\hline
-massless & vertical & \ref{sec:waves_massless} & forcing \\
-massless & Lindblad & \ref{sec:density_massless} & forcing \\
-self-gravitating & vertical & \ref{sec:waves_ring} & ring gravity \\
-self-gravitating & Lindblad & \ref{sec:density_ring} & ring gravity \\
-viscous & Lindblad & \ref{sec:density_viscous} & viscosity \\
-pressure-supported & Lindblad & \ref{sec:pressure_ring} & pressure \\
-\hline
-\end{tabular}
-\end{table}
 
 
 %equations B1-B12 of notes/sympy/bending_wave.py; notes/phase2c/bending_wave_theory.md

@@ -425,7 +425,7 @@
  },
  "claim:test_catalog": {
   "date": "2026-12-09",
-  "hash": "24de7ebe4334",
+  "hash": "82b0af8dedc8",
   "needs": {
    "claim:bw_agreement": "b960c25aad72",
    "claim:dw_agreement": "0c7af019180e",
