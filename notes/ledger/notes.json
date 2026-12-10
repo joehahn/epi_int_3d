@@ -1,5 +1,5 @@
 {
- "exported": "2026-12-10T06:29:44Z",
+ "exported": "2026-12-10T06:44:13Z",
  "entries": [
   {
    "card": "s2-1",
@@ -351,6 +351,14 @@
    "note": "does the z equation of motion yield another conserved quantity, should it be derived here? and later used to test the code's numerical accuracy?",
    "reply": "Deferred at your request (2026-12-10): the sentence that i is the conserved vertical energy, and tests/inclined in Section 4's list of tests, are on PLAN.md's to-do list.",
    "reply_at": "2026-12-10T06:29:44Z",
+   "status": "done"
+  },
+  {
+   "card": "s2-1~p4",
+   "note_at": "2026-12-10T06:43:16.849Z",
+   "note": "move The vertical equation is that of a harmonic oscillator, so ν(r) is the frequency at which a particle at radius r oscillates vertically. to section 2.2 \n\nHowever The ring's internal forces, its self-gravity, viscosity and pressure, can re-couple them.\n\nand then state that those forces are quantified in section 3",
+   "reply": "Done. Section 2.1's paragraph now ends: \"However, the ring's internal forces, its self-gravity, viscosity and pressure, can re-couple them, and Section 3 describes those forces.\" The harmonic-oscillator sentence moved to Section 2.2, where it now opens the paragraph on ν_a: \"Equation (6b) is that of a harmonic oscillator, so ν(r) is the frequency at which a particle at radius r oscillates vertically. It is already first order in the small quantities, so ...\"",
+   "reply_at": "2026-12-10T06:44:13Z",
    "status": "done"
   }
  ]
