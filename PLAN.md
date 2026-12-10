@@ -595,6 +595,10 @@ comparison with Cassini data is out of scope for this version of the project.
   ringlet, a secular |ΔL|/L of about 2×10⁻¹⁶ per orbit for the nominal ringlet at 100 streamlines
   (`notes/numerics/angular_momentum.md`). Neither λ′ nor the shape slope fixes it. A fix would compute
   each streamline pair's interaction once and apply equal and opposite torques.
+- **To do, later: the conserved vertical energy and tests/inclined** (the author's ledger note on Section 2.3,
+  2026-12-10). Add a sentence after Eqn. (10): Eqn. (6b) conserves E_z = (v_z² + ν_a²z²)/2 = (aν_a i)²/2, so the
+  inclination i of Eqn. (12a) is the conserved vertical energy; and add tests/inclined (i constant, node regressing at
+  Eqn. (11)'s rate) to Section 4's list of tests, with its result. Needs a sympy check and a notes/equations.md row.
 - **To do, later: the phase-lag sentence of Section 4.2.6** (flagged 2026-12-07). Its last sentence attributes the
   pressure wave's phase lag beyond x = −0.01 to the approximation D ≃ 𝒟x, but the evidence (the phase with the
   exact D(r): −0.12, −0.42, −0.99 rad at x = −0.0075, −0.0125, −0.0175) is only in notes, which T24 forbids leaning on.
