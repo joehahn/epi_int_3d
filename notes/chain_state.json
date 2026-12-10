@@ -76,12 +76,12 @@
   }
  },
  "claim:drift_rotation": {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "hash": "2816ad382f3a",
   "needs": {
    "code:vertical_drift": "7031c051e0f4",
    "paper:eqn:i_node": "ee6aa634f5b4",
-   "sympy:V8": "af3a1a722dfe",
+   "sympy:V8": "b271bb2d2883",
    "test:inclined": "f1d9bc105c2c"
   }
  },
@@ -336,8 +336,8 @@
   "needs": {
    "paper:eqn:node": "79c3011eee11",
    "paper:eqn:zvz": "423a7229938d",
-   "sympy:V2": "1762ff266d6c",
-   "sympy:V4": "cc48254a5d07"
+   "sympy:V2": "7b1b8766dbee",
+   "sympy:V4": "7fe4d84d0a11"
   }
  },
  "claim:pressure": {
@@ -1705,6 +1705,13 @@
   "hash": "2c5f5a983464",
   "needs": {}
  },
+ "eq:V9": {
+  "date": "2026-12-10",
+  "hash": "0aa87ee20892",
+  "needs": {
+   "eq:V2": "9bab778b8575"
+  }
+ },
  "eq:W1": {
   "date": "2026-12-05",
   "hash": "c42fef7a9945",
@@ -2120,6 +2127,13 @@
    "sympy:H3": "04874fce1e63"
   }
  },
+ "paper:eqn:Ez": {
+  "date": "2026-12-10",
+  "hash": "4045168975bd",
+  "needs": {
+   "sympy:V9": "6a8d9f6a4c20"
+  }
+ },
  "paper:eqn:Phi_expand": {
   "date": "2026-11-11",
   "hash": "c954690162d5",
@@ -2179,10 +2193,10 @@
   }
  },
  "paper:eqn:i_node": {
-  "date": "2026-11-13",
+  "date": "2026-12-10",
   "hash": "ee6aa634f5b4",
   "needs": {
-   "sympy:V3": "89dd7f6ca1ae"
+   "sympy:V3": "a464de20f775"
   }
  },
  "paper:eqn:laplace": {
@@ -2274,10 +2288,10 @@
   }
  },
  "paper:eqn:node": {
-  "date": "2026-11-12",
+  "date": "2026-12-10",
   "hash": "79c3011eee11",
   "needs": {
-   "sympy:V4": "cc48254a5d07"
+   "sympy:V4": "7fe4d84d0a11"
   }
  },
  "paper:eqn:nu": {
@@ -2621,10 +2635,10 @@
   }
  },
  "paper:eqn:zvz": {
-  "date": "2026-11-13",
+  "date": "2026-12-10",
   "hash": "423a7229938d",
   "needs": {
-   "sympy:V2": "1762ff266d6c"
+   "sympy:V2": "7b1b8766dbee"
   }
  },
  "paper:fig:angmom": {
@@ -2741,7 +2755,7 @@
  },
  "paper:inplane": {
   "date": "2026-12-10",
-  "hash": "1664411ff37d",
+  "hash": "eb70bb26fcdb",
   "needs": {
    "code:drift": "a16d87bc9e34",
    "sympy:H1": "04874fce1e63",
@@ -3282,22 +3296,22 @@
   }
  },
  "sympy:V2": {
-  "date": "2026-11-12",
-  "hash": "1762ff266d6c",
+  "date": "2026-12-10",
+  "hash": "7b1b8766dbee",
   "needs": {
    "eq:V2": "9bab778b8575"
   }
  },
  "sympy:V3": {
-  "date": "2026-11-12",
-  "hash": "89dd7f6ca1ae",
+  "date": "2026-12-10",
+  "hash": "a464de20f775",
   "needs": {
    "eq:V3": "e63695780090"
   }
  },
  "sympy:V4": {
-  "date": "2026-11-12",
-  "hash": "cc48254a5d07",
+  "date": "2026-12-10",
+  "hash": "7fe4d84d0a11",
   "needs": {
    "eq:V4": "a5b6ce9026e5"
   }
@@ -3324,10 +3338,17 @@
   }
  },
  "sympy:V8": {
-  "date": "2026-11-12",
-  "hash": "af3a1a722dfe",
+  "date": "2026-12-10",
+  "hash": "b271bb2d2883",
   "needs": {
    "eq:V8": "2c5f5a983464"
+  }
+ },
+ "sympy:V9": {
+  "date": "2026-12-10",
+  "hash": "6a8d9f6a4c20",
+  "needs": {
+   "eq:V9": "0aa87ee20892"
   }
  },
  "test:inclined": {

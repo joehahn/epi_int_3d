@@ -50,6 +50,14 @@
    "note": "Laplace: kappa^2 + nu^2 = 2 Omega^2"
   },
   {
+   "id": "eq:V9",
+   "kind": "equation",
+   "anchor": "notes/equations.md#V9",
+   "needs": [
+    "eq:V2"
+   ]
+  },
+  {
    "id": "eq:V8",
    "kind": "equation",
    "anchor": "notes/equations.md#V8",
@@ -137,6 +145,15 @@
    "anchor": "notes/sympy/vertical_motion.py#V7",
    "needs": [
     "eq:V7"
+   ],
+   "check": "uv run python notes/sympy/vertical_motion.py"
+  },
+  {
+   "id": "sympy:V9",
+   "kind": "sympy",
+   "anchor": "notes/sympy/vertical_motion.py#V9",
+   "needs": [
+    "eq:V9"
    ],
    "check": "uv run python notes/sympy/vertical_motion.py"
   },
@@ -325,6 +342,14 @@
    "anchor": "paper/epi_int_3d.tex#eqn:node",
    "needs": [
     "sympy:V4"
+   ]
+  },
+  {
+   "id": "paper:eqn:Ez",
+   "kind": "paper",
+   "anchor": "paper/epi_int_3d.tex#eqn:Ez",
+   "needs": [
+    "sympy:V9"
    ]
   },
   {

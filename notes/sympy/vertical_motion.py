@@ -142,4 +142,13 @@ c_, s_ = sp.cos(phi), sp.sin(phi)
 check('V8: z(t+dt) = z c + (v_z/nu) s', sp.expand_trig(z1 - (z0*c_ + (vz0/nu_)*s_)))
 check('V8: v_z(t+dt) = v_z c - nu z s', sp.expand_trig(vz1 - (vz0*c_ - nu_*z0*s_)))
 
-print('\nAll checks of V1-V8 and H1-H3 passed.')
+# --- V9: the vertical energy E_z = (v_z^2 + nu^2 z^2)/2 is a constant of the vertical motion z'' = -nu^2 z, and V2
+# makes it (a nu i)^2/2, so the inclination i is that constant written as an orbit element ---
+zf = sp.Function('z')(t)
+Ez = (sp.diff(zf, t)**2 + nu2*zf**2)/2
+check('V9: dE_z/dt = 0 when z\'\' = -nu^2 z', sp.diff(Ez, t).subs(sp.diff(zf, t, 2), -nu2*zf))
+uu = sp.symbols('u', real=True)
+check('V9: E_z(V2) = (a nu i)^2/2', sp.simplify((( (a*nu*inc*sp.cos(uu))**2 + nu2*(a*inc*sp.sin(uu))**2)/2
+      - (a*nu*inc)**2/2).subs(nu, sp.sqrt(nu2))))
+
+print('\nAll checks of V1-V9 and H1-H3 passed.')
