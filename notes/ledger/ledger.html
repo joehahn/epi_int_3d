@@ -807,7 +807,12 @@ td.r { font-family: var(--f-mono); color: var(--ink); }
     db.doc("meta/summary").onSnapshot(s => { state.summary = s.exists ? s.data() : null; if (state.cards.length) renderTop(); }, () => {});
     db.doc("meta/costs").onSnapshot(s => { state.costs = s.exists ? s.data() : null; if (state.cards.length && location.hash === "#costs") renderCosts(); }, () => {});
     db.collection("notes").onSnapshot(snap => {
+      // a note deleted from the database (Claude clears handled ones) leaves the page too, so it isn't counted as pending
+      const live = new Set(snap.docs.map(d => d.id));
+      const gone = Object.keys(state.notes).filter(id => !live.has(id) && !writing[id]);
+      for (const id of gone) delete state.notes[id];
       for (const d of snap.docs) if (!writing[d.id]) state.notes[d.id] = d.data();
+      if (gone.length && state.cards.length && location.hash !== "#costs") render();
       if (state.cards.length) {
         for (const d of snap.docs) {
           const ta = document.getElementById(`note-${d.id}`);
