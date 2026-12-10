@@ -2741,7 +2741,7 @@
  },
  "paper:inplane": {
   "date": "2026-12-10",
-  "hash": "bb4683bf59bc",
+  "hash": "54683cb90da1",
   "needs": {
    "code:drift": "a16d87bc9e34",
    "sympy:H1": "04874fce1e63",

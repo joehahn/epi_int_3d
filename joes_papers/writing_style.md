@@ -289,3 +289,5 @@ a related rule, and a dropped rule's number is not reused. The same holds in eve
 - **P90.** A side analysis that explains a discrepancy in the main test (e.g., the streamline lattice's restoring force,
   which accounts for most of the wavenumber excess) goes to its own appendix, shared by every test that uses it; the main
   text gives the measured trend in a sentence or two and points there. (2026-12-09)
+- **P91.** A short math expression that labels a noun goes before it without commas: "the vertical $|z| > 0$
+  direction", "the equatorial $z = 0$ plane", not "the vertical, $|z| > 0$, direction". (2026-12-10)

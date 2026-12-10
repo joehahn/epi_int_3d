@@ -528,7 +528,9 @@ td.r { font-family: var(--f-mono); color: var(--ink); }
       el("span", {class: "stat", title: "Items of the dependency chain (equations, checks, code, tests, figures, claims) whose inputs haven't changed since they were last checked"},
         "chain ", el("b", {text: `${s.chain_ok ?? "—"}/${s.chain_total ?? "—"}`}), " current"),
       el("span", {class: "stat"}, "equations you've hand-checked ", el("b", {text: `${s.hand_yes ?? "—"}/${s.hand_needed ?? "—"}`})),
-      el("span", {class: "stat"}, "paid ", el("b", {text: money(s.paid_usd)}), " · ", el("a", {href: "#costs", text: "Costs"})));
+      el("span", {class: "stat"}, "paid ", el("b", {text: money(s.paid_usd)}), " · ", el("a", {href: "#costs", text: "Costs"})),
+      el("span", {class: "stat"}, el("a", {href: "https://github.com/joehahn/epi_int_3d/blob/main/joes_papers/writing_style.md",
+        target: "_blank", rel: "noopener", title: "The paper's writing style: the rules Claude follows, including those from your edits"}, "Style guide")));
     const bar = $("#bar"); bar.hidden = false;
     const pending = pendingNotes();
     bar.replaceChildren(

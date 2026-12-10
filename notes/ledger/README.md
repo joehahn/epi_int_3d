@@ -37,6 +37,10 @@ open issues and a box for the author's notes to Claude: https://claude.ai/artifa
 To refresh the page after a change to the paper, the chain or the reviews: `uv run python tools/ledger.py`,
 then Claude uploads `db/` with one ArtifactData batch (cards, meta) and any figure it names.
 
+Old notes leave the page: at the start of each pass, Claude deletes every note and reply from earlier passes whose
+reply is done (each is already in `notes.json`, so the record stays in git), and keeps those still waiting on the
+author (a reply with status question). So the page shows only the latest round's notes and replies, and new ones.
+
 To act on notes: the author types them on the page and clicks "Apply changes" (it sends a comment to the
 Claude Code session watching the page), or tells Claude Code "apply my ledger notes". Claude then
 1. reads `notes/*` and `replies/*`, and takes each note newer than its reply;

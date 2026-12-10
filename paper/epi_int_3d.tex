@@ -55,9 +55,9 @@ nonlinear spiral bending waves in planetary rings.
 
 %placeholder
 The \code{epi\_int} N-body integrator and its successor \code{epi\_int\_lite} \citep{HS13, H25} model a planetary
-ring as a set of gravitating streamlines whose particles are confined to the central planet's equatorial plane,
-$z = 0$. This paper describes \code{epi\_int\_3d}, a modest extension of \code{epi\_int\_lite} into the vertical,
-$|z| > 0$, direction. That allows \code{epi\_int\_3d} to simulate spiral bending waves, which are vertical
+ring as a set of gravitating streamlines whose particles are confined to the central planet's equatorial $z = 0$
+plane. This paper describes \code{epi\_int\_3d}, a modest extension of \code{epi\_int\_lite} into the vertical
+$|z| > 0$ direction. That allows \code{epi\_int\_3d} to simulate spiral bending waves, which are vertical
 corrugations of the ring plane that are launched at a satellite's vertical resonances \citep{SCL83, S84}.
 
 
@@ -130,7 +130,7 @@ so $\nu(r)$ is the frequency at which a particle at radius $r$ oscillates vertic
 \subsection{Unperturbed motion}
 \label{sec:elem2coords}
 
-\cite{H25} solved for a particle's two-dimensional motion in the planet's equatorial plane, $z = 0$, whose
+\cite{H25} solved for a particle's two-dimensional motion in the planet's equatorial $z = 0$ plane, whose
 equation of motion is Eqn.\ (\ref{eqn:eom_r}), to first order in small displacements from circular motion, taking care to make the transformation from the
 coordinates $r, \theta, v_r, v_\theta$ to the epicyclic elements $a, e, \tilde{\omega}, M$ exactly
 reversible, so that it can be used in a drift-kick N-body integrator like the one used here. That
