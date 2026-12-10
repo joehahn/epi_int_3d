@@ -278,3 +278,9 @@ a related rule, and a dropped rule's number is not reused. The same holds in eve
 - **P87.** Take the shortest mathematical route to a result, e.g., vector calculus over a geometric construction: the
   streamline's pull is the gradient of the wire's potential, A = −∇Σ2Gλ′ ln Δ, not a near point located first and then
   inserted into the force law (the author's suggestion for Section 3.1.1). (2026-11-24)
+- **P88.** Each force the code applies (ring gravity, pressure, viscosity, a satellite) gets a short subsection of its
+  own in the methods section, stating the acceleration in a parallel form; what they share (the streamlines'
+  interpolation) comes first, and derivations go to an appendix (P86). (2026-12-07, 2026-12-09)
+- **P89.** The main text keeps only the paper's main test; checks of the code's other parts (e.g., massless particles
+  at a resonance, which test only the satellite's forcing) go to appendices, a table lists every test and where it
+  is, and the main text states in a sentence the result of any appendix test it relies on. (2026-12-09)

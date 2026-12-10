@@ -282,7 +282,7 @@ check("B15: B8's h = -(i L_V/eps) e^{-i x^2/2 eps} int_x^oo e^{i s^2/2 eps} ds",
       sp.simplify(h_B8.subs({K: 1/(ep*DVs), L: 1/ep, Fc: DVs*LVs}) - h_paper))
 check('B15: K = 1/(eps D_V) for eps = 2 pi G sigma/(r_V D_V)',
       (rr/(2*sp.pi*Gs*sg)) - 1/((2*sp.pi*Gs*sg/(rr*DVs))*DVs))
-# --- B16: the massless limit (paper Appendix B). Integrating by parts with e^{i s^2/2 eps} = (eps/i s) d/ds e^{i s^2/2 eps},
+# --- B16: the massless limit (paper Appendix C). Integrating by parts with e^{i s^2/2 eps} = (eps/i s) d/ds e^{i s^2/2 eps},
 # int_x^oo e^{i s^2/2 eps} ds = -(eps/i x) e^{i x^2/2 eps} [1 + O(eps/x^2)] for x > 0; for x < 0 add the whole Fresnel
 # integral (2 pi eps)^{1/2} e^{i pi/4}. So h = L_V/x [1 + O(eps/x^2)] for x > 0, h -> h_forced as eps -> 0, and for x < 0
 # h = L_V/x - i e^{i pi/4} (2 pi/eps)^{1/2} L_V e^{-i x^2/2 eps}, whose wave term has |Z_w| of B8 ---
@@ -375,7 +375,7 @@ print('PASS  B20: <[1 - (1 - q^2) cos^2 phi]^{1/2}> over phi = (2/pi) E(1 - q^2)
 # to first order in D/nu^2 = 1 - q^2 the average is 1 - D/(4 nu^2)
 mq = sp.symbols('mq')
 check('B20: (2/pi)E(m) = 1 - m/4 + O(m^2)', sp.series(2/sp.pi*sp.elliptic_e(mq), mq, 0, 2).removeO() - (1 - mq/4))
-# --- B21: the simulated wavenumber (Section 4.4). With h_wave = A(r) e^{i psi(r)}, psi = int k dr, A real and positive,
+# --- B21: the simulated wavenumber (Section 4.3). With h_wave = A(r) e^{i psi(r)}, psi = int k dr, A real and positive,
 # d ln(h_wave)/dr = A'/A + i k, so dh_wave/dr = i k h_wave where A varies slowly, and k = Im[d ln(h_wave)/dr] = d arg(h_wave)/dr
 # exactly; the finite difference arg(h_{j+1}/h_j)/(r_{j+1} - r_j) is that derivative to second order at the midpoint ---
 r21 = sp.symbols('r', real=True)

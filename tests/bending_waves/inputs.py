@@ -12,7 +12,7 @@
 #(notes/equations.md B10), reaching x = -0.01 at tau_0.01 = 0.01 r_V nu/(pi G sigma), about 2140 orbits. The front
 #lags that, moving at about 85% of it, so the run stops at 1.5 tau_0.01 (outputs every 0.025 tau_0.01), when the
 #front is near x = -0.013, well past -0.01 and short of the inner edge, so the wave is steady over -0.01 < x < 0. The wave's amplitude, wavelength and phase are compared with Shu (1984)
-#(notes/equations.md B7-B8, paper Section 4.4): about 16 wavelengths in -0.01 < x < 0, 13 streamlines
+#(notes/equations.md B7-B8, paper Section 4.3): about 16 wavelengths in -0.01 < x < 0, 13 streamlines
 #per wavelength there, and 32 particles per streamline (16 per arm). Run with fast/epi_int_3d.py.
 #
 #define input input parameters

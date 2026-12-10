@@ -2,7 +2,7 @@
 #
 #by Joe Hahn and Claude Code, joe.hahn@jmh-datasciences.com; one figure with the notebook's, 16 November 2026.
 #
-#The paper's vertical-resonance figure (Section 4.3), which tests/vertical_resonance/vertical_resonance.ipynb draws
+#The paper's vertical-resonance figure (Appendix B.3), which tests/vertical_resonance/vertical_resonance.ipynb draws
 #with this same function: for the zero-mass ring of tests/vertical_resonance, with each streamline's semimajor axis a
 #and inclination i averaged over its particles and the outputs after 6 growth times (late_outputs): i versus
 #x = (a - r_V)/r_V, and the forced inclination i_f of Eqn. (38). (Panel (a), D = nu_a^2 - omega_m^2 at each streamline,

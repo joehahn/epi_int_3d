@@ -1,11 +1,11 @@
 {
  "claim:bw_agreement": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "b960c25aad72",
   "needs": {
    "code:front_speed": "d98f5922ed54",
-   "notebook:bending_waves": "99db8e9e2fd0",
-   "numbers:bending_waves": "c18bb88b3f47",
+   "notebook:bending_waves": "49bf7f37bf0c",
+   "numbers:bending_waves": "7380b9f24297",
    "paper:eqn:vres_sol": "4740b01ec44c",
    "paper:fig:bwave": "695b9d343804",
    "sympy:B10": "75d787686330",
@@ -13,10 +13,10 @@
   }
  },
  "claim:bw_setup": {
-  "date": "2026-12-07",
-  "hash": "8edbac32021d",
+  "date": "2026-12-09",
+  "hash": "ab89568d6837",
   "needs": {
-   "numbers:bending_waves": "c18bb88b3f47",
+   "numbers:bending_waves": "7380b9f24297",
    "paper:eqn:vres_amp": "3f9822a753ce",
    "paper:eqn:vres_lambda": "afc20a079dc2",
    "sympy:B7": "f2f19bbd3cb6",
@@ -24,11 +24,11 @@
   }
  },
  "claim:bw_torque": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "6d5a18d18660",
   "needs": {
    "code:satellite": "53f58f0b082a",
-   "numbers:bending_waves": "c18bb88b3f47",
+   "numbers:bending_waves": "7380b9f24297",
    "paper:eqn:vres_torque": "75f039e1ec55",
    "paper:fig:angmom": "3cb9d1f6c7f7",
    "paper:fig:torque": "d2ef8407ef4f"
@@ -45,13 +45,13 @@
   }
  },
  "claim:bw_wavenumber": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "5785974f7cf0",
   "needs": {
-   "numbers:bending_waves": "c18bb88b3f47",
+   "numbers:bending_waves": "7380b9f24297",
    "paper:eqn:vres_lambda": "afc20a079dc2",
    "paper:fig:wavenumber": "55a293af2b48",
-   "sympy:B21": "7ed99defee49",
+   "sympy:B21": "659be41e53ae",
    "sympy:B7": "f2f19bbd3cb6"
   }
  },
@@ -75,8 +75,8 @@
   }
  },
  "claim:drift_rotation": {
-  "date": "2026-12-05",
-  "hash": "0b45dc0cef2c",
+  "date": "2026-12-09",
+  "hash": "2816ad382f3a",
   "needs": {
    "code:vertical_drift": "7031c051e0f4",
    "paper:eqn:i_node": "ee6aa634f5b4",
@@ -85,10 +85,10 @@
   }
  },
  "claim:dw_agreement": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "0c7af019180e",
   "needs": {
-   "notebook:density_waves": "59ba4e6592e2",
+   "notebook:density_waves": "8a96fe7ca9c1",
    "numbers:density_waves": "2faabd3e8068",
    "paper:eqn:lres_torque": "fb0262495b6d",
    "paper:eqn:lres_xi": "807f99078457",
@@ -98,8 +98,8 @@
   }
  },
  "claim:dw_forcing": {
-  "date": "2026-11-24",
-  "hash": "8ef566ebf321",
+  "date": "2026-12-09",
+  "hash": "d71614553e2d",
   "needs": {
    "code:satellite": "53f58f0b082a",
    "sympy:L1": "46ef26480bd7",
@@ -126,20 +126,20 @@
   }
  },
  "claim:dw_viscous_convergence": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "f0c3f20993af",
   "needs": {
-   "notebook:density_waves": "59ba4e6592e2",
+   "notebook:density_waves": "8a96fe7ca9c1",
    "numbers:density_waves": "2faabd3e8068",
    "paper:eqn:dw_kI": "466982a6c037",
    "paper:eqn:dw_xvis": "80678353a934"
   }
  },
  "claim:dw_viscous_setup": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "db716ad9cf58",
   "needs": {
-   "notebook:density_waves": "59ba4e6592e2",
+   "notebook:density_waves": "8a96fe7ca9c1",
    "numbers:density_waves": "2faabd3e8068",
    "paper:eqn:dw_xvis": "80678353a934",
    "paper:fig:viscdamp": "5874351896b0"
@@ -186,8 +186,8 @@
   }
  },
  "claim:integrator": {
-  "date": "2026-12-06",
-  "hash": "0b45dc0cef2c",
+  "date": "2026-12-09",
+  "hash": "2816ad382f3a",
   "needs": {
    "code:drift": "a16d87bc9e34",
    "code:kick_drift_kick": "045d6f432aa9",
@@ -217,24 +217,32 @@
   }
  },
  "claim:lres_results": {
-  "date": "2026-12-07",
-  "hash": "25b177c9145c",
+  "date": "2026-12-09",
+  "hash": "3793930c1cee",
   "needs": {
-   "notebook:lindblad_resonance": "7f083e6d9758",
+   "notebook:lindblad_resonance": "2ad93f32ce13",
    "numbers:lindblad_resonance": "86c91750798b",
    "paper:eqn:dw_disp": "0ce0e1b74135",
    "paper:eqn:lres_ecc": "276850e1a394"
   }
  },
  "claim:massless_results": {
-  "date": "2026-12-07",
-  "hash": "0bb451da6b5f",
+  "date": "2026-12-09",
+  "hash": "b960c25aad72",
   "needs": {
-   "figure:vertical_resonance": "6b2ef338b720",
-   "notebook:vertical_resonance": "f9aafcb9d7a7",
+   "figure:vertical_resonance": "1e8b6fbf186b",
+   "notebook:vertical_resonance": "0eb7157cac30",
    "numbers:vertical_resonance": "94c7c9779a11",
    "paper:eqn:vres_inc": "22616813c853",
    "test:vertical_resonance": "8d2accc4ff95"
+  }
+ },
+ "claim:massless_summary": {
+  "date": "2026-12-09",
+  "hash": "5455db95d111",
+  "needs": {
+   "claim:massless_results": "b960c25aad72",
+   "numbers:vertical_resonance": "94c7c9779a11"
   }
  },
  "claim:near_point_close": {
@@ -301,8 +309,8 @@
   }
  },
  "claim:pattern_speed": {
-  "date": "2026-11-24",
-  "hash": "85b65dbc29dc",
+  "date": "2026-12-09",
+  "hash": "d52b8a470dc1",
   "needs": {
    "code:satellite": "53f58f0b082a",
    "sympy:B4": "69a723a4c7ec"
@@ -319,7 +327,7 @@
   }
  },
  "claim:pressure": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "8d37bf437988",
   "needs": {
    "claim:pressure_wave_result": "3eb98361913b",
@@ -339,20 +347,20 @@
   }
  },
  "claim:pressure_wave_result": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "3eb98361913b",
   "needs": {
-   "figure:pressure_wave": "6dc04389970f",
-   "notebook:pressure_waves": "5bcfc562957b",
+   "figure:pressure_wave": "7be7c9b68af8",
+   "notebook:pressure_waves": "4ec552b7390f",
    "numbers:pressure_waves": "f542af4df5e3",
    "paper:fig:pwave": "2b53f6837bd7"
   }
  },
  "claim:pressure_wave_setup": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "10d165dce93f",
   "needs": {
-   "notebook:pressure_waves": "5bcfc562957b",
+   "notebook:pressure_waves": "4ec552b7390f",
    "numbers:pressure_waves": "f542af4df5e3"
   }
  },
@@ -379,8 +387,8 @@
   }
  },
  "claim:resolution": {
-  "date": "2026-12-07",
-  "hash": "8edbac32021d",
+  "date": "2026-12-09",
+  "hash": "ab89568d6837",
   "needs": {
    "paper:eqn:wire_slopes": "a6daf986b7d8"
   }
@@ -394,12 +402,37 @@
    "paper:fig:vres": "ef3e73f3f300"
   }
  },
+ "claim:satellite_forces": {
+  "date": "2026-12-09",
+  "hash": "d52b8a470dc1",
+  "needs": {
+   "code:satellite": "53f58f0b082a",
+   "paper:eqn:lres_phi": "59f6a49261a8",
+   "paper:eqn:vres_AV": "c407e4ae81c4",
+   "paper:eqn:vres_force": "41f9c300def6",
+   "sympy:B2": "b422da98805c",
+   "sympy:L1": "46ef26480bd7",
+   "test:satellite": "aaf80aa10da4"
+  }
+ },
  "claim:stencil_lite": {
   "date": "2026-12-07",
   "hash": "9ff6a2ed1de5",
   "needs": {
    "code:stencil": "51b4fbedf4a3",
    "test:stencil": "7cdc962de176"
+  }
+ },
+ "claim:test_catalog": {
+  "date": "2026-12-09",
+  "hash": "24de7ebe4334",
+  "needs": {
+   "claim:bw_agreement": "b960c25aad72",
+   "claim:dw_agreement": "0c7af019180e",
+   "claim:dw_viscous_convergence": "f0c3f20993af",
+   "claim:lres_results": "3793930c1cee",
+   "claim:massless_results": "b960c25aad72",
+   "claim:pressure_wave_result": "3eb98361913b"
   }
  },
  "claim:three_corrections": {
@@ -472,8 +505,8 @@
   }
  },
  "code:bending_waves_numbers": {
-  "date": "2026-11-24",
-  "hash": "f13e94e100bf",
+  "date": "2026-12-09",
+  "hash": "2706c9738d5e",
   "needs": {
    "code:bending_wave": "cc860c117825",
    "code:bending_wave_comparisons": "b7d24fe4cdcc",
@@ -558,8 +591,8 @@
   }
  },
  "code:dw_resonance_D": {
-  "date": "2026-12-07",
-  "hash": "a018438bd28e",
+  "date": "2026-12-09",
+  "hash": "f84470bece8b",
   "needs": {
    "eq:L4": "e6aedc3b5633"
   }
@@ -679,10 +712,10 @@
   }
  },
  "code:lindblad_resonance_numbers": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "c6494a09ab20",
   "needs": {
-   "code:dw_resonance_D": "a018438bd28e",
+   "code:dw_resonance_D": "f84470bece8b",
    "code:satellite": "53f58f0b082a",
    "eq:L9": "43ec41d12aad"
   }
@@ -1660,8 +1693,8 @@
   "needs": {}
  },
  "figure:angular_momentum": {
-  "date": "2026-12-07",
-  "hash": "b16f53b1fe16",
+  "date": "2026-12-09",
+  "hash": "c10fad21e675",
   "needs": {
    "code:drift": "a16d87bc9e34",
    "code:figstyle": "73ef6300bbfe",
@@ -1673,8 +1706,8 @@
   }
  },
  "figure:bending_wave": {
-  "date": "2026-12-07",
-  "hash": "6e1ea74a0d25",
+  "date": "2026-12-09",
+  "hash": "6c0e6882d44a",
   "needs": {
    "code:bending_wave": "cc860c117825",
    "code:drift": "a16d87bc9e34",
@@ -1690,8 +1723,8 @@
   }
  },
  "figure:density_torque": {
-  "date": "2026-12-07",
-  "hash": "2dc84ef1fa61",
+  "date": "2026-12-09",
+  "hash": "9e6a40a89b91",
   "needs": {
    "code:drift": "a16d87bc9e34",
    "code:dw_satellite_torque": "24b471b70705",
@@ -1709,8 +1742,8 @@
   }
  },
  "figure:density_wave": {
-  "date": "2026-12-07",
-  "hash": "5a4a279905fe",
+  "date": "2026-12-09",
+  "hash": "ee82f062ee47",
   "needs": {
    "code:density_wave": "cf8fff7bc59d",
    "code:drift": "a16d87bc9e34",
@@ -1742,8 +1775,8 @@
   }
  },
  "figure:pressure_wave": {
-  "date": "2026-12-07",
-  "hash": "6dc04389970f",
+  "date": "2026-12-09",
+  "hash": "7be7c9b68af8",
   "needs": {
    "code:drift": "a16d87bc9e34",
    "code:edge_own": "e885e3b4395a",
@@ -1772,8 +1805,8 @@
   }
  },
  "figure:torque": {
-  "date": "2026-12-07",
-  "hash": "23bb401fed3a",
+  "date": "2026-12-09",
+  "hash": "5a85d491cd73",
   "needs": {
    "code:drift": "a16d87bc9e34",
    "code:figstyle": "73ef6300bbfe",
@@ -1786,8 +1819,8 @@
   }
  },
  "figure:vertical_resonance": {
-  "date": "2026-12-07",
-  "hash": "6b2ef338b720",
+  "date": "2026-12-09",
+  "hash": "1e8b6fbf186b",
   "needs": {
    "code:drift": "a16d87bc9e34",
    "code:figstyle": "73ef6300bbfe",
@@ -1798,8 +1831,8 @@
   }
  },
  "figure:viscous_damping": {
-  "date": "2026-12-07",
-  "hash": "44e08be86d12",
+  "date": "2026-12-09",
+  "hash": "1d0769551b17",
   "needs": {
    "code:drift": "a16d87bc9e34",
    "code:dw_damping_length": "30fa1b89080c",
@@ -1818,8 +1851,8 @@
   }
  },
  "figure:wavenumber": {
-  "date": "2026-12-07",
-  "hash": "687af8030cc3",
+  "date": "2026-12-09",
+  "hash": "71337f22a8ba",
   "needs": {
    "code:behind_front": "239c1c854f56",
    "code:drift": "a16d87bc9e34",
@@ -1831,7 +1864,7 @@
    "code:simulated_h": "67e3f6ad9ce8",
    "code:vertical_drift": "7031c051e0f4",
    "code:wave_wavenumber": "1569fc652275",
-   "sympy:B21": "7ed99defee49"
+   "sympy:B21": "659be41e53ae"
   }
  },
  "figure:wire_planar": {
@@ -1852,8 +1885,8 @@
   }
  },
  "notebook:bending_waves": {
-  "date": "2026-12-07",
-  "hash": "99db8e9e2fd0",
+  "date": "2026-12-09",
+  "hash": "49bf7f37bf0c",
   "needs": {
    "code:bending_wave": "cc860c117825",
    "code:front_speed": "d98f5922ed54",
@@ -1868,15 +1901,15 @@
    "code:vertical_drift": "7031c051e0f4",
    "code:wave_front": "2c97437549cc",
    "code:wave_wavenumber": "1569fc652275",
-   "figure:angular_momentum": "b16f53b1fe16",
-   "figure:bending_wave": "6e1ea74a0d25",
-   "figure:torque": "23bb401fed3a",
-   "figure:wavenumber": "687af8030cc3"
+   "figure:angular_momentum": "c10fad21e675",
+   "figure:bending_wave": "6c0e6882d44a",
+   "figure:torque": "5a85d491cd73",
+   "figure:wavenumber": "71337f22a8ba"
   }
  },
  "notebook:density_waves": {
-  "date": "2026-12-07",
-  "hash": "59ba4e6592e2",
+  "date": "2026-12-09",
+  "hash": "8a96fe7ca9c1",
   "needs": {
    "code:density_wave": "cf8fff7bc59d",
    "code:drift": "a16d87bc9e34",
@@ -1894,9 +1927,9 @@
    "code:satellite": "53f58f0b082a",
    "code:simulated_xi": "bcca0419a98d",
    "code:velocity_kick": "4e874e5b866f",
-   "figure:density_torque": "2dc84ef1fa61",
-   "figure:density_wave": "5a4a279905fe",
-   "figure:viscous_damping": "44e08be86d12"
+   "figure:density_torque": "9e6a40a89b91",
+   "figure:density_wave": "ee82f062ee47",
+   "figure:viscous_damping": "1d0769551b17"
   }
  },
  "notebook:inclined": {
@@ -1913,11 +1946,11 @@
   }
  },
  "notebook:lindblad_resonance": {
-  "date": "2026-12-07",
-  "hash": "7f083e6d9758",
+  "date": "2026-12-09",
+  "hash": "2ad93f32ce13",
   "needs": {
    "code:drift": "a16d87bc9e34",
-   "code:dw_resonance_D": "a018438bd28e",
+   "code:dw_resonance_D": "f84470bece8b",
    "code:satellite": "53f58f0b082a",
    "code:velocity_kick": "4e874e5b866f",
    "eq:L9": "43ec41d12aad"
@@ -1943,8 +1976,8 @@
   }
  },
  "notebook:pressure_waves": {
-  "date": "2026-12-07",
-  "hash": "5bcfc562957b",
+  "date": "2026-12-09",
+  "hash": "4ec552b7390f",
   "needs": {
    "code:drift": "a16d87bc9e34",
    "code:edge_own": "e885e3b4395a",
@@ -1957,26 +1990,26 @@
    "code:stencil": "51b4fbedf4a3",
    "code:toomre": "0b2fa639b06a",
    "code:velocity_kick": "4e874e5b866f",
-   "figure:pressure_wave": "6dc04389970f"
+   "figure:pressure_wave": "7be7c9b68af8"
   }
  },
  "notebook:vertical_resonance": {
-  "date": "2026-12-07",
-  "hash": "f9aafcb9d7a7",
+  "date": "2026-12-09",
+  "hash": "0eb7157cac30",
   "needs": {
    "code:drift": "a16d87bc9e34",
    "code:resonance_D": "d3219f173050",
    "code:satellite": "53f58f0b082a",
    "code:vertical_drift": "7031c051e0f4",
    "eq:B12": "d87f6aac45c3",
-   "figure:vertical_resonance": "6b2ef338b720"
+   "figure:vertical_resonance": "1e8b6fbf186b"
   }
  },
  "numbers:bending_waves": {
-  "date": "2026-12-07",
-  "hash": "c18bb88b3f47",
+  "date": "2026-12-09",
+  "hash": "7380b9f24297",
   "needs": {
-   "code:bending_waves_numbers": "f13e94e100bf",
+   "code:bending_waves_numbers": "2706c9738d5e",
    "code:drift": "a16d87bc9e34",
    "code:latex_number": "9006fad6438e",
    "code:ring_gravity_3d": "44db54ff9e8d",
@@ -2003,7 +2036,7 @@
   }
  },
  "numbers:lindblad_resonance": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "86c91750798b",
   "needs": {
    "code:drift": "a16d87bc9e34",
@@ -2145,24 +2178,24 @@
   }
  },
  "paper:eqn:limit_inner": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "43ade4d7969e",
   "needs": {
-   "sympy:B16": "8b0e12ecbd0d"
+   "sympy:B16": "0b214fdc60e7"
   }
  },
  "paper:eqn:limit_outer": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "249462a3de53",
   "needs": {
-   "sympy:B16": "8b0e12ecbd0d"
+   "sympy:B16": "0b214fdc60e7"
   }
  },
  "paper:eqn:limit_parts": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "e6bac64bfe25",
   "needs": {
-   "sympy:B16": "8b0e12ecbd0d"
+   "sympy:B16": "0b214fdc60e7"
   }
  },
  "paper:eqn:lres_ecc": {
@@ -2299,8 +2332,8 @@
   }
  },
  "paper:eqn:vres_AV": {
-  "date": "2026-11-12",
-  "hash": "f3b6cd824da6",
+  "date": "2026-12-09",
+  "hash": "c407e4ae81c4",
   "needs": {
    "sympy:B2": "b422da98805c",
    "sympy:B3": "b422da98805c"
@@ -2565,34 +2598,34 @@
   }
  },
  "paper:fig:angmom": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "3cb9d1f6c7f7",
   "needs": {
-   "figure:angular_momentum": "b16f53b1fe16"
+   "figure:angular_momentum": "c10fad21e675"
   }
  },
  "paper:fig:bwave": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "695b9d343804",
   "needs": {
-   "figure:bending_wave": "6e1ea74a0d25",
+   "figure:bending_wave": "6c0e6882d44a",
    "sympy:B15": "809dccd15863",
    "sympy:B8": "1a6166aa8c03"
   }
  },
  "paper:fig:dwave": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "9f50d142cd0b",
   "needs": {
-   "figure:density_wave": "5a4a279905fe",
+   "figure:density_wave": "ee82f062ee47",
    "sympy:L7": "7d3102c85993"
   }
  },
  "paper:fig:dwtorque": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "c9227b344755",
   "needs": {
-   "figure:density_torque": "2dc84ef1fa61",
+   "figure:density_torque": "9e6a40a89b91",
    "sympy:L5": "fa3af57fb8f5",
    "sympy:L8": "48396fba3d48"
   }
@@ -2607,10 +2640,10 @@
   }
  },
  "paper:fig:pwave": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "2b53f6837bd7",
   "needs": {
-   "figure:pressure_wave": "6dc04389970f",
+   "figure:pressure_wave": "7be7c9b68af8",
    "sympy:S3": "038c456d9965"
   }
  },
@@ -2624,34 +2657,34 @@
   }
  },
  "paper:fig:torque": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "d2ef8407ef4f",
   "needs": {
-   "figure:torque": "23bb401fed3a",
+   "figure:torque": "5a85d491cd73",
    "sympy:B9": "ad423e395545"
   }
  },
  "paper:fig:viscdamp": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "5874351896b0",
   "needs": {
-   "figure:viscous_damping": "44e08be86d12",
+   "figure:viscous_damping": "1d0769551b17",
    "sympy:O6": "7d7d190c9d99"
   }
  },
  "paper:fig:vres": {
-  "date": "2026-12-07",
-  "hash": "d357d0e1e5cc",
+  "date": "2026-12-09",
+  "hash": "6b37ee64684a",
   "needs": {
-   "figure:vertical_resonance": "6b2ef338b720",
+   "figure:vertical_resonance": "1e8b6fbf186b",
    "numbers:vertical_resonance": "94c7c9779a11"
   }
  },
  "paper:fig:wavenumber": {
-  "date": "2026-12-07",
+  "date": "2026-12-09",
   "hash": "55a293af2b48",
   "needs": {
-   "figure:wavenumber": "687af8030cc3",
+   "figure:wavenumber": "71337f22a8ba",
    "sympy:B7": "f2f19bbd3cb6"
   }
  },
@@ -2736,8 +2769,8 @@
   }
  },
  "sympy:B16": {
-  "date": "2026-12-07",
-  "hash": "8b0e12ecbd0d",
+  "date": "2026-12-09",
+  "hash": "0b214fdc60e7",
   "needs": {
    "eq:B16": "6985d7d922e5"
   }
@@ -2778,8 +2811,8 @@
   }
  },
  "sympy:B21": {
-  "date": "2026-12-07",
-  "hash": "7ed99defee49",
+  "date": "2026-12-09",
+  "hash": "659be41e53ae",
   "needs": {
    "eq:B21": "dbec2eff62bd"
   }

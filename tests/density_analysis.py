@@ -34,7 +34,7 @@ def satellite(p):
 
 
 def resonance_D(p, a):
-    """D = kappa_a^2 - omega_m^2, omega_m = m(Omega_a - Omega_p), at semimajor axes a (the paper's Appendix C.1).
+    """D = kappa_a^2 - omega_m^2, omega_m = m(Omega_a - Omega_p), at semimajor axes a (the paper's Appendix D.1).
     Returns sat and D."""
     sat = satellite(p)
     a = np.asarray(a, dtype=float)
@@ -133,7 +133,7 @@ def steady(p, sat, x):
     return (x > resonance_zone(p, sat)) & (x < X_STEADY)
 
 
-#tests/density_waves with viscosity (paper Appendix C.5), the same ring otherwise (tools/run_simulations.py makes them):
+#tests/density_waves with viscosity (paper Appendix D.4), the same ring otherwise (tools/run_simulations.py makes them):
 #output folder -> modified inputs; each viscous run is compared with the inviscid run at its resolution, INVISCID_RUNS.
 #number_of_particles is set from inputs.py's number_of_streamlines before -m applies, so it is given here too.
 NU_VISCOUS = 2.7e-12

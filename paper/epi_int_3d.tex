@@ -49,10 +49,10 @@ Draft. This mock paper currently holds the derivation of the vertical
 epicyclic motion used by the \code{epi\_int\_3d} drift step (Section \ref{sec:vertical}), the
 gravity that one streamline exerts on another in three dimensions (Section \ref{sec:gravity}), its relation to
 \code{epi\_int\_lite}'s in-plane streamline gravity (Appendix \ref{sec:appendix_wire2d}), and tests of the code against the
-theory of spiral bending waves at a satellite's vertical resonance (Section \ref{sec:waves}): the forced response
-of massless particles and the wave that the satellite launches in a self-gravitating ring. Appendix
-\ref{sec:density} makes the same tests with spiral density waves at the satellite's Lindblad resonance, and also
-tests the wave's viscous damping and a pressure-supported ring's density wave.
+theory of spiral bending waves at a satellite's vertical resonance (Section \ref{sec:waves}): the wave that the
+satellite launches in a self-gravitating ring. Appendix \ref{sec:forcing} tests the satellite's forcing with rings of
+massless particles, and Appendix \ref{sec:density} tests the code's in-plane motion with spiral density waves at the
+satellite's Lindblad resonance, including the wave's viscous damping and a pressure-supported ring's density wave.
 \end{abstract}
 
 
@@ -364,13 +364,45 @@ $A_{\nu,\theta} = \mp F/\lambda r$ and $A_{\nu,r} = \mp G/\lambda$, with $F$ and
 adjacent streamline. These accelerations ignore the particles' vertical motions, and a later revision will
 include the effects of $z\ne0$ motions, such as a vertical viscosity that would damp bending waves.
 
+\subsection{A satellite}
+\label{sec:satellite}
+
+%equations B1-B4 and L1-L2 of notes/equations.md; code fast/satellite.py
+The tests of Section \ref{sec:waves} and the appendices perturb the ring with a satellite of mass $M_s$ on a circular
+orbit of radius $a_s$, which launches waves at its resonances in the ring. \code{Epi\_int\_3d} keeps only the one
+Fourier term of the satellite's gravity that is resonant in the simulated ring (Appendix \ref{sec:forcing}). A
+satellite whose orbit is inclined by $i_s$ to the ring plane accelerates a particle vertically by
+\begin{equation}
+    \label{eqn:vres_force}
+    A_z = -A_V\sin m(\theta - \Omega_pt),
+\end{equation}
+an $m$-armed pattern that rotates with angular velocity $\Omega_p = \Omega_{a_s} + \nu_{a_s}/m$, where
+\begin{equation}
+    \label{eqn:vres_AV}
+    A_V = \frac{GM_si_s}{2a_s^2}b_{3/2}^{(m)}(\beta)
+\end{equation}
+is evaluated at the vertical resonance, $\beta = r_V/a_s$ (Section \ref{sec:waves_theory}), and
+\begin{equation}
+    \label{eqn:laplace_b}
+    b_{3/2}^{(m)}(\beta) = \frac{2}{\pi}\int_0^\pi\frac{\cos m\phi\,d\phi}{(1 + \beta^2 - 2\beta\cos\phi)^{3/2}}
+\end{equation}
+is a Laplace coefficient (Eqn.\ (A21) of \citealt{S84}). A satellite in the ring plane instead pulls a particle by
+$-\nabla\Phi_m$, where
+\begin{equation}
+    \label{eqn:lres_phi}
+    \Phi_m = -\frac{GM_s}{a_s}b_{1/2}^{(m)}(\beta)\cos m(\theta - \Omega_pt),
+\end{equation}
+with $\beta = r/a_s$, $b_{1/2}^{(m)}$ the Laplace coefficient of Eqn.\ (\ref{eqn:laplace_b}) with its exponent $3/2$
+replaced by $1/2$, and $\Omega_p = \Omega_{a_s}$. Here $b_{1/2}^{(m)}$ is replaced by its tangent line at the inner
+Lindblad resonance, $\beta = r_L/a_s$ (Appendix \ref{sec:forcing_inplane}).
+
 \subsection{Advancing the particles}
 \label{sec:integrator}
 
 \code{Epi\_int\_3d} advances the particles with the second-order symplectic kick-drift-kick scheme of
 \code{epi\_int\_lite}, which is that of the MERCURY N-body integrator \citep{C99}; see Section 2.2 of
 \cite{H25}. Each timestep $\Delta t$ starts with a kick that changes each particle's velocity by the
-ring's accelerations, plus any satellite's (Section \ref{sec:waves}), applied over $\Delta t/2$. Then a
+ring's accelerations, plus any satellite's (Section \ref{sec:satellite}), applied over $\Delta t/2$. Then a
 drift advances the particle along its unperturbed orbit for $\Delta t$, and a second half kick ends the
 timestep. The drift converts coordinates to elements (Section \ref{sec:coords2elem}), advances
 $M \rightarrow M + \kappa_a\Delta t$ and $\Omega \rightarrow \Omega + (\Omega_a - \nu_a)\Delta t$, and
@@ -387,12 +419,31 @@ particles' coordinates account for the planet's motion about the system's center
 The following will use \code{epi\_int\_3d} to simulate the spiral bending waves that a satellite launches at its
 vertical resonances in a planetary ring, which exercises the code's new vertical capability, and compare
 them with linear wave theory to test the code. These waves test the vertical motion of
-Section \ref{sec:vertical} and the vertical ring gravity of Section \ref{sec:ring_gravity}. Appendix
-\ref{sec:density} makes the same tests of the code's in-plane motion with the spiral density waves that a satellite
-launches at its Lindblad resonances: in a self-gravitating ring, in a viscous ring, which tests the viscosity of
-Section \ref{sec:viscosity}, and in a non-gravitating, pressure-supported ring, which tests the pressure of
-Section \ref{sec:pressure}. Each test's notebook, which makes the comparisons shown here, is
-in the code's repository; the simulations themselves are not.
+Section \ref{sec:vertical} and the vertical ring gravity of Section \ref{sec:ring_gravity}. The other tests are in
+the appendices, and Table \ref{tab:tests} lists them all. Rings of massless particles test the satellite's forcing of
+Section \ref{sec:satellite} (Appendix \ref{sec:forcing}), and the spiral density waves that a satellite launches at its
+Lindblad resonances test the code's in-plane motion (Appendix \ref{sec:density}): in a self-gravitating ring, in a
+viscous ring, which tests the viscosity of Section \ref{sec:viscosity}, and in a non-gravitating, pressure-supported
+ring, which tests the pressure of Section \ref{sec:pressure}. Each test's notebook, which makes the comparisons shown
+here, is in the code's repository; the simulations themselves are not.
+
+\begin{table}[ht]
+\centering
+\caption{The tests of \code{epi\_int\_3d}}
+\label{tab:tests}
+\begin{tabular}{llll}
+\hline
+Ring & Resonance & Sec. & Tests \\
+\hline
+massless & vertical & \ref{sec:waves_massless} & forcing \\
+massless & Lindblad & \ref{sec:density_massless} & forcing \\
+self-gravitating & vertical & \ref{sec:waves_ring} & ring gravity \\
+self-gravitating & Lindblad & \ref{sec:density_ring} & ring gravity \\
+viscous & Lindblad & \ref{sec:density_viscous} & viscosity \\
+pressure-supported & Lindblad & \ref{sec:pressure_ring} & pressure \\
+\hline
+\end{tabular}
+\end{table}
 
 
 %equations B1-B12 of notes/sympy/bending_wave.py; notes/phase2c/bending_wave_theory.md
@@ -431,48 +482,8 @@ $\theta$ decreases with $r$, and the wave is called ``trailing'' \citep{S84}.
 \subsection{Forced spiral bending waves}
 \label{sec:waves_theory}
 
-A satellite of mass $M_s$ whose circular orbit of radius $a_s$ is inclined by $i_s$ to the ring plane
-launches spiral bending waves at its vertical resonances \citep{SCL83, S84}. To first order in $i_s$ and $z$, the
-satellite accelerates a ring particle at radius $r$ and longitude $\theta$ vertically by
-\begin{equation}
-    \label{eqn:vres_full}
-    A_z = -\frac{GM_s(z - z_s)}{\Delta_s^3}
-\end{equation}
-where $z_s = a_si_s\sin(\theta_s - \Omega_s)$ is the satellite's height above the ring plane, its longitude
-$\theta_s = \Omega_{a_s}t$ and longitude of ascending node $\Omega_s = (\Omega_{a_s} - \nu_{a_s})t$ advance at
-constant rates from zero at time $t = 0$, and $\Delta_s$ is the particle's distance from the satellite, where
-$\Delta_s^2 = r^2 + a_s^2 - 2ra_s\cos(\theta - \theta_s)$ omits $(z - z_s)^2$, which is of second order.
-The ring's vertical excursions are much smaller than the satellite's, $|z| \ll a_si_s$, so
-$A_z \simeq GM_sz_s/\Delta_s^3$, where $z_s = a_si_s\sin\nu_{a_s}t$. Expanding $1/\Delta_s^3$ as a cosine series in
-$\theta - \theta_s$, whose $m$th coefficient is $b_{3/2}^{(m)}(\beta)/a_s^3$, and combining each term with
-$\sin\nu_{a_s}t$ gives
-\begin{equation}
-    \label{eqn:vres_series}
-    A_z = -\sum_{m=-\infty}^\infty A_m\sin[m\theta - (m\Omega_{a_s} + \nu_{a_s})t]
-\end{equation}
-where
-\begin{equation}
-    \label{eqn:vres_AV}
-    A_m = \frac{GM_si_s}{2a_s^2}b_{3/2}^{(m)}(\beta)
-\end{equation}
-in which
-\begin{equation}
-    \label{eqn:laplace_b}
-    b_{3/2}^{(m)}(\beta) = \frac{2}{\pi}\int_0^\pi\frac{\cos m\phi\,d\phi}{(1 + \beta^2 - 2\beta\cos\phi)^{3/2}}
-\end{equation}
-is a Laplace coefficient of $\beta = r/a_s$ (Eqn.\ (A21) of \citealt{S84}). Each
-term with $|m| \ge 2$ is an $|m|$-armed pattern that rotates with angular velocity
-$\Omega_p = \Omega_{a_s} + \nu_{a_s}/m$ and launches a spiral bending wave at its one vertical resonance, which
-lies interior to the satellite's orbit when $m > 0$ and exterior when $m < 0$, and these resonances are well
-separated across the ring \citep{S84}. The $m = -1$ term drives a secular resonance where the ring's nodes
-regress at the satellite's rate, which is not considered here, and the $m = 0$ and $m = 1$ terms have no resonance. The simulations here follow particles near a single $m$th resonance, so
-\code{Epi\_int\_3d} keeps only the resonant term of the satellite's forcing, with its amplitude held at its value at
-the resonance,
-\begin{equation}
-    \label{eqn:vres_force}
-    A_z = -A_V\sin m(\theta - \Omega_pt),
-\end{equation}
-where $A_V$ is $A_m$ evaluated at $\beta = r_V/a_s$. A particle feels the forcing at the Doppler-shifted forcing
+The satellite of Section \ref{sec:satellite} launches spiral bending waves at its vertical resonances
+\citep{SCL83, S84}. A particle feels its forcing, Eqn.\ (\ref{eqn:vres_force}), at the Doppler-shifted forcing
 frequency $\omega_m$ of Section \ref{sec:waves_free}, and the inner vertical resonance lies where $\omega_m = \nu_a$, at the
 radius $r_V \simeq a_s[(m - 1)/(m + 1)]^{2/3}$ when $J_2$ is small, where $D$ of
 Eqn.\ (\ref{eqn:bw_disp}) vanishes.
@@ -528,50 +539,19 @@ $\sigma^{-1/2}$.
 
 Equations (\ref{eqn:vres_ode})--(\ref{eqn:vres_lambda}) offer a few opportunities to test
 \code{epi\_int\_3d}'s vertical motion. The forced oscillation alone is tested by a ring of massless
-particles (Section \ref{sec:waves_massless}), which checks the forcing $A_V$, the resonance's location
-$r_V$ and ${\cal D}$, which together also set the wave's amplitude. The wave is tested by a
-self-gravitating ring (Section \ref{sec:waves_ring}). A third test may include the ring's viscosity,
+particles (Appendix \ref{sec:waves_massless}), whose inclinations agree with $h_{\rm forced}$ to within
+\vresAgreePercent\%, which confirms the forcing $A_V$, the resonance's location $r_V$ and ${\cal D}$, which together
+also set the wave's amplitude. The wave is tested by a self-gravitating ring (Section \ref{sec:waves_ring}). A third test may include the ring's viscosity,
 which damps the wave \citep[Eqns.\ (97)--(98) of][]{S84}.
-
-\subsection{Massless particles at a vertical resonance}
-\label{sec:waves_massless}
-
-A ring of massless particles has no wave, only the forced oscillation $h_{\rm forced}$ of Eqn.\ (\ref{eqn:vres_sol}),
-which, expressed as an inclination $|h_{\rm forced}|/r_V$, is
-\begin{equation}
-    \label{eqn:vres_inc}
-    i_f = \frac{M_s}{M_p}\frac{\beta^2b_{3/2}^{(m)}(\beta)}{6(m - 1)|x|}\,i_s
-\end{equation}
-when the planet's oblateness is negligible, with $\beta = r_V/a_s$. The simulation uses $J_2 = \vresJtwo$ and $R_p = \vresRp$, in
-natural units where $G = M_p = 1$. Its ring is \vresNstreamlines\ streamlines of \vresNparticles\ particles each, spanning
-$1 \le r \le \vresRmax$, and an $m = \vresM$ satellite with $i_s = \vresIs$ at $a_s = \vresAs$ puts $r_V = \vresRV$
-mid-ring, midway between two streamlines. The satellite's mass grows as $M_s = \vresMs(1 - e^{-t/\tau})$ with $\tau = \vresTau$, or about
-$\vresTauOrbits$ orbits, slowly enough that the particles' motion is mostly forced rather than free, except right
-beside $r_V$, where the forcing is so nearly resonant that $\tau$ is not long compared with the beat period
-$2\pi/|\nu_a - \omega_m|$. Figure \ref{fig:vres} shows that the particles' inclinations,
-averaged over the last $\vresAvgOrbits$ of the simulation's $\vresOrbits$ orbits, are in excellent agreement with
-Eqn.\ (\ref{eqn:vres_inc}), to within \vresAgreePercent\%. The differences are of order $x$, both because
-Eqn.\ (\ref{eqn:vres_inc}) neglects terms of that order and because the inclination of Eqn.\ (\ref{eqn:i_node_a})
-divides $v_z$ by $\nu_a$, while the forced motion oscillates at $\omega_m$.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=\columnwidth]{figures/vertical_resonance.pdf}
-\caption{Massless particles near a satellite's $m = \vresM$ inner vertical resonance, in the simulation of
-Section \ref{sec:waves_massless}, with each streamline's semimajor axis and inclination averaged over its particles and
-the last $\vresAvgOrbits$ orbits: the inclinations $i$ (dots), in radians, plotted vs.\ fractional distance from
-resonance $x$, and the forced inclination $i_f$ of Eqn.\ (\ref{eqn:vres_inc}) (curve).}
-\label{fig:vres}
-\end{figure}
 
 \subsection{A self-gravitating ring at a vertical resonance}
 \label{sec:waves_ring}
 
 %numbers from tests/bending_waves by tools/paper_numbers.py; figure by figures/bending_wave.py
-The same kind of satellite also launches a spiral bending wave in a ring that has mass. This ring is
+The simulation uses $J_2 = \bwJtwo$ and $R_p = \bwRp$, in natural units where $G = M_p = 1$. Its ring is
 \bwNstreamlines\ streamlines of \bwNparticles\ particles each, spanning $1 \le r \le \bwRmax$, whose total
 mass $\bwRingMass$ gives it the uniform surface density $\sigma = \bwSigma$. It has no viscosity or
-pressure, and $J_2$ and $R_p$ are as in Section \ref{sec:waves_massless}. An $m = \bwM$ satellite of mass
+pressure. An $m = \bwM$ satellite of mass
 $M_s = \bwMs$ and inclination $i_s = \bwIs$ at $a_s = \bwAs$ puts the resonance at $r_V = \bwRV$,
 \bwAcrossPercent\% of the way across the ring, and the satellite is at full mass from $t = 0$. These
 parameters do not correspond to any real ring and satellite. Rather, they were chosen so that the wave is
@@ -873,6 +853,106 @@ less when the shape rotates, here by half as much, as for an $m = 2$ pattern.}
 \end{figure}
 
 
+\section{Satellite forcing}
+\label{sec:forcing}
+\setcounter{equation}{0}
+
+This appendix derives the satellite forcing of Section \ref{sec:satellite}, and tests it with rings of massless
+particles, which respond to it without launching waves.
+
+\subsection{The vertical forcing}
+\label{sec:forcing_vertical}
+
+%equations B1-B4 of notes/sympy/bending_wave.py
+A satellite of mass $M_s$ whose circular orbit of radius $a_s$ is inclined by $i_s$ to the ring plane
+launches spiral bending waves at its vertical resonances \citep{SCL83, S84}. To first order in $i_s$ and $z$, the
+satellite accelerates a ring particle at radius $r$ and longitude $\theta$ vertically by
+\begin{equation}
+    \label{eqn:vres_full}
+    A_z = -\frac{GM_s(z - z_s)}{\Delta_s^3}
+\end{equation}
+where $z_s = a_si_s\sin(\theta_s - \Omega_s)$ is the satellite's height above the ring plane, its longitude
+$\theta_s = \Omega_{a_s}t$ and longitude of ascending node $\Omega_s = (\Omega_{a_s} - \nu_{a_s})t$ advance at
+constant rates from zero at time $t = 0$, and $\Delta_s$ is the particle's distance from the satellite, where
+$\Delta_s^2 = r^2 + a_s^2 - 2ra_s\cos(\theta - \theta_s)$ omits $(z - z_s)^2$, which is of second order.
+The ring's vertical excursions are much smaller than the satellite's, $|z| \ll a_si_s$, so
+$A_z \simeq GM_sz_s/\Delta_s^3$, where $z_s = a_si_s\sin\nu_{a_s}t$. Expanding $1/\Delta_s^3$ as a cosine series in
+$\theta - \theta_s$, whose $m$th coefficient is $b_{3/2}^{(m)}(\beta)/a_s^3$, and combining each term with
+$\sin\nu_{a_s}t$ gives
+\begin{equation}
+    \label{eqn:vres_series}
+    A_z = -\sum_{m=-\infty}^\infty A_m\sin[m\theta - (m\Omega_{a_s} + \nu_{a_s})t]
+\end{equation}
+where $A_m$ is Eqn.\ (\ref{eqn:vres_AV}) evaluated at $\beta = r/a_s$ rather than at the resonance. Each
+term with $|m| \ge 2$ is an $|m|$-armed pattern that rotates with angular velocity
+$\Omega_p = \Omega_{a_s} + \nu_{a_s}/m$ and launches a spiral bending wave at its one vertical resonance, which
+lies interior to the satellite's orbit when $m > 0$ and exterior when $m < 0$, and these resonances are well
+separated across the ring \citep{S84}. The $m = -1$ term drives a secular resonance where the ring's nodes
+regress at the satellite's rate, which is not considered here, and the $m = 0$ and $m = 1$ terms have no resonance. The simulations here follow particles near a single $m$th resonance, so
+\code{Epi\_int\_3d} keeps only the resonant term of the satellite's forcing, with its amplitude held at its value at
+the resonance, which is Eqn.\ (\ref{eqn:vres_force}).
+
+\subsection{The in-plane forcing}
+\label{sec:forcing_inplane}
+
+%equations L1-L2 of notes/sympy/density_wave.py
+A satellite in the ring plane has the potential $-GM_s/\Delta_s$, whose cosine series in $\theta - \theta_s$ has
+the $m$th term of Eqn.\ (\ref{eqn:lres_phi}), an $m$-armed pattern that rotates with the satellite \citep{GT79b}, and
+\code{epi\_int\_3d} again keeps only the term that is resonant in the simulated ring. But where the vertical forcing
+holds $A_V$ at its value at resonance, the in-plane forcing replaces $b_{1/2}^{(m)}$ by its tangent line at
+$\beta = r_L/a_s$, since the wave's forcing, Eqn.\ (\ref{eqn:lres_psi}) of Appendix \ref{sec:density_theory},
+depends on both $b_{1/2}^{(m)}$ and its slope there.
+
+\subsection{Massless particles at a vertical resonance}
+\label{sec:waves_massless}
+
+A ring of massless particles has no wave, only the forced oscillation $h_{\rm forced}$ of Eqn.\ (\ref{eqn:vres_sol})
+(Section \ref{sec:waves_theory}),
+which, expressed as an inclination $|h_{\rm forced}|/r_V$, is
+\begin{equation}
+    \label{eqn:vres_inc}
+    i_f = \frac{M_s}{M_p}\frac{\beta^2b_{3/2}^{(m)}(\beta)}{6(m - 1)|x|}\,i_s
+\end{equation}
+when the planet's oblateness is negligible, with $\beta = r_V/a_s$. The simulation uses $J_2 = \vresJtwo$ and $R_p = \vresRp$, in
+natural units where $G = M_p = 1$. Its ring is \vresNstreamlines\ streamlines of \vresNparticles\ particles each, spanning
+$1 \le r \le \vresRmax$, and an $m = \vresM$ satellite with $i_s = \vresIs$ at $a_s = \vresAs$ puts $r_V = \vresRV$
+mid-ring, midway between two streamlines. The satellite's mass grows as $M_s = \vresMs(1 - e^{-t/\tau})$ with $\tau = \vresTau$, or about
+$\vresTauOrbits$ orbits, slowly enough that the particles' motion is mostly forced rather than free, except right
+beside $r_V$, where the forcing is so nearly resonant that $\tau$ is not long compared with the beat period
+$2\pi/|\nu_a - \omega_m|$. Figure \ref{fig:vres} shows that the particles' inclinations,
+averaged over the last $\vresAvgOrbits$ of the simulation's $\vresOrbits$ orbits, are in excellent agreement with
+Eqn.\ (\ref{eqn:vres_inc}), to within \vresAgreePercent\%. The differences are of order $x$, both because
+Eqn.\ (\ref{eqn:vres_inc}) neglects terms of that order and because the inclination of Eqn.\ (\ref{eqn:i_node_a})
+divides $v_z$ by $\nu_a$, while the forced motion oscillates at $\omega_m$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/vertical_resonance.pdf}
+\caption{Massless particles near a satellite's $m = \vresM$ inner vertical resonance, in the simulation of
+Appendix \ref{sec:waves_massless}, with each streamline's semimajor axis and inclination averaged over its particles and
+the last $\vresAvgOrbits$ orbits: the inclinations $i$ (dots), in radians, plotted vs.\ fractional distance from
+resonance $x$, and the forced inclination $i_f$ of Eqn.\ (\ref{eqn:vres_inc}) (curve).}
+\label{fig:vres}
+\end{figure}
+
+\subsection{Massless particles at a Lindblad resonance}
+\label{sec:density_massless}
+
+%numbers from tests/lindblad_resonance by tools/paper_numbers.py; no figure (lindblad_resonance.ipynb test 9)
+A massless ring has only the forced response $\xi_{\rm forced} = L_L/x$ of Appendix \ref{sec:density_theory}, an
+eccentricity
+\begin{equation}
+    \label{eqn:lres_ecc}
+    e_f = \frac{M_s}{M_p}\frac{\beta\left|\beta\,db_{1/2}^{(m)}/d\beta + 2mb_{1/2}^{(m)}\right|}{3(m - 1)|x|}
+\end{equation}
+when the planet's oblateness is negligible, with $\beta = r_L/a_s$. The simulation is that of
+Appendix \ref{sec:waves_massless} with the inclined satellite replaced by an $m = \lresM$ satellite in the ring plane, of
+mass $M_s = \lresMs(1 - e^{-t/\tau})$ at $a_s = \lresAs$, which puts $r_L = \lresRL$ mid-ring. The streamlines'
+eccentricities, averaged over the last $\lresAvgOrbits$ of the run's $\lresOrbits$ orbits, agree with
+Eqn.\ (\ref{eqn:lres_ecc}) to within \lresAgreePercent\%, and they peak at the two streamlines nearest $r_L$,
+at $|x| \le \lresXnear$, between which $D$ of Eqn.\ (\ref{eqn:dw_disp}) changes sign.
+
+
 \section{The massless limit of the bending wave}
 \label{sec:massless_limit}
 \setcounter{equation}{0}
@@ -912,7 +992,7 @@ away at the speed $|c_g| = \pi G\sigma/\nu_a$, which also is proportional to $\s
 angular momentum per unit area, which is proportional to $\sigma|Z_w|^2$, does not depend on $\sigma$. At any finite time $t$, though, the wave
 has reached only $x \simeq -|c_g|t/r_V$, which tends to zero with $\sigma$, so the inner side too has only
 the forced oscillation $h_{\rm forced}$ as $\sigma \rightarrow 0$. The massless ring of
-Section \ref{sec:waves_massless} is this limit.
+Appendix \ref{sec:waves_massless} is this limit.
 
 \section{Spiral density waves}
 \label{sec:density}
@@ -947,18 +1027,9 @@ wave is trailing, as the bending wave is, but it travels outward, away from the 
 \subsection{Forced spiral density waves}
 \label{sec:density_theory}
 
-The $m$th Fourier term of the satellite's potential is
-\begin{equation}
-    \label{eqn:lres_phi}
-    \Phi_m = -\frac{GM_s}{a_s}b_{1/2}^{(m)}(\beta)\cos m(\theta - \Omega_pt),
-\end{equation}
-where $\beta = r/a_s$, $b_{1/2}^{(m)}$ is the Laplace coefficient of Eqn.\ (\ref{eqn:laplace_b}) with its exponent
-$3/2$ replaced by $1/2$, and $\Omega_p = \Omega_{a_s}$. Its inner
-Lindblad resonance lies where $\omega_m = \kappa_a$, at $r_L \simeq a_s[(m - 1)/m]^{2/3}$ when $J_2$ is small.
-As in Section \ref{sec:waves_theory}, \code{epi\_int\_3d} keeps only this term, and it pulls each particle with
-$-\nabla\Phi_m$. But where the bending-wave forcing holds $A_V$ at its value at resonance, here $b_{1/2}^{(m)}$ is
-replaced by its tangent line at $\beta = r_L/a_s$, since the forcing, Eqn.\ (\ref{eqn:lres_psi}) below, depends on
-both $b_{1/2}^{(m)}$ and its slope there. Near $r_L$, $D \simeq {\cal D}x$
+The satellite of Section \ref{sec:satellite}, in the ring plane, launches spiral density waves at its inner Lindblad
+resonances, where $\omega_m = \kappa_a$, at $r_L \simeq a_s[(m - 1)/m]^{2/3}$ when $J_2$ is small. Near $r_L$,
+$D \simeq {\cal D}x$
 where now $x = (r - r_L)/r_L$ and ${\cal D} = r\,dD/dr$ at $r_L$, which is again $3(m - 1)\Omega_a^2$ when oblateness
 is negligible. With $k$ again $-i\,d/dr$, Eqn.\ (\ref{eqn:dw_disp}) becomes the left side of Eqn.\ (44) of \cite{S84},
 \begin{equation}
@@ -986,24 +1057,8 @@ $A_V$ replaced by $|\Psi|/r_L$, and whose wavelength is Eqn.\ (\ref{eqn:vres_lam
     \label{eqn:lres_torque}
     T_L = -\frac{\pi^2m\sigma\Psi^2}{\cal D}
 \end{equation}
-on the ring, which is the counterpart of Eqn.\ (\ref{eqn:vres_torque}) and is negative too. These again offer tests with massless
-particles and with a self-gravitating ring.
-
-\subsection{Massless particles at a Lindblad resonance}
-\label{sec:density_massless}
-
-%numbers from tests/lindblad_resonance by tools/paper_numbers.py; no figure (lindblad_resonance.ipynb test 9)
-A massless ring has only the forced response $\xi_{\rm forced} = L_L/x$, an eccentricity
-\begin{equation}
-    \label{eqn:lres_ecc}
-    e_f = \frac{M_s}{M_p}\frac{\beta\left|\beta\,db_{1/2}^{(m)}/d\beta + 2mb_{1/2}^{(m)}\right|}{3(m - 1)|x|}
-\end{equation}
-when the planet's oblateness is negligible, with $\beta = r_L/a_s$. The simulation is that of
-Section \ref{sec:waves_massless} with the inclined satellite replaced by an $m = \lresM$ satellite in the ring plane, of
-mass $M_s = \lresMs(1 - e^{-t/\tau})$ at $a_s = \lresAs$, which puts $r_L = \lresRL$ mid-ring. The streamlines'
-eccentricities, averaged over the last $\lresAvgOrbits$ of the run's $\lresOrbits$ orbits, agree with
-Eqn.\ (\ref{eqn:lres_ecc}) to within \lresAgreePercent\%, and they peak at the two streamlines nearest $r_L$,
-at $|x| \le \lresXnear$, between which $D$ of Eqn.\ (\ref{eqn:dw_disp}) changes sign.
+on the ring, which is the counterpart of Eqn.\ (\ref{eqn:vres_torque}) and is negative too. A massless ring tests the forced response alone
+(Appendix \ref{sec:density_massless}), and a self-gravitating ring the wave.
 
 \subsection{A self-gravitating ring at a Lindblad resonance}
 \label{sec:density_ring}

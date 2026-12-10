@@ -98,7 +98,7 @@ def sawtooth(o, k=-1):
     return largest
 
 
-#the massless ring at a vertical resonance, Section 4.3 and Fig. vres
+#the massless ring at a vertical resonance, Appendix B.3 and Fig. vres
 def vertical_resonance_numbers():
     test_folder = os.path.join(repo_folder, 'tests', 'vertical_resonance')
     p, o = load3d(test_folder)
@@ -161,7 +161,7 @@ def bending_wave_comparisons(p, o):
     return sat, x, h, comparisons
 
 
-#the self-gravitating ring's bending wave, Section 4.4 and Fig. bwave
+#the self-gravitating ring's bending wave, Section 4.3 and Fig. bwave
 def bending_waves_numbers():
     test_folder = os.path.join(repo_folder, 'tests', 'bending_waves')
     p, o = load3d(test_folder)
@@ -172,6 +172,8 @@ def bending_waves_numbers():
     orbits = o['times']/(2.0*np.pi)
     numbers = []
     #the run's inputs
+    numbers += [('bwJtwo', latex_number(p['J2'], 1), 'inputs.py J2')]
+    numbers += [('bwRp', latex_number(p['Rp'], 1), 'inputs.py Rp')]
     numbers += [('bwNstreamlines', str(p['number_of_streamlines']), 'inputs.py number_of_streamlines')]
     numbers += [('bwNparticles', str(p['particles_per_streamline']), 'inputs.py particles_per_streamline')]
     numbers += [('bwRmax', latex_number(1.0 + p['radial_width'], 3), 'inputs.py 1 + radial_width')]
@@ -240,7 +242,7 @@ def bending_waves_numbers():
     return numbers
 
 
-#the massless ring at a Lindblad resonance, Appendix C.3 (no figure: tests/lindblad_resonance/lindblad_resonance.ipynb test 9)
+#the massless ring at a Lindblad resonance, Appendix B.4 (no figure: tests/lindblad_resonance/lindblad_resonance.ipynb test 9)
 def lindblad_resonance_numbers():
     test_folder = os.path.join(repo_folder, 'tests', 'lindblad_resonance')
     p, o = dw.load3d(test_folder)
@@ -273,7 +275,7 @@ def lindblad_resonance_numbers():
     return numbers
 
 
-#the self-gravitating ring's density wave, Appendix C.4 and Figs. dwave, dwtorque
+#the self-gravitating ring's density wave, Appendix D.3 and Figs. dwave, dwtorque
 def density_waves_numbers():
     test_folder = os.path.join(repo_folder, 'tests', 'density_waves')
     p, o = dw.load3d(test_folder)
@@ -335,7 +337,7 @@ def density_waves_numbers():
     return numbers
 
 
-#the viscous runs of tests/density_waves, Appendix C.5 and Fig. viscdamp: measured and theoretical damping lengths
+#the viscous runs of tests/density_waves, Appendix D.4 and Fig. viscdamp: measured and theoretical damping lengths
 def viscous_damping_numbers(test_folder):
     numbers = []
     names = {'A': 'A', 'C': 'C', 'D': 'D'}
@@ -439,7 +441,7 @@ def overstability_numbers():
     return numbers
 
 
-#tests/pressure_waves, Appendix C.7 and Fig. pwave: a non-gravitating, pressure-supported ring at a Lindblad resonance
+#tests/pressure_waves, Appendix D.6 and Fig. pwave: a non-gravitating, pressure-supported ring at a Lindblad resonance
 def pressure_waves_numbers():
     import pressure_analysis as pa
     from helper_fns import Omega, Kappa
