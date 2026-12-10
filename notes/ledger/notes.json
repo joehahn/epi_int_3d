@@ -1,5 +1,5 @@
 {
- "exported": "2026-12-10T06:12:43Z",
+ "exported": "2026-12-10T06:29:44Z",
  "entries": [
   {
    "card": "s2-1",
@@ -335,6 +335,22 @@
    "note": "fixes: {\"9af5bec8\": \"use\", \"e1f65350\": \"use\"}",
    "reply": "Both reviews (GPT, Gemini) marked Use: their reorganization was done on 2026-12-09 (Section 4 the linear bending wave only; in-plane tests in Appendix D; massless tests in Appendix B, described in Section 4's introduction). Their cautions for Section 5 (|kZ| ~ 1 versus large inclination; ruling out transients and artifacts) are now in PLAN.md for when Section 5 is written. Verdicts updated in reviews/2026-12-07-paper-verdicts.json.",
    "reply_at": "2026-12-10T06:12:43Z",
+   "status": "done"
+  },
+  {
+   "card": "s1~p1",
+   "note_at": "2026-12-10T06:26:12.504Z",
+   "note": "epi_int and its successor epi_int_lite N-body integrators\n\nconfined to the cenrtral planet's equatorial z=0 plane\n\nthen This paper describes epi_int_3d, a modest extension of epi_int_lite into the vertical |z|>0 direction,\n\nthen say that allows us to use epi_int_3d to simulation bending waves which are vertical corrugations of the ring plane that are launched at a satellite's vertical resonances\n",
+   "reply": "Now: \"The epi_int N-body integrator and its successor epi_int_lite (Hahn & Spitale 2013; Hahn et al. 2025) model a planetary ring as a set of gravitating streamlines whose particles are confined to the central planet's equatorial plane, z = 0. This paper describes epi_int_3d, a modest extension of epi_int_lite into the vertical, |z| > 0, direction. That allows epi_int_3d to simulate spiral bending waves, which are vertical corrugations of the ring plane that are launched at a satellite's vertical resonances (Shu et al. 1983; Shu 1984).\"",
+   "reply_at": "2026-12-10T06:29:44Z",
+   "status": "done"
+  },
+  {
+   "card": "s2-3~p1",
+   "note_at": "2026-12-10T03:19:29.424Z",
+   "note": "does the z equation of motion yield another conserved quantity, should it be derived here? and later used to test the code's numerical accuracy?",
+   "reply": "Deferred at your request (2026-12-10): the sentence that i is the conserved vertical energy, and tests/inclined in Section 4's list of tests, are on PLAN.md's to-do list.",
+   "reply_at": "2026-12-10T06:29:44Z",
    "status": "done"
   }
  ]

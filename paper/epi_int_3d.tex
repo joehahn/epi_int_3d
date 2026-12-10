@@ -54,12 +54,11 @@ nonlinear spiral bending waves in planetary rings.
 \label{sec:intro}
 
 %placeholder
-The \code{epi\_int} and \code{epi\_int\_lite} N-body integrators \citep{HS13, H25} model a planetary ring as
-a set of gravitating streamlines whose particles are confined to the ring plane. Spiral bending
-waves, which are launched at a satellite's vertical resonances \citep{SCL83, S84}, require the
-particles' vertical motions too. This paper describes \code{epi\_int\_3d}, a modest extension of
-\code{epi\_int\_lite} into the vertical (out-of-plane) direction, and uses it to simulate spiral
-bending waves.
+The \code{epi\_int} N-body integrator and its successor \code{epi\_int\_lite} \citep{HS13, H25} model a planetary
+ring as a set of gravitating streamlines whose particles are confined to the central planet's equatorial plane,
+$z = 0$. This paper describes \code{epi\_int\_3d}, a modest extension of \code{epi\_int\_lite} into the vertical,
+$|z| > 0$, direction. That allows \code{epi\_int\_3d} to simulate spiral bending waves, which are vertical
+corrugations of the ring plane that are launched at a satellite's vertical resonances \citep{SCL83, S84}.
 
 
 \section{Vertical epicyclic motion}
