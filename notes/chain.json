@@ -2006,9 +2006,27 @@
     "sympy:B7",
     "paper:eqn:vres_lambda",
     "paper:fig:wavenumber",
-    "sympy:B21"
+    "sympy:B21",
+    "claim:lattice_wavenumber"
    ],
-   "note": "k 5.5% above the continuum at 540 streamlines, converging toward it at 270, 540, 1080",
+   "note": "k 7.1% above the continuum at 800 streamlines, 13% and 4.3% at 400 and 1600; the lattice explanation is in Appendix E",
+   "notebook": [
+    "bending_waves#test6"
+   ]
+  },
+  {
+   "id": "claim:lattice_wavenumber",
+   "kind": "claim",
+   "anchor": "paper/epi_int_3d.tex@Since $X$ grows more slowly",
+   "needs": [
+    "numbers:bending_waves",
+    "numbers:density_waves",
+    "paper:eqn:zigzag_X",
+    "code:lattice_wavenumber",
+    "sympy:P9",
+    "paper:fig:wavenumber"
+   ],
+   "note": "Appendix E: lattice |D| = X(k Delta) gives most of the bending (4.8/11/2.3% vs 7.1/13/4.3%) and density (5.0% vs 3.4%) wavenumber excess; remainder likely finite width",
    "notebook": [
     "bending_waves#test6"
    ]
@@ -3018,7 +3036,8 @@
     "paper:fig:dwtorque",
     "paper:eqn:lres_xi",
     "paper:eqn:lres_torque",
-    "paper:fig:wavenumber"
+    "paper:fig:wavenumber",
+    "claim:lattice_wavenumber"
    ],
    "note": "amplitude, forced response, wavenumber (lattice), torque",
    "notebook": [
@@ -3128,7 +3147,7 @@
     "eq:L5",
     "eq:L7"
    ],
-   "note": "viscous damping of a density wave, nu \u221d sigma^beta, kappa != Omega; Shu at beta=-1, SCL16 at kappa=Omega"
+   "note": "viscous damping of a density wave, nu ∝ sigma^beta, kappa != Omega; Shu at beta=-1, SCL16 at kappa=Omega"
   },
   {
    "id": "sympy:O6",
@@ -3346,7 +3365,7 @@
     "eq:O3",
     "eq:O6"
    ],
-   "note": "growth rate of axisymmetric epicyclic waves, nu \u221d sigma^beta, kappa != Omega; shares O6's nu_eff"
+   "note": "growth rate of axisymmetric epicyclic waves, nu ∝ sigma^beta, kappa != Omega; shares O6's nu_eff"
   },
   {
    "id": "sympy:O7",

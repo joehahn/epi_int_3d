@@ -578,24 +578,11 @@ $dh_{\rm wave}/dr = ikh_{\rm wave}$ where the wave's amplitude varies slowly, an
 which is computed as the change in the phase of $h_{\rm wave}$ between neighboring streamlines divided by their
 separation. Over the same stretch it is \bwKcontPercent\%
 larger than the $|k| = 2\pi/\lambda_{\rm wave}$ of Eqn.\ (\ref{eqn:vres_lambda}) (the median), i.e., its wavelength is
-about that much shorter. The simulated ring is a lattice of streamlines rather than the continuous sheet that
-Eqn.\ (\ref{eqn:vres_lambda}) assumes. On a lattice of streamlines spaced $\Delta$ apart, the two streamlines at
-$\pm n\Delta$ from a crest pull it back by $4G\lambda(1 - \cos nk\Delta)Z/(n\Delta)^2$ (Eqn.\ (\ref{eqn:wire_Ag})
-with $|d_z| \ll |d_r|$), and summing over $n$ turns the self-gravity term $2\pi G\sigma|k|$ of
-Eqn.\ (\ref{eqn:bw_disp}) into
-%equation P7 of notes/sympy/ring_pressure.py
-\begin{eqnarray}
-    X(k\Delta) &=& \frac{4G\sigma}{\Delta}\sum_{n=1}^\infty\frac{1 - \cos nk\Delta}{n^2} \nonumber \\
-            &=& \frac{4G\sigma}{\Delta}\left(\frac{\pi|k|\Delta}{2} - \frac{k^2\Delta^2}{4}\right) \label{eqn:zigzag_X}
-\end{eqnarray}
-for $|k|\Delta \le \pi$, which tends to $2\pi G\sigma|k|$ as $k\Delta \rightarrow 0$. The lattice's dispersion
-relation, $|D| = X(k\Delta)$, gives a wavenumber \bwKlatticePercent\% larger than Eqn.\ (\ref{eqn:vres_lambda})
-there. Figure \ref{fig:wavenumber} also shows the ring
-simulated with \bwNstreamlinesCoarse\ and \bwNstreamlinesFine\ streamlines, whose wavenumbers are
-\bwKcontPercentCoarse\% and \bwKcontPercentFine\% larger than Eqn.\ (\ref{eqn:vres_lambda}), where the lattice gives
-\bwKlatticePercentCoarse\% and \bwKlatticePercentFine\%. So the streamlines' finite spacing accounts for most of the
-excess and for its decline as the spacing shrinks. The remainder, which changes little with the spacing, is likely
-due to the ring's finite width, since the ring lacks the pull of the streamlines that would lie beyond its edges.
+about that much shorter. Figure \ref{fig:wavenumber} also shows the ring simulated with \bwNstreamlinesCoarse\ and
+\bwNstreamlinesFine\ streamlines, whose wavenumbers are \bwKcontPercentCoarse\% and \bwKcontPercentFine\% larger than
+Eqn.\ (\ref{eqn:vres_lambda}). So the excess shrinks as the streamlines' spacing does, and
+Appendix \ref{sec:lattice} shows that most of it is due to that spacing, since Eqn.\ (\ref{eqn:vres_lambda}) is for a
+continuous sheet rather than a lattice of streamlines.
 
 The torque that the satellite would exert on the wave tests the wave's amplitude and phase together. The satellite's
 resonant potential $A_Vz\sin m(\theta - \Omega_pt)$ pulls vertically by Eqn.\ (\ref{eqn:vres_force}), and also
@@ -1064,9 +1051,8 @@ $2\epsilon^{1/2} < x < 0.01$, between the resonance zone and $x = 0.01$, the wav
 side the forced response departs from Eqn.\ (\ref{eqn:lres_xi}) by \dwForcedMedianPercent\% typically (the median).
 The wavenumber of $\xi - L_L/x$, computed as in Section \ref{sec:waves_ring}, is positive, so the wave trails, and it
 is \dwKcontPercent\% larger than Eqn.\ (\ref{eqn:dw_disp}) gives over that stretch (the median;
-Fig.\ \ref{fig:dwtorque}a). The lattice's own dispersion relation, $D = X(k\Delta)$, gives \dwKlatticePercent\% there, a
-little more than is measured, and the ring's finite width, which is not quantified here, may account for the
-difference. The satellite's torque on
+Fig.\ \ref{fig:dwtorque}a), an excess that is mostly due to the streamlines' finite spacing, as it is for the
+bending wave (Appendix \ref{sec:lattice}). The satellite's torque on
 the ring, $T = \sum\mu rA_\theta$ over its particles, settles onto $T_L$ as soon as the wave is launched
 (Fig.\ \ref{fig:dwtorque}b). Over the run's last half its mean is $\dwTorqueRatio\,T_L$, and it scatters by at most
 \dwTorqueScatter\% about $T_L$ because of the free oscillation started when the satellite was switched on.
@@ -1271,6 +1257,38 @@ and linear theory's, Eqn.\ (\ref{eqn:pw_xi}) (dashed). (b) The radial amplitude 
 of the time $\tau_{0.01}$ that the wave takes to propagate from $r_L$ to $x = -0.01$, and linear theory's (dashed).}
 \label{fig:pwave}
 \end{figure}
+
+\section{The wavenumber on a lattice of streamlines}
+\label{sec:lattice}
+\setcounter{equation}{0}
+
+%numbers from tests/bending_waves and tests/density_waves by tools/paper_numbers.py
+The simulated rings of Section \ref{sec:waves_ring} and Appendix \ref{sec:density_ring} are lattices of streamlines
+rather than the continuous sheet that Eqns.\ (\ref{eqn:vres_lambda}) and (\ref{eqn:dw_disp}) assume, and their waves'
+wavenumbers are a few percent larger than those equations give. On a lattice of streamlines spaced $\Delta$ apart,
+the two streamlines at $\pm n\Delta$ from a bending wave's crest pull it back by
+$4G\lambda(1 - \cos nk\Delta)Z/(n\Delta)^2$ (Eqn.\ (\ref{eqn:wire_Ag}) with $|d_z| \ll |d_r|$), and summing over $n$
+turns the self-gravity term $2\pi G\sigma|k|$ of Eqn.\ (\ref{eqn:bw_disp}) into
+%equation P7 of notes/sympy/ring_pressure.py
+\begin{eqnarray}
+    X(k\Delta) &=& \frac{4G\sigma}{\Delta}\sum_{n=1}^\infty\frac{1 - \cos nk\Delta}{n^2} \nonumber \\
+            &=& \frac{4G\sigma}{\Delta}\left(\frac{\pi|k|\Delta}{2} - \frac{k^2\Delta^2}{4}\right) \label{eqn:zigzag_X}
+\end{eqnarray}
+for $|k|\Delta \le \pi$, which tends to $2\pi G\sigma|k|$ as $k\Delta \rightarrow 0$. Since $X$ grows more slowly
+with $|k|$ than $2\pi G\sigma|k|$ does, the lattice needs a larger wavenumber to supply the same restoring force.
+Its dispersion relation, $|D| = X(k\Delta)$, gives a wavenumber \bwKlatticePercent\% larger than
+Eqn.\ (\ref{eqn:vres_lambda}) over $-0.01 < x < -2\epsilon^{1/2}$ in the ring of Section \ref{sec:waves_ring}, where
+the simulated wave's is \bwKcontPercent\% larger, and \bwKlatticePercentCoarse\% and \bwKlatticePercentFine\% in that
+ring simulated with \bwNstreamlinesCoarse\ and \bwNstreamlinesFine\ streamlines, where the simulated waves' are
+\bwKcontPercentCoarse\% and \bwKcontPercentFine\% larger. So the streamlines' finite spacing accounts for most of the
+excess and for its decline as the spacing shrinks. The remainder, which changes little with the spacing, is likely
+due to the ring's finite width, since the ring lacks the pull of the streamlines that would lie beyond its edges.
+
+The same sum gives the self-gravity term of the density wave's dispersion relation, Eqn.\ (\ref{eqn:dw_disp}), where
+self-gravity is destabilizing rather than restoring. There the lattice's dispersion relation, $D = X(k\Delta)$, gives
+a wavenumber \dwKlatticePercent\% larger than Eqn.\ (\ref{eqn:dw_disp}) over $2\epsilon^{1/2} < x < 0.01$, a little
+more than the \dwKcontPercent\% that is measured in Appendix \ref{sec:density_ring}, and the ring's finite width,
+which is not quantified here, may account for the difference.
 
 \clearpage
 \bibliography{epi_int_3d}{}

@@ -46,8 +46,9 @@
  },
  "claim:bw_wavenumber": {
   "date": "2026-12-09",
-  "hash": "5785974f7cf0",
+  "hash": "c56db312916e",
   "needs": {
+   "claim:lattice_wavenumber": "0f3a18ab093f",
    "numbers:bending_waves": "7380b9f24297",
    "paper:eqn:vres_lambda": "afc20a079dc2",
    "paper:fig:wavenumber": "55a293af2b48",
@@ -86,8 +87,9 @@
  },
  "claim:dw_agreement": {
   "date": "2026-12-09",
-  "hash": "0c7af019180e",
+  "hash": "fb78d01c8f6a",
   "needs": {
+   "claim:lattice_wavenumber": "0f3a18ab093f",
    "notebook:density_waves": "8a96fe7ca9c1",
    "numbers:density_waves": "2faabd3e8068",
    "paper:eqn:lres_torque": "fb0262495b6d",
@@ -199,6 +201,18 @@
   "hash": "97e01c49396d",
   "needs": {
    "code:ring_gravity_3d": "44db54ff9e8d"
+  }
+ },
+ "claim:lattice_wavenumber": {
+  "date": "2026-12-09",
+  "hash": "0f3a18ab093f",
+  "needs": {
+   "code:lattice_wavenumber": "2d5837a69f70",
+   "numbers:bending_waves": "7380b9f24297",
+   "numbers:density_waves": "2faabd3e8068",
+   "paper:eqn:zigzag_X": "a764ed4a4d63",
+   "paper:fig:wavenumber": "55a293af2b48",
+   "sympy:P9": "66cab31c37bf"
   }
  },
  "claim:linear_density": {
@@ -428,7 +442,7 @@
   "hash": "82b0af8dedc8",
   "needs": {
    "claim:bw_agreement": "b960c25aad72",
-   "claim:dw_agreement": "0c7af019180e",
+   "claim:dw_agreement": "fb78d01c8f6a",
    "claim:dw_viscous_convergence": "f0c3f20993af",
    "claim:lres_results": "3793930c1cee",
    "claim:massless_results": "b960c25aad72",

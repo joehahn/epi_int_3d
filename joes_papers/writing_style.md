@@ -284,3 +284,6 @@ a related rule, and a dropped rule's number is not reused. The same holds in eve
 - **P89.** The main text keeps only the paper's main test; checks of the code's other parts (e.g., massless particles
   at a resonance, which test only the satellite's forcing) go to appendices, the main text describes every test and where it
   is, in prose rather than a table, and the main text states in a sentence the result of any appendix test it relies on. (2026-12-09)
+- **P90.** A side analysis that explains a discrepancy in the main test (e.g., the streamline lattice's restoring force,
+  which accounts for most of the wavenumber excess) goes to its own appendix, shared by every test that uses it; the main
+  text gives the measured trend in a sentence or two and points there. (2026-12-09)
