@@ -8,7 +8,8 @@ epicyclic waves of `tests/overstability/` (diagnostics `tests/overstability_anal
 `tests/overstability/overstability.ipynb`), and describes the numerical sawtooth (m ~ N_t/2), an open problem.
 
 - Figures: `paper/figures/zigzag.py` (zigzag.pdf) and `paper/figures/overstability.py` (overstability.pdf).
-- Numbers: the `\os...` macros in `paper/numbers/overstability.tex`, still written by `tools/paper_numbers.py`.
+- The overstability is parked for a follow-up paper (2026-12-25): `overstability_followup.md` has its results and how to resume.
+- Numbers: the `\os...` macros were in `paper/numbers/overstability.tex`, now in git at `842ed3e`.
 - The paper keeps only the lattice self-gravity X(k Delta) (now stated in Appendix E, for its wavenumber comparison;
   the derivation is `notes/numerics/bending_restoring_force.md`) and a one-clause description of the sawtooth in Section 4.3.
 

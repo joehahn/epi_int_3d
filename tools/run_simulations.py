@@ -18,7 +18,8 @@ skipped unless --force is given.
 - VARIANTS: extra runs of a test with some inputs changed, each in its own output_<name>/ (and output_<name>.log):
   tests/bending_waves at 400 and 1600 streamlines, beside its 800, for the paper's wavenumber convergence (Fig. wavenumber);
   tests/density_waves at 400 and 1600 streamlines and with viscosity (runs A, C, D), for the viscous damping (Fig. viscdamp);
-  tests/overstability's seeded epicyclic waves, three wavenumbers for each viscosity mix (notes/numerics/resolution_limit.md).
+  tests/overstability's seeded epicyclic waves, three wavenumbers for each viscosity mix; parked for a
+  follow-up paper (notes/numerics/overstability_followup.md), so they run only when tests/overstability is named (DEFERRED).
 
 Run:  uv run python tools/run_simulations.py                     #all 30 test simulations
       uv run python tools/run_simulations.py tests/spreading       #one test
@@ -54,6 +55,9 @@ EPI_INT_3D_TESTS = ('nominal', 'inclined', 'self_confining', 'vertical_resonance
                     'density_waves', 'overstability', 'pressure_waves')    #epi_int_3d's own tests, under tests/
 
 
+DEFERRED = ('overstability',)    #tests run only when named on the command line
+
+
 def own_test(folder):
     """Is it one of epi_int_3d's own tests, rather than one ported from epi_int_lite? Those run with
     epi_int_3d's own ring gravity; so does any test that needs vertical motion."""
@@ -87,6 +91,8 @@ def main():
     parser.add_argument('--fast', action='store_true', help='use the faster driver, fast/epi_int_3d.py')
     args = parser.parse_args()
     folders = sorted({f.parent for p in args.paths for f in (REPO/p).resolve().rglob('inputs.py')})
+    named = [(REPO/p).resolve() for p in args.paths]
+    folders = [f for f in folders if f.name not in DEFERRED or f in named]
     runs = [(f, 'output', None) for f in folders]
     runs += [(f, out, mod) for f in folders for out, mod in VARIANTS.get(f.name, {}).items()]
     todo = [r for r in runs if args.force or not (r[0]/r[1]).is_dir()]

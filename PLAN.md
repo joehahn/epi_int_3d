@@ -606,15 +606,14 @@ comparison with Cassini data is out of scope for this version of the project.
   exact D(r): −0.12, −0.42, −0.99 rad at x = −0.0075, −0.0125, −0.0175) is only in notes, which T24 forbids leaning on.
   Keep it, drop it, or put the exact-D phase in the paper with a sympy check. Also open: the median phase drifts
   ±0.3 rad over 600–750 orbits; not the switch-on transient (50- and 200-orbit ramps kept it), cause unknown.
-- **To do, later: rerun the 23 overstability variant runs** (deferred 2026-12-07). Step 3 reran the other runs with the
-  nearest-particle stencil fix (issue 11), but stopped before `tests/overstability`'s variants, which now feed only
-  `notes/numerics/resolution_limit.md` (the paper's former Appendix B). Until then that notebook and the `\os...` numbers
-  reflect the pre-fix code. Rerun: `NUMBA_NUM_THREADS=5 uv run python tools/run_simulations.py tests/overstability --force -j 1`.
-- **To do, later: prune `explore/` outputs** once we are sure they are not needed (decided 2026-10-19).
-  `explore/` (~5 GB) and `.venv/` are excluded from Dropbox sync (`com.dropbox.ignored`). Candidates:
-  `ladder/`, `nominal/`, `taper/`, `pressure/` (~2.5 GB, the finished parameter search in
-  `notes/phase0b/nominal.md`) and `twist0_n333_*` (~1.9 GB, the 333-streamline crash study); their
-  launch scripts and notes stay, so any run can be regenerated.
+- **Deferred to a follow-up paper: the viscous overstability** (the author, 2026-12-25; this paper is on track to be too
+  long). Findings, open questions, what was kept and how to resume: `notes/numerics/overstability_followup.md`. The runs,
+  which predated the stencil fix (issue 11), were deleted; the follow-up reruns them.
+- **Done 2026-12-25: `explore/` outputs pruned** (asked 2026-10-19). The particle arrays (`*.npy`, ~4.4 GB) of the finished
+  studies `ladder/`, `nominal/`, `taper/`, `pressure/` and `twist0_n333_*` were deleted. Each run's `inputs.py`, log, monitor
+  file and plots stay (most are git-ignored, and `explore/` is excluded from Dropbox sync, so this Mac holds the only copy), so
+  any run can be regenerated. Also deleted: the superseded `output_prephase`, `output_pattern` and `output_before_issue12` of
+  the tests; `tests/bending_waves/output_prephase_narrow*` stays for the paused convergence test (9).
 - **Idea (user, 2026-10-19): a free-wave variant of the nominal ringlet**, possibly more interesting
   than the aligned eccentric one. Start the nominal ringlet circular
   with only its innermost streamline eccentric (e ~ 10⁻⁵) and let self-gravity carry the disturbance
