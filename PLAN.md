@@ -451,6 +451,8 @@ comparison with Cassini data is out of scope for this version of the project.
   Appendix B. Section 5's cautions (the reviews): runs reaching |kZ| ~ 1 while the inclinations stay small, which the
   first-order drift handles, quoting both numbers; and checks that any density-wave signal is coupling, not a
   start-up transient or a numerical artifact (two resolutions; a ring whose wave stays linear).
+- **From 2026-12-26 the paper, and the work for its Section 5, are kept local** (the author's decision) until the draft is
+  final; the last public draft is in commit 842ed3e. `CLAUDE.md` lists what is local.
 - **Compute: multicore VMs on Google Cloud.**
   - Software environment: the same `uv.lock` used on the Mac, installed on the VM with
     `uv sync --frozen` (optionally baked into a container image), so both run identical code.

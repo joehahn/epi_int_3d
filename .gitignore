@@ -59,3 +59,21 @@ notes/ledger/*.tmp.csv
 paper/*.aux
 paper/*.bbl
 paper/*.out
+
+# the paper from 26 December 2026 on: its text and PDF are kept local until the draft is final (its bibliography,
+# class files, and the figures and numbers of its published draft stay in git, since the notebooks and tools use them)
+paper/epi_int_3d.tex
+paper/epi_int_3d.pdf
+paper/old/
+paper/unused/
+
+# work in progress for the paper, kept local until then
+reviews/*-paper-*
+notes/phase5/
+notes/sympy/nonlinear_bending.py
+tests/nonlinear_analysis.py
+tests/nonlinear_waves/
+docs/nonlinear_waves/
+docs/notebooks/nonlinear_waves.html
+paper/figures/nonlinear*
+paper/numbers/nonlinear*

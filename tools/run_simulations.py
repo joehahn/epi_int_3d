@@ -54,6 +54,12 @@ VARIANTS = {'bending_waves': {k: v for k, v in RESOLUTION_RUNS.items() if k != '
 EPI_INT_3D_TESTS = ('nominal', 'inclined', 'self_confining', 'vertical_resonance', 'bending_waves', 'lindblad_resonance',
                     'density_waves', 'overstability', 'pressure_waves')    #epi_int_3d's own tests, under tests/
 
+#tests/nonlinear_waves is unpublished work, git-ignored, so it is absent from a public copy of the repo
+if (REPO/'tests'/'nonlinear_analysis.py').exists():
+    from nonlinear_analysis import NONLINEAR_RUNS
+    VARIANTS['nonlinear_waves'] = NONLINEAR_RUNS
+    EPI_INT_3D_TESTS += ('nonlinear_waves',)
+
 
 DEFERRED = ('overstability',)    #tests run only when named on the command line
 

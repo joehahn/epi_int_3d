@@ -22,7 +22,7 @@ decisions, ground rules) and `README.md`.
 - `benchmark/`: the Phase 0b benchmark (`benchmark.py`, `line_profile.py`, the benchmark ringlet's
   `inputs.py`), its results (`results/`) and the reference final states that faster code must
   match (`reference/`); scratch runs go in the git-ignored `runs/`.
-- `paper/`: the mock ApJ paper (AASTeX 7.0.2). `papers/`: reference PDFs by others (git-ignored).
+- `paper/`: the mock ApJ paper (AASTeX 7.0.2); its text and PDF are local, not in git (see Rules), with dated copies in `paper/old/`. `papers/`: reference PDFs by others (git-ignored).
   `joes_papers/`: the author's own papers (git-ignored except hahn25) and `writing_style.md`, the author's
   style for the paper, drawn from them.
 - `style/`: the author's style guides, drawn from his pre-AI work, with numbered rules: `code.md` (C),
@@ -33,7 +33,7 @@ decisions, ground rules) and `README.md`.
   versus Python 3 notebook outputs), `run_simulations.py` (runs the test simulations in parallel),
   `patches.py` (run-time changes to `source/`: the fixed crossing check, edge taper, edge-flux fix, seam fix, the Toomre fix),
   `review.py` (outside reviews through OpenRouter: `--derive`, `--code`, `--test`, `--paper`; raw replies and costs in `reviews/`), `tiebreak.py` (a model not involved rules on findings Claude disputed), `openrouter.py` (what those two share), `chain.py` (the dependency chain in `notes/chain.json`: marks what is downstream of a change as stale), `paper_numbers.py` (the paper's numbers, computed from the runs, as LaTeX macros in `paper/numbers/`), `ledger.py` (the paper ledger, https://claude.ai/artifact/KpgQvmghBVn7c4nTmFWxLZ: one card per section with its text, open issues and the author's notes; builds the cards with `ledger_cards.py`; Claude uploads them after each paper change and applies the notes as `notes/ledger/README.md` says), `make_bib.py` (the paper's bibliography), `lint_paper.py` (the paper's mechanical checks), `paper_diff.py`
-  (the paper's changes since a git revision, marked up, in the git-ignored `paper/diff/`), `export_notebooks.py` (the executed test notebooks as HTML in `docs/notebooks/`, which the ledger links to section by section).
+  (the paper's changes since a dated copy or old git revision, marked up, in the git-ignored `paper/diff/`; `--save` makes a copy), `export_notebooks.py` (the executed test notebooks as HTML in `docs/notebooks/`, which the ledger links to section by section).
 - `fast/`: the faster code (Phase 0b), bit-for-bit the reference's results. `epi_int_3d.py` is
   epi_int_3d's own driver, with vertical motion (the drift and 3D ring gravity: `notes/phase3/`); its ring gravity fixes epi_int_lite issues 7 and 9, its viscosity issues 6, 10 and 12, its pressure issues 13 and 4, and all three issue 11 (the stencil), by default (inputs `fix_lambda`, `nearpoint`, `shape_slope`, `fix_stencil`, and `vertical_gravity` for the 3D wire; `epi_int_lite_gravity = True` restores the reference's, which the regression tests and benchmark set), Numba kernels for ring gravity (`kernels.py`)
   and the bookkeeping (`bookkeeping.py`); `epi_int_fast.py` is the earlier step, the reference driver
@@ -90,7 +90,7 @@ decisions, ground rules) and `README.md`.
   `paper/jmh_bibliography.bib`, is the master copy: it stays local and is never committed. Add each
   new entry there, with a `% SciX check: done <date>, ADS bibcode ...` line above it. The paper's
   `paper/epi_int_3d.bib` is generated from it (`uv run python tools/make_bib.py`); rerun that when
-  citations change and commit it with the paper and its PDF.
+  citations change and commit it (it is public; the paper and its PDF are not).
 - A number the paper quotes from a simulation or its inputs is a macro written by `tools/paper_numbers.py`
   into `paper/numbers/<test>.tex`, never typed into the text; add new ones there, with their source.
 - Every plot and quoted number, in the paper and the notebooks, is computed by code that reads the simulation's
@@ -98,10 +98,17 @@ decisions, ground rules) and `README.md`.
   and is compared only with theory the paper itself presents, never with one derived only in `notes/` (T24); a quantity
   is computed from its definition (D = ν_a² − ω_m²), never inferred through a theoretical relation (T25). A paper figure
   is drawn by its script's `figure(p, o)`, which its notebook calls too, so the two are identical (T28). Test numbers are unique across the notebooks (T29).
+- The paper is local from 2026-12-26 until the author says it is final: never commit or push `paper/epi_int_3d.tex`, its PDF,
+  `paper/old/`, or anything about its Section 5 (the git-ignored files listed at the end of `.gitignore`), nor describe Section 5's
+  results in a public file, notebook, commit message or `docs/` page. Its plan, equations and chain nodes go in `notes/phase5/`
+  (`plan.md`, `equations.md`, `chain.json`), not in their public counterparts; so do ledger notes on it, not
+  `notes/ledger/notes.json`, and outside reviews of the paper stay out of git. A local pre-push hook checks for this;
+  don't bypass it.
+- Before each round of paper edits run `uv run python tools/paper_diff.py --save <label>`: git no longer keeps its versions.
 - Paper revisions. After each edit the author asks for: run `uv run python tools/lint_paper.py --compile`
   and fix what it finds; check the edit against `joes_papers/writing_style.md`; render the changed pages
   and look at them. Then report what changed and why, and any question where the request was ambiguous.
-  For larger revisions, give the author `uv run python tools/paper_diff.py <rev>` (it prints the changed
+  For larger revisions, give the author `uv run python tools/paper_diff.py` (it prints the changed
   pages) to review instead of the whole paper. When an edit request reflects a general preference, add
   it as a rule to the style guide's "From the author's edits to this paper" section.
 - Knock-on pass: after each change, run `uv run python tools/chain.py`. Clear what it lists: `--run` reruns

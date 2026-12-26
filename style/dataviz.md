@@ -70,7 +70,7 @@ uncertainty); where they differ, follow hahn25.
 - **V16. Only when the result needs one** (an evolving wave a static plot can't show); static plots
   otherwise, and ask before making one. Each frame lists the run's parameters, with `dt = <value>` just
   below Nr and Nt. Written as a GIF and as a `docs/` page with play and pause (GitHub Pages), and opened
-  in Firefox.
+  in Chrome.
 
 ## Claude's habits to avoid
 

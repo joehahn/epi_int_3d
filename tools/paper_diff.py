@@ -1,10 +1,14 @@
-"""The paper's changes since a git revision, marked up for review (latexdiff: deletions red, additions blue).
+"""The paper's changes since an earlier version, marked up for review (latexdiff: deletions red, additions blue).
 
-Writes paper/diff/epi_int_3d_diff.pdf (git-ignored) and prints the pages that carry changes, so the author
-reviews those pages rather than the whole paper. Needs latexdiff (brew install latexdiff) and tectonic.
+The paper is kept out of git from 26 December 2026, so its earlier versions are dated copies in paper/old/ (git-ignored).
+Save one before each round of edits. Writes paper/diff/epi_int_3d_diff.pdf (git-ignored) and prints the pages that carry
+changes, so the author reviews those pages rather than the whole paper. Needs latexdiff (brew install latexdiff) and tectonic.
 
-Run:  uv run python tools/paper_diff.py [revision]     (default HEAD: the uncommitted changes)
+Run:  uv run python tools/paper_diff.py --save <label>     saves paper/old/<date>_<label>.tex, never overwriting one
+      uv run python tools/paper_diff.py [version]          a .tex file, or a git revision up to 842ed3e, the last with the
+                                                           paper (default: the newest copy in paper/old/)
 """
+import datetime
 import re
 import shutil
 import subprocess
@@ -35,13 +39,30 @@ def changed_pages(log):
 
 
 def main():
-    rev = sys.argv[1] if len(sys.argv) > 1 else 'HEAD'
+    old_folder = PAPER/'old'
+    if len(sys.argv) > 1 and sys.argv[1] == '--save':
+        if len(sys.argv) != 3:
+            sys.exit('usage: paper_diff.py --save <label>')
+        old_folder.mkdir(exist_ok=True)
+        copy = old_folder/f'{datetime.date.today().isoformat()}_{sys.argv[2]}.tex'
+        if copy.exists():
+            sys.exit(f'{copy} exists already: choose another label')
+        shutil.copy(PAPER/'epi_int_3d.tex', copy)
+        print('saved', copy)
+        return
+    copies = sorted(old_folder.glob('*.tex'), key=lambda f: f.stat().st_mtime)
+    if len(sys.argv) < 2 and not copies:
+        sys.exit('no copies in paper/old/: name a version')
+    rev = sys.argv[1] if len(sys.argv) > 1 else str(copies[-1])
     if shutil.which('latexdiff') is None:
         sys.exit('latexdiff not found: brew install latexdiff')
     OUT.mkdir(exist_ok=True)
     old = OUT/'old.tex'
-    old.write_text(subprocess.run(['git', 'show', f'{rev}:paper/epi_int_3d.tex'], cwd=REPO, check=True,
-                                  capture_output=True, text=True).stdout)
+    if rev.endswith('.tex'):
+        old.write_text(Path(rev).read_text())
+    else:
+        old.write_text(subprocess.run(['git', 'show', f'{rev}:paper/epi_int_3d.tex'], cwd=REPO, check=True,
+                                      capture_output=True, text=True).stdout)
     diff = subprocess.run(['latexdiff', '--math-markup=whole', '--type=UNDERLINE', '--graphics-markup=none',
                            str(old), str(PAPER/'epi_int_3d.tex')], check=True, capture_output=True,
                           text=True).stdout
@@ -55,6 +76,7 @@ def main():
         if link.is_symlink() or link.exists():
             link.unlink()
         link.symlink_to(PAPER/folder)
+    (OUT/'epi_int_3d_diff.difpages').unlink(missing_ok=True)          #an earlier run's, which TeX leaves if there are no changes
     run = subprocess.run(['tectonic', '--keep-intermediates', tex.name], cwd=OUT, capture_output=True, text=True)
     pdf = OUT/'epi_int_3d_diff.pdf'
     if run.returncode != 0 or not pdf.exists():

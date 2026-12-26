@@ -25,6 +25,8 @@
 #                           (sub)section that \label{ID} follows
 #   path@phrase             the paragraph (text between blank lines) that contains phrase
 #Whitespace is collapsed before hashing, so refilling a paragraph isn't an edit.
+#Unpublished work keeps its nodes and their state in notes/phase5/ (git-ignored), read here when that folder exists. Without
+#the paper's text, which is also git-ignored, its nodes show as missing.
 #
 #usage, from the repo's top folder:
 #   uv run python tools/chain.py                     nodes that aren't ok, and what to do about them
@@ -51,6 +53,8 @@ import sys
 repo_folder = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 chain_file = os.path.join(repo_folder, 'notes', 'chain.json')
 state_file = os.path.join(repo_folder, 'notes', 'chain_state.json')
+local_chain_file = os.path.join(repo_folder, 'notes', 'phase5', 'chain.json')
+local_state_file = os.path.join(repo_folder, 'notes', 'phase5', 'chain_state.json')
 today = datetime.date.today().isoformat()
 
 #what confirms each kind of node, when it has no check command
@@ -310,6 +314,15 @@ state = {}
 if (os.path.exists(state_file)):
     with open(state_file) as fp:
         state = json.load(fp)
+local_ids = set()
+if (os.path.exists(local_chain_file)):
+    with open(local_chain_file) as fp:
+        local_nodes = json.load(fp)['nodes']
+    nodes = nodes + local_nodes
+    local_ids = {node['id'] for node in local_nodes}
+    if (os.path.exists(local_state_file)):
+        with open(local_state_file) as fp:
+            state.update(json.load(fp))
 by_id = {node['id']: node for node in nodes}
 for node in nodes:
     for need in node['needs']:
@@ -366,7 +379,10 @@ if (args.run):
 #save the state
 if ((args.confirm is not None) or args.run):
     with open(state_file, 'w') as fp:
-        json.dump(state, fp, indent=1, sort_keys=True)
+        json.dump({ID: state[ID] for ID in state if (ID not in local_ids)}, fp, indent=1, sort_keys=True)
+    if (len(local_ids) > 0):
+        with open(local_state_file, 'w') as fp:
+            json.dump({ID: state[ID] for ID in state if (ID in local_ids)}, fp, indent=1, sort_keys=True)
     status, reason = statuses(nodes, state, hashes)
 
 #report

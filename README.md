@@ -98,13 +98,16 @@ on are in [notes/epi_int_lite_issues.md](notes/epi_int_lite_issues.md).
 - Python: [uv](https://docs.astral.sh/uv/) manages the interpreter and packages, pinned in
   `pyproject.toml`, `.python-version` and `uv.lock`, and installed in this folder's `.venv/`
   only. Run scripts with `uv run python <script>`; `uv sync` rebuilds the environment.
-- LaTeX: the draft paper, [paper/epi_int_3d.pdf](paper/epi_int_3d.pdf), is currently little more
-  than a collection of research notes and findings. It compiles with
-  [tectonic](https://tectonic-typesetting.github.io/) (`brew install tectonic`;
+- The paper: the last public draft is [this PDF](https://github.com/joehahn/epi_int_3d/blob/842ed3eb7cc15780d67b9fc86e35c377c5e323b7/paper/epi_int_3d.pdf),
+  little more than a collection of research notes and findings. **Drafts are no longer published here as of 26 December
+  2026; the final version will be posted here and on [arXiv](https://arxiv.org/archive/astro-ph) once the draft is
+  finalized.** So the paper's text is not in this repository's current version, and tools that read it need a copy
+  of it in `paper/`.
+- LaTeX: the paper compiles with [tectonic](https://tectonic-typesetting.github.io/) (`brew install tectonic`;
   `cd paper && tectonic epi_int_3d.tex`). The AASTeX v7.0.2 class and bibliography style, and the paper's
   bibliography, are kept in `paper/`. `uv run python tools/lint_paper.py` checks references, citations,
-  figure files and the style guide's equation and figure naming; `uv run python tools/paper_diff.py <rev>`
-  marks up the changes since a git revision ([latexdiff](https://ctan.org/pkg/latexdiff),
+  figure files and the style guide's equation and figure naming; `uv run python tools/paper_diff.py`
+  marks up the changes since an earlier version ([latexdiff](https://ctan.org/pkg/latexdiff),
   `brew install latexdiff`) and lists the pages they fall on, for review.
 
 ### Tests:
