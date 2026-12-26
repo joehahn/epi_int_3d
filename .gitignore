@@ -56,6 +56,11 @@ paper/diff/
 # the paper ledger's database documents, rebuilt by tools/ledger.py
 notes/ledger/db/
 notes/ledger/*.tmp.csv
+# and, from 26 December 2026, its records, which quote the paper: kept local with it
+notes/ledger/notes.json
+notes/ledger/assets.json
+notes/ledger/citations.json
+notes/ledger/old/
 paper/*.aux
 paper/*.bbl
 paper/*.out

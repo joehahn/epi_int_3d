@@ -3,6 +3,9 @@
 A private claude.ai page that shows the paper one section or subsection at a time, each card with its
 open issues and a box for the author's notes to Claude: https://claude.ai/artifact/KpgQvmghBVn7c4nTmFWxLZ
 
+From 26 December 2026 the paper is kept out of git until its draft is final, so `notes.json`, `assets.json`,
+`citations.json` and `old/`, which quote it, are git-ignored too, and the page must stay private (sharing it shows every section).
+
 - `ledger.html`: the page. Its content lives in the page's database, not in the file:
   - `cards/<id>`: one per section or subsection (`abstract`, `s1`, `s2-1`, …, `appA`, …). Each holds the
     section's text as HTML, with the math left as LaTeX for MathJax, the equations numbered as in the PDF,
@@ -31,14 +34,15 @@ open issues and a box for the author's notes to Claude: https://claude.ai/artifa
 - `assets.json`: the ids of the figures uploaded to the page, with each PNG's hash; `tools/ledger.py`
   says when a figure has changed and needs uploading again.
 - `notes.json`: the record of the author's notes and Claude's replies, exported each time Claude acts on
-  them, so the editing record is in git.
+  them, after copying the last export to `old/<date>_notes.json` (never overwriting a copy: add a suffix), since git
+  no longer keeps the earlier ones.
 - `db/`: the documents `tools/ledger.py` writes for upload (git-ignored).
 
 To refresh the page after a change to the paper, the chain or the reviews: `uv run python tools/ledger.py`,
 then Claude uploads `db/` with one ArtifactData batch (cards, meta) and any figure it names.
 
 Old notes leave the page: at the start of each pass, Claude deletes every note and reply from earlier passes whose
-reply is done (each is already in `notes.json`, so the record stays in git), and keeps those still waiting on the
+reply is done (each is already in `notes.json` or a copy in `old/`, so the record stays), and keeps those still waiting on the
 author (a reply with status question). So the page shows only the latest round's notes and replies, and new ones.
 
 To act on notes: the author types them on the page and clicks "Apply changes" (it sends a comment to the

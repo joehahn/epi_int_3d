@@ -101,8 +101,8 @@ decisions, ground rules) and `README.md`.
 - The paper is local from 2026-12-26 until the author says it is final: never commit or push `paper/epi_int_3d.tex`, its PDF,
   `paper/old/`, or anything about its Section 5 (the git-ignored files listed at the end of `.gitignore`), nor describe Section 5's
   results in a public file, notebook, commit message or `docs/` page. Its plan, equations and chain nodes go in `notes/phase5/`
-  (`plan.md`, `equations.md`, `chain.json`), not in their public counterparts; so do ledger notes on it, not
-  `notes/ledger/notes.json`, and outside reviews of the paper stay out of git. A local pre-push hook checks for this;
+  (`plan.md`, `equations.md`, `chain.json`), not in their public counterparts; the ledger's
+  records (`notes/ledger/notes.json`, `assets.json`, `citations.json`) are local as well, the ledger page stays private, and outside reviews of the paper stay out of git. A local pre-push hook checks for this;
   don't bypass it.
 - Before each round of paper edits run `uv run python tools/paper_diff.py --save <label>`: git no longer keeps its versions.
 - Paper revisions. After each edit the author asks for: run `uv run python tools/lint_paper.py --compile`
